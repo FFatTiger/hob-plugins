@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "opskat": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launch.mjs"
+      ],
+      "env": {
+        "OPSCTL_PATH": "${user_config.OPSCTL_PATH}",
+        "OPSKAT_TOOLSET": "${user_config.TOOLSET}",
+        "OPSKAT_APPROVAL_MODE": "${user_config.APPROVAL_MODE}",
+        "OPSKAT_ALLOW_LOCAL_DIRS": "${user_config.ALLOW_LOCAL_DIRS}"
+      }
+    }
+  }
+}
