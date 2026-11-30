@@ -35,7 +35,7 @@ export function resolveOpsctlBinary(env = process.env, platform = process.platfo
   const home = homedir();
   const fallbacks = platform === "win32"
     ? [
-      ...(env.LOCALAPPDATA ? [join(env.LOCALAPPDATA, "OpsKat", "opsctl.exe"), join(env.LOCALAPPDATA, "Programs", "OpsKat", "opsctl.exe")] : []),
+      ...(env.LOCALAPPDATA ? [join(env.LOCALAPPDATA, "opskat", "opsctl.exe"), join(env.LOCALAPPDATA, "OpsKat", "opsctl.exe"), join(env.LOCALAPPDATA, "Programs", "OpsKat", "opsctl.exe")] : []),
       join(home, ".opskat", "bin", "opsctl.exe"),
     ]
     : [
@@ -43,6 +43,7 @@ export function resolveOpsctlBinary(env = process.env, platform = process.platfo
       join(home, ".local", "bin", "opsctl"),
       "/opt/homebrew/bin/opsctl",
       "/usr/local/bin/opsctl",
+      "/Applications/OpsKat.app/Contents/MacOS/opsctl",
     ];
   for (const candidate of fallbacks) {
     if (isRunnableFile(candidate, platform)) return candidate;
@@ -56,8 +57,8 @@ export function buildOpsctlArgs(env = process.env) {
   const toolset = (env.OPSKAT_TOOLSET || "").trim();
   if (toolset) args.push("--toolset", toolset);
 
-  const approvalMode = (env.OPSKAT_APPROVAL_MODE || "").trim();
-  if (approvalMode) args.push("--approval-mode", approvalMode);
+  const sessionId = (env.OPSKAT_SESSION_ID || "").trim();
+  if (sessionId) args.push("--session", sessionId);
 
   const rawDirs = (env.OPSKAT_ALLOW_LOCAL_DIRS || "").trim();
   if (rawDirs) {
@@ -93,7 +94,7 @@ export function launch(env = process.env) {
   const binary = resolveOpsctlBinary(env);
   const args = buildOpsctlArgs(env);
   const childEnv = { ...env };
-  for (const key of ["OPSCTL_PATH", "OPSKAT_TOOLSET", "OPSKAT_APPROVAL_MODE", "OPSKAT_ALLOW_LOCAL_DIRS"]) {
+  for (const key of ["OPSCTL_PATH", "OPSKAT_TOOLSET", "OPSKAT_SESSION_ID", "OPSKAT_ALLOW_LOCAL_DIRS"]) {
     delete childEnv[key];
   }
 

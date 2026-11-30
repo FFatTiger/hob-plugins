@@ -124,6 +124,7 @@
         "launch.mjs",
         "mcp.json",
         "plugin.json",
+        "skills/opskat/SKILL.md",
         "test/launch.test.mjs"
       ]
     }

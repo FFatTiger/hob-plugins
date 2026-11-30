@@ -1,7 +1,7 @@
 {
   "name": "opskat",
   "displayName": "OpsKat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect local OpsKat (opsctl mcp) for asset management, remote SSH/DB/Redis/MongoDB/Kafka/Kubernetes operations, and interactive confirmation via standard MCP elicitation.",
   "homepage": "https://github.com/opskat/opskat",
   "userConfig": {
@@ -13,22 +13,22 @@
     "TOOLSET": {
       "type": "string",
       "title": "暴露的工具集",
-      "description": "core 为核心运维工具，full 包含完整工具集。",
+      "description": "core 为核心运维工具（7 个），full 包含资产与审计管理完整工具集（16 个）。",
       "options": [
         "core",
         "full"
       ],
       "default": "core"
     },
-    "APPROVAL_MODE": {
+    "SESSION_ID": {
       "type": "string",
-      "title": "审批模式",
-      "description": "留空使用 opsctl 默认模式；可按需填写如 elicitation 或 desktop。"
+      "title": "授权会话 ID",
+      "description": "可选，固定授权会话标识；留空时由 opsctl mcp 为当前进程自动生成独立隔离会话。"
     },
     "ALLOW_LOCAL_DIRS": {
       "type": "string",
       "title": "允许文件传输的本机目录",
-      "description": "可选，限制 cp 工具可访问的本机目录，多个目录用逗号或换行分隔。"
+      "description": "可选，限制 cp 和对象存储 --file 可读写的本机目录，多个目录用逗号或换行分隔。"
     }
   },
   "extensions": {
@@ -36,6 +36,7 @@
       "icon": "icon.svg",
       "publisher": "OpsKat",
       "sourceUrl": "https://github.com/opskat/opskat",
+      "keepAlive": true,
       "categories": [
         "development",
         "productivity"
@@ -49,8 +50,8 @@
         "en": "Connect local OpsKat (opsctl mcp) for server assets and remote SSH/DB/Redis/K8s operations with standard MCP elicitation."
       },
       "description": {
-        "zh": "直接拉起本机已安装的 opsctl mcp 服务，让助手在受控权限下查询资产、执行远程命令、查询数据库与排查集群。\n审批确认走标准 MCP elicitation 协议，由 Hob 直接渲染为对话内的交互确认卡片。",
-        "en": "Launches your local opsctl mcp server directly so assistants can inspect assets, run remote operations, query databases, and troubleshoot clusters under policy control.\nInteractive approvals use standard MCP elicitation rendered natively as Hob cards."
+        "zh": "直接拉起本机已安装的 opsctl mcp 服务，让助手在受控权限下查询资产、执行远程命令、查询数据库与排查集群。\n审批确认走标准 MCP 表单交互协议，由 Hob 直接渲染为对话内的交互确认卡片；保持常驻以保留本会话授权与已加载的工具文档。",
+        "en": "Launches your local opsctl mcp server directly so assistants can inspect assets, run remote operations, query databases, and troubleshoot clusters under policy control.\nInteractive approvals use standard MCP form elicitation rendered natively as Hob cards, with keepAlive enabled to preserve session grants."
       }
     }
   }

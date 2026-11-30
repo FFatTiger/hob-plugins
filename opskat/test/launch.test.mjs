@@ -14,10 +14,10 @@ test("buildOpsctlArgs builds mcp arguments from plugin env", () => {
   assert.deepEqual(
     buildOpsctlArgs({
       OPSKAT_TOOLSET: "full",
-      OPSKAT_APPROVAL_MODE: "elicitation",
+      OPSKAT_SESSION_ID: "hob_ops_1",
       OPSKAT_ALLOW_LOCAL_DIRS: "/tmp/a, /tmp/b\n/tmp/c",
     }),
-    ["mcp", "--toolset", "full", "--approval-mode", "elicitation", "--allow-local-dir", "/tmp/a", "--allow-local-dir", "/tmp/b", "--allow-local-dir", "/tmp/c"],
+    ["mcp", "--toolset", "full", "--session", "hob_ops_1", "--allow-local-dir", "/tmp/a", "--allow-local-dir", "/tmp/b", "--allow-local-dir", "/tmp/c"],
   );
 });
 
@@ -41,12 +41,12 @@ test("launch.mjs spawns opsctl mcp and forwards stdio cleanly", () => {
         ...process.env,
         OPSCTL_PATH: fakeOpsctl,
         OPSKAT_TOOLSET: "core",
-        OPSKAT_APPROVAL_MODE: "elicitation",
+        OPSKAT_SESSION_ID: "hob_test",
       },
       encoding: "utf8",
     });
     assert.deepEqual(JSON.parse(stdout), {
-      argv: ["mcp", "--toolset", "core", "--approval-mode", "elicitation"],
+      argv: ["mcp", "--toolset", "core", "--session", "hob_test"],
       hasInternalEnv: false,
     });
   } finally {
