@@ -120,7 +120,7 @@
       "id": "opskat",
       "path": "opskat",
       "files": [
-        "icon.svg",
+        "icon.png",
         "launch.mjs",
         "mcp.json",
         "plugin.json",

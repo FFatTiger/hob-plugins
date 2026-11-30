@@ -1,7 +1,7 @@
 {
   "name": "opskat",
   "displayName": "OpsKat",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Connect local OpsKat (opsctl mcp) for asset management, remote SSH/DB/Redis/MongoDB/Kafka/Kubernetes operations, and interactive confirmation via standard MCP elicitation.",
   "homepage": "https://github.com/opskat/opskat",
   "userConfig": {
@@ -33,7 +33,7 @@
   },
   "extensions": {
     "com.hob.plugins": {
-      "icon": "icon.svg",
+      "icon": "icon.png",
       "publisher": "OpsKat",
       "sourceUrl": "https://github.com/opskat/opskat",
       "keepAlive": true,
