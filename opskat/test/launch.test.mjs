@@ -28,6 +28,17 @@ test("resolveOpsctlBinary throws a clear error when explicit path is missing", (
   );
 });
 
+test("resolveOpsctlBinary rejects a directory configured as the binary", () => {
+  const dir = mkdtempSync(join(tmpdir(), "opskat-plugin-dir-"));
+  try {
+    assert.throws(
+      () => resolveOpsctlBinary({ OPSCTL_PATH: dir }),
+      /不存在或不可执行/,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 test("launch.mjs spawns opsctl mcp and forwards stdio cleanly", () => {
   const dir = mkdtempSync(join(tmpdir(), "opskat-plugin-test-"));
   try {

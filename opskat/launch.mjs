@@ -1,12 +1,17 @@
 // 启动本机 opsctl mcp 并透传 stdio（标准 MCP 协议含 elicitation 由 Hob 原生处理）。
 import { spawn } from "node:child_process";
-import { accessSync, constants, existsSync } from "node:fs";
+import { accessSync, constants, existsSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 function isRunnableFile(filePath, platform = process.platform) {
   if (!filePath || !existsSync(filePath)) return false;
+  try {
+    if (!statSync(filePath).isFile()) return false;
+  } catch {
+    return false;
+  }
   if (platform === "win32") return true;
   try {
     accessSync(filePath, constants.X_OK);
