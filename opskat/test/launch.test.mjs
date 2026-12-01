@@ -35,6 +35,7 @@ test("launch.mjs spawns opsctl mcp and forwards stdio cleanly", () => {
     writeFileSync(
       fakeOpsctl,
       'process.stdout.write(JSON.stringify({ argv: process.argv.slice(2), hasInternalEnv: Boolean(process.env.OPSCTL_PATH) }));\n',
+      { mode: 0o755 },
     );
     const stdout = execFileSync(process.execPath, [launchScript], {
       env: {
@@ -58,8 +59,17 @@ test("buildSpawnSpec wraps .cmd/.bat binaries via cmd.exe on Windows", () => {
   const spec = buildSpawnSpec("C:\\Program Files\\OpsKat\\opsctl.cmd", ["mcp", "--toolset", "core"], { ComSpec: "C:\\Windows\\System32\\cmd.exe" }, "win32");
   assert.equal(spec.command, "C:\\Windows\\System32\\cmd.exe");
   assert.equal(spec.windowsVerbatimArguments, true);
-  assert.deepEqual(spec.args.slice(0, 3), ["/d", "/s", "/c"]);
-  assert.match(spec.args[3], /"C:\\Program Files\\OpsKat\\opsctl\.cmd"/);
+  assert.deepEqual(spec.args.slice(0, 4), ["/d", "/v:off", "/s", "/c"]);
+  assert.match(spec.args[4], /"C:\\Program Files\\OpsKat\\opsctl\.cmd"/);
+
+  assert.throws(
+    () => buildSpawnSpec("C:\\Ops Kat\\opsctl.cmd", ["mcp", "--session", "a%b"], { ComSpec: "cmd.exe" }, "win32"),
+    /不能包含换行或百分号/,
+  );
+  assert.throws(
+    () => buildSpawnSpec("C:\\Ops Kat\\opsctl.cmd", ["mcp", "--session", "a\nb"], { ComSpec: "cmd.exe" }, "win32"),
+    /不能包含换行或百分号/,
+  );
 
   if (process.platform === "win32") {
     const dir = mkdtempSync(join(tmpdir(), "opskat cmd test "));

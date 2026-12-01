@@ -71,6 +71,9 @@ export function buildOpsctlArgs(env = process.env) {
 
 function quoteCmdArg(value) {
   const str = String(value);
+  if (/[\r\n%]/.test(str)) {
+    throw new Error("Windows .cmd/.bat 启动参数不能包含换行或百分号");
+  }
   if (!str) return '""';
   if (!/[\s"&|<>^()!%]/.test(str)) return str;
   return `"${str.replace(/"/g, '""')}"`;
@@ -85,7 +88,7 @@ export function buildSpawnSpec(binary, args, env = process.env, platform = proce
     // Node.js 22+ 在 Windows 上直接 spawn .cmd/.bat 会抛 EINVAL，改由 cmd.exe /d /s /c 显式启动。
     const comspec = env.ComSpec || env.COMSPEC || "cmd.exe";
     const cmdLine = [binary, ...args].map(quoteCmdArg).join(" ");
-    return { command: comspec, args: ["/d", "/s", "/c", `"${cmdLine}"`], windowsVerbatimArguments: true };
+    return { command: comspec, args: ["/d", "/v:off", "/s", "/c", `"${cmdLine}"`], windowsVerbatimArguments: true };
   }
   return { command: binary, args, windowsVerbatimArguments: false };
 }
