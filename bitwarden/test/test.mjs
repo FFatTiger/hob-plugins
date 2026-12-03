@@ -181,7 +181,7 @@ test("五个凭据工具返回 structuredContent，支持取秘密、生成、�
     assert.ok(!resultJson(listed).includes(LIST_SECRET));
 
     const secret = await client.callTool({ name: "credentials_secret", arguments: { id: "login-forum" } });
-    assert.deepEqual(secret.structuredContent, { username: "lin@example.com", password: LIST_SECRET, totp: "123456" });
+    assert.deepEqual(secret.structuredContent, { username: "lin@example.com", password: LIST_SECRET, notes: "原来的备注", totp: "123456" });
 
     const generated = await client.callTool({ name: "credentials_generate", arguments: { length: 20, lowercase: true, uppercase: true, numbers: true, symbols: true } });
     assert.match(generated.structuredContent.password, /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*-])[A-Za-z\d!@#$%^&*-]{20}$/);

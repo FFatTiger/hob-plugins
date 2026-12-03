@@ -299,7 +299,7 @@ function saveCredential({ id, name, uris, username, password, folder, notes } = 
 
 function getSecret(id) {
   const item = getItem(id);
-  const secret = { username: String(item.login.username || ""), password: String(item.login.password || "") };
+  const secret = { username: String(item.login.username || ""), password: String(item.login.password || ""), ...(item.notes ? { notes: String(item.notes) } : {}) };
   if (item.login.totp) {
     const totp = runBw(["get", "totp", id], [secret.password]);
     if (totp) secret.totp = totp;
