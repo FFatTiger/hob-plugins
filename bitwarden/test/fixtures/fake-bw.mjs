@@ -17,6 +17,12 @@ function fail(message) {
   process.exit(1);
 }
 
+// 和真 bw 一样：create / edit 的内容要先 base64 编码（bw encode），直接给 JSON 就解析失败
+function decoded(value) {
+  try { return JSON.parse(Buffer.from(String(value), "base64").toString("utf8")); }
+  catch { fail("Error parsing the encoded request data."); }
+}
+
 const input = process.argv.slice(2);
 const sessionIndex = input.indexOf("--session");
 if (sessionIndex >= 0) input.splice(sessionIndex, 2);
@@ -61,14 +67,14 @@ if (command === "status") {
   while (chars.length < length) chars.push(all[Math.floor(Math.random() * all.length)]);
   process.stdout.write(`${chars.sort(() => Math.random() - 0.5).join("")}\n`);
 } else if (command === "create" && subcommand === "folder") {
-  const folder = JSON.parse(rest[0]);
+  const folder = decoded(rest[0]);
   const id = `folder-${db.folders.length + 1}`;
   db.folders.push({ id, name: folder.name });
   save(db);
   process.stdout.write(`${JSON.stringify({ id, name: folder.name })}\n`);
 } else if (command === "create" && subcommand === "item") {
   if (process.env.BW_FAKE_FAIL === "1") fail("假 Bitwarden 拒绝保存");
-  const item = JSON.parse(rest[0]);
+  const item = decoded(rest[0]);
   const created = { ...item, id: `login-${db.items.length + 1}` };
   db.items.push(created);
   save(db);
@@ -76,7 +82,7 @@ if (command === "status") {
 } else if (command === "edit" && subcommand === "item") {
   if (process.env.BW_FAKE_FAIL === "1") fail("假 Bitwarden 拒绝保存");
   const id = rest[0];
-  const replacement = JSON.parse(rest[1]);
+  const replacement = decoded(rest[1]);
   const index = db.items.findIndex((entry) => entry.id === id);
   if (index < 0) fail("没有这个登录");
   db.items[index] = { ...replacement, id };

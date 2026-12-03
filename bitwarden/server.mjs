@@ -55,6 +55,11 @@ function jsonFrom(value, what) {
   }
 }
 
+// bw create / bw edit 只认 base64 编码过的 JSON（bw encode 做的就是这一步），直接给 JSON 会报 Error parsing the encoded request data.
+function encoded(value) {
+  return Buffer.from(JSON.stringify(value), "utf8").toString("base64");
+}
+
 function listFolders() {
   const value = jsonFrom(runBw(["list", "folders"]), "文件夹列表");
   return Array.isArray(value) ? value : [];
@@ -68,7 +73,7 @@ function ensureFolder(name) {
   if (!name) return undefined;
   const found = folderByName(name);
   if (found?.id) return found;
-  const created = jsonFrom(runBw(["create", "folder", JSON.stringify({ name })], [name]), "新文件夹");
+  const created = jsonFrom(runBw(["create", "folder", encoded({ name })], [name]), "新文件夹");
   if (!created?.id) throw new BwError("Bitwarden 没有返回新文件夹的 id");
   return created;
 }
@@ -207,7 +212,8 @@ function savedCard(values, folder, status) {
   const username = valueOf(values, "username");
   const password = valueOf(values, "password");
   const row = (label, value) => ({ tag: "column_set", background_style: "light", columns: [{ weight: 1, elements: [{ tag: "div", text: label }] }, { weight: 5, elements: [{ tag: "div", text: value }] }] });
-  const elements = [row("名称", name), row("网址", url || "（没填）"), row("用户名", username || "（没填）"), row("密码", password ? "已填写" : "未填写")];
+  const notes = valueOf(values, "notes");
+  const elements = [row("名称", name), row("网址", url || "（没填）"), row("用户名", username || "（没填）"), row("密码", password ? "已填写" : "未填写"), ...(notes ? [row("备注", notes)] : [])];
   elements.push({ tag: "div", icon: "check", text: status || (folder ? `已保存到「${folder}」` : "已保存") });
   return { header: { title: "保存登录信息" }, body: { elements } };
 }
@@ -215,7 +221,7 @@ function savedCard(values, folder, status) {
 // 文件夹下拉里「不放进文件夹」那一项的 value：Hob 要求选项的 value 非空，回调时再换回空
 const NO_FOLDER = "__none__";
 
-function saveLoginCard({ name, url, username, folder } = {}) {
+function saveLoginCard({ name, url, username, folder, notes } = {}) {
   const folders = listFolders();
   const options = [
     ...folders.filter((entry) => entry && typeof entry.name === "string").map((entry) => ({ text: entry.name, value: entry.name })),
@@ -237,6 +243,7 @@ function saveLoginCard({ name, url, username, folder } = {}) {
           { tag: "input", name: "url", label: "网址", default_value: url || "", input_type: "text" },
           { tag: "input", name: "username", label: "用户名", default_value: username || "", input_type: "text" },
           { tag: "input", name: "password", label: "密码", required: true, input_type: "password", generate: true },
+          { tag: "input", name: "notes", label: "备注", default_value: notes || "", input_type: "multiline_text", placeholder: "选填" },
           { tag: "button", name: "cancel", text: "取消", type: "default" },
           { tag: "button", name: "save", text: "保存", type: "primary_filled", form_action_type: "submit" },
         ],
@@ -258,7 +265,7 @@ function getItem(id) {
   return item;
 }
 
-function saveCredential({ id, name, uris, username, password, folder } = {}) {
+function saveCredential({ id, name, uris, username, password, folder, notes } = {}) {
   const existing = id ? getItem(id) : undefined;
   let folderId = existing?.folderId;
   let folderName = folder;
@@ -276,12 +283,15 @@ function saveCredential({ id, name, uris, username, password, folder } = {}) {
     password,
     uris: (Array.isArray(uris) ? uris : []).map((uri) => ({ uri })),
   };
+  // 备注没给就保留原来的（改密码、改网址不该把备注冲掉）
+  const note = notes === undefined ? existing?.notes : notes || null;
   const payload = existing
-    ? { ...existing, name, folderId, login }
-    : { type: 1, name, ...(folderId ? { folderId } : {}), login };
+    ? { ...existing, name, folderId, login, notes: note ?? null }
+    : { type: 1, name, ...(folderId ? { folderId } : {}), login, ...(note ? { notes: note } : {}) };
   if (!folderId) delete payload.folderId;
-  const command = existing ? ["edit", "item", id, JSON.stringify(payload)] : ["create", "item", JSON.stringify(payload)];
-  const result = jsonFrom(runBw(command, [password, name, username]), "保存结果");
+  const body = encoded(payload);
+  const command = existing ? ["edit", "item", id, body] : ["create", "item", body];
+  const result = jsonFrom(runBw(command, [password, name, username, body]), "保存结果");
   if (!result?.id && !existing?.id) throw new BwError("Bitwarden 没有返回登录的 id");
   runBw(["sync"], [password]);
   return { id: String(result?.id || existing.id), ...(folderName ? { folder: folderName } : {}) };
@@ -310,9 +320,9 @@ const loginInput = z.object({ search: z.string().optional(), folder: z.string().
 const saveFormInput = z.object({ card_id: z.string(), action: z.any() });
 const secretInput = z.object({ id: z.string() });
 const generateInput = z.object({ length: z.number(), lowercase: z.boolean(), uppercase: z.boolean(), numbers: z.boolean(), symbols: z.boolean() });
-const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional() });
+const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), notes: z.string().optional() });
 
-const server = new McpServer({ name: "bitwarden", version: "2.2.0" }, { capabilities: { tools: {} } });
+const server = new McpServer({ name: "bitwarden", version: "2.3.0" }, { capabilities: { tools: {} } });
 
 server.registerTool("list_logins", {
   description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。结果同时显示成一张列表卡给用户看。",
@@ -329,8 +339,8 @@ server.registerTool("list_logins", {
 });
 
 server.registerTool("save_login", {
-  description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码。密码由用户在卡片里填或点「生成」，直接交给 Bitwarden，不经过你。参数都是预填到卡片上的值，可以不填。用户保存或取消后会告诉你结果。",
-  inputSchema: z.object({ name: z.string().optional(), url: z.string().optional(), username: z.string().optional(), folder: z.string().optional() }),
+  description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码和备注。密码由用户在卡片里填或点「生成」，直接交给 Bitwarden，不经过你。参数都是预填到卡片上的值，可以不填；notes 写这个账号是做什么用的这类说明，用户可以在卡片上改。用户保存或取消后会告诉你结果。",
+  inputSchema: z.object({ name: z.string().optional(), url: z.string().optional(), username: z.string().optional(), folder: z.string().optional(), notes: z.string().optional() }),
 }, async (values) => textResult("保存登录的卡片已显示给用户，用户填好保存后会告诉你结果。", { "hob/card": saveLoginCard(values) }));
 
 server.registerTool("save_login_submit", {
@@ -354,6 +364,7 @@ server.registerTool("save_login_submit", {
       username: valueOf(values, "username"),
       password,
       folder: folderOf(values),
+      notes: valueOf(values, "notes"),
     });
     const folderText = result.folder;
     return textResult(`用户在 Bitwarden 存好了登录：${valueOf(values, "name")}（${valueOf(values, "username")}），文件夹「${folderText || ""}」。`, { "hob/card": savedCard(values, folderText) });

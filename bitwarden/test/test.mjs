@@ -31,6 +31,7 @@ function initialDatabase() {
         id: "login-forum",
         type: 1,
         name: "Example 论坛",
+        notes: "原来的备注",
         folderId: "folder-forum",
         login: {
           username: "lin@example.com",
@@ -136,7 +137,7 @@ test("save_login 出表单，回调支持取消、保存、重复和错误", asy
     assert.ok(!resultJson(cancelled).includes("cancel-secret"));
 
     const saved = await client.callTool({ name: "save_login_submit", arguments: {
-      card_id: "card-save", action: { tag: "button", name: "save", form_value: { name: "新论坛", folder: "新文件夹", url: "https://new.example", username: "new@example.com", password: "new-password-secret" } },
+      card_id: "card-save", action: { tag: "button", name: "save", form_value: { name: "新论坛", folder: "新文件夹", url: "https://new.example", username: "new@example.com", password: "new-password-secret", notes: "申诉用的账号" } },
     } });
     assert.equal(saved.content[0].text, "用户在 Bitwarden 存好了登录：新论坛（new@example.com），文件夹「新文件夹」。");
     assert.match(saved._meta["hob/card"].body.elements.at(-1).text, /新文件夹/);
@@ -147,6 +148,7 @@ test("save_login 出表单，回调支持取消、保存、重复和错误", asy
     assert.deepEqual(created.login.uris, [{ uri: "https://new.example" }]);
     assert.equal("match" in created.login.uris[0], false);
     assert.equal(database.folders.at(-1).name, "新文件夹");
+    assert.equal(created.notes, "申诉用的账号");
 
     const duplicate = await client.callTool({ name: "save_login_submit", arguments: {
       card_id: "card-duplicate", action: { tag: "button", name: "save", form_value: { name: "Example 论坛", url: "https://forum.example.net/login", username: "lin@example.com", password: "another-secret" } },
@@ -196,6 +198,9 @@ test("五个凭据工具返回 structuredContent，支持取秘密、生成、�
     assert.equal(updated.login.totp, "otpauth://totp/example");
     assert.equal(updated.login.extraField, "preserve me");
     assert.equal(updated.login.password, "updated-secret");
+    assert.equal(updated.notes, "原来的备注");
+    const listedAgain = await client.callTool({ name: "credentials_list", arguments: {} });
+    assert.ok(!resultJson(listedAgain).includes("原来的备注"));
 
     const deleted = await client.callTool({ name: "credentials_delete", arguments: { id: "login-social" } });
     assert.deepEqual(deleted.structuredContent ?? {}, {});
