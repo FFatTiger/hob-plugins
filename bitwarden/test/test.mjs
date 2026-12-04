@@ -104,13 +104,12 @@ test("暴露的工具、app-only visibility 和凭据角色正确", async () => 
   });
 });
 
-test("list_logins 只返回登录概况和列表卡，不泄露密码", async () => {
+test("list_logins 只返回登录概况，不出卡片、不泄露密码", async () => {
   await withClient({}, async (client) => {
     const result = await client.callTool({ name: "list_logins", arguments: {} });
     assert.match(result.content[0].text, /共 3 条/);
     assert.match(result.content[0].text, /Example 论坛 · lin@example.com · https:\/\/forum.example.net\/login · 论坛账号 · 存了：密码、两步验证/);
-    assert.equal(result._meta["hob/card"].header.title, "Bitwarden 里的登录");
-    assert.equal(result._meta["hob/card"].header.subtitle, "3 个登录");
+    assert.equal(result._meta, undefined);
     assert.ok(!resultJson(result).includes(LIST_SECRET));
     const empty = await client.callTool({ name: "list_logins", arguments: { search: "不存在的站点" } });
     assert.equal(empty._meta, undefined);

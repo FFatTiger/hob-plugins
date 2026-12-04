@@ -140,46 +140,11 @@ function getLogins({ search, folder }) {
     .map((item) => credentialLogin(item, folders));
 }
 
-function hostOf(uri) {
-  try { return new URL(uri).host || uri; } catch { return uri; }
-}
-
 function loginLabel(login, separator = "、") {
   const contents = [];
   if (login.hasPassword) contents.push("密码");
   if (login.hasTotp) contents.push("两步验证");
   return contents.length ? contents.join(separator) : "无";
-}
-
-// 列表卡的一行：第一行名称，第二行用户名 · 网站的主机名；右边小字写存了哪些内容（Hob 把 interactive_container 里第一行当标题、后面的当灰色小字）
-function loginRow(login) {
-  const username = login.username || "（无用户名）";
-  const firstUri = uriText(login.uris[0]);
-  const uri = firstUri ? hostOf(firstUri) : "（无网址）";
-  return {
-    tag: "interactive_container",
-    elements: [
-      { tag: "div", text: `${login.name}\n${username} · ${uri}` },
-      { tag: "div", text: loginLabel(login, " · ") },
-    ],
-  };
-}
-
-function listCard(title, logins) {
-  const rows = logins.slice(0, 50).map(loginRow);
-  const elements = rows.slice(0, 20);
-  if (rows.length > 20) {
-    elements.push({
-      tag: "collapsible_panel",
-      header: { title: `其余 ${rows.length - 20} 个` },
-      expanded: false,
-      elements: rows.slice(20),
-    });
-  }
-  return {
-    header: { title, subtitle: `${logins.length} 个登录` },
-    body: { elements },
-  };
 }
 
 function textResult(text, meta) {
@@ -322,10 +287,10 @@ const secretInput = z.object({ id: z.string() });
 const generateInput = z.object({ length: z.number(), lowercase: z.boolean(), uppercase: z.boolean(), numbers: z.boolean(), symbols: z.boolean() });
 const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), notes: z.string().optional() });
 
-const server = new McpServer({ name: "bitwarden", version: "2.3.0" }, { capabilities: { tools: {} } });
+const server = new McpServer({ name: "bitwarden", version: "2.3.1" }, { capabilities: { tools: {} } });
 
 server.registerTool("list_logins", {
-  description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。结果同时显示成一张列表卡给用户看。",
+  description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。",
   inputSchema: loginInput,
 }, async ({ search, folder }) => {
   const logins = getLogins({ search, folder });
@@ -335,7 +300,7 @@ server.registerTool("list_logins", {
   const shown = logins.slice(0, 50);
   const lines = [`共 ${logins.length} 条`, ...shown.map((login) => `${login.name} · ${login.username} · ${uriText(login.uris[0])} · ${login.folder || "无文件夹"} · 存了：${loginLabel(login)}`)];
   if (logins.length > 50) lines.push(`还有 ${logins.length - 50} 条，用 search 缩小范围`);
-  return textResult(lines.join("\n"), { "hob/card": listCard(folder || "Bitwarden 里的登录", logins) });
+  return textResult(lines.join("\n"));
 });
 
 server.registerTool("save_login", {
