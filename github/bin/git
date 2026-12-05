@@ -120,6 +120,9 @@ const { effectiveCwd, subcommand, subIndex } = parseGitInvocation(rawArgs);
 // Only commits (author, co-author) and commands that talk to a remote (credentials) need the
 // plugin; everything else (status, diff, log, ...) runs the real git without a round trip.
 const NEEDS_PLUGIN = new Set(["commit", "push", "pull", "fetch", "clone", "ls-remote", "submodule", "remote"]);
+// Commands that only read from the remote can run with read-only credentials (an App installation
+// somewhere else is enough for public repositories).
+const READ_ONLY_SUBCOMMANDS = new Set(["fetch", "clone", "ls-remote"]);
 
 if (!subcommand || !NEEDS_PLUGIN.has(subcommand)) {
   finishWith(await runPassthrough(realGit, rawArgs));
@@ -135,8 +138,10 @@ if (!subcommand || !NEEDS_PLUGIN.has(subcommand)) {
     }
   }
 
-  const creds = scope.foreign ? null : await fetchHobCredentials(scope);
+  const readOnly = READ_ONLY_SUBCOMMANDS.has(subcommand);
+  const creds = scope.foreign ? null : await fetchHobCredentials(scope, { read: readOnly });
   if (!creds?.token) {
+    // No token at all: leave the command alone (public repos read anonymously).
     finishWith(await runPassthrough(realGit, rawArgs));
   } else {
     const helperPath = formatCredentialHelperPath(join(selfDir, "git-credential-hob"));
@@ -148,6 +153,9 @@ if (!subcommand || !NEEDS_PLUGIN.has(subcommand)) {
 
     const finalArgs = [...credArgs, ...rawArgs];
     const childEnv = { ...process.env };
+    // The helper resolves its own token; tell it when the command only reads.
+    if (readOnly) childEnv.HOB_GIT_READ_ONLY = "1";
+    else delete childEnv.HOB_GIT_READ_ONLY;
 
     if (subcommand === "commit") {
       const commitSubArgs = rawArgs.slice(subIndex + 1);

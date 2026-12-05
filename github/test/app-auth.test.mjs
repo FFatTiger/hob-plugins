@@ -177,7 +177,7 @@ test("App 身份：安装令牌在过期前 5 分钟内缓存，临近过期后�
   }
 });
 
-test("App 身份：未装在目标 owner 上且无登录和 PAT 时报错并给出安装链接", async () => {
+test("App 身份：未装在目标仓库上且无登录、PAT、本机 gh 登录时，报错指到仓库一级并给出两条出路", async () => {
   const kp = makeTempKeyPair();
   const fake = await startFakeGitHub({
     app: { id: 88, slug: "my-custom-app" },
@@ -192,11 +192,18 @@ test("App 身份：未装在目标 owner 上且无登录和 PAT 时报错并给�
   });
 
   try {
-    const res = await client.callTool("list_issues", { owner: "missing-org", repo: "secret" });
+    // Writing to a repository the App is not installed on (someone else's repo / a contributor's fork).
+    const res = await client.callTool("create_issue", { owner: "missing-org", repo: "secret", title: "T" });
     assert.equal(res.isError, true);
     const text = res.content[0].text;
-    assert.match(text, /没有装在 missing-org 上/);
-    assert.match(text, /\/apps\/my-custom-app\/installations\/new/);
+    assert.match(text, /没有装在 missing-org\/secret 这个仓库上/);
+    // Both routes that work are spelled out ...
+    assert.match(text, /另开一个 PR/);
+    assert.match(text, /个人访问令牌（classic，勾 repo 权限）/);
+    assert.match(text, /gh auth login/);
+    // ... and installing the App on the other account is not suggested.
+    assert.equal(/安装链接|installations\/new/.test(text), false);
+    assert.equal(/装到 missing-org|装到.*的账号/.test(text), false);
   } finally {
     await client.close();
     await fake.close();

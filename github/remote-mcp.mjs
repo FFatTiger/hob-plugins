@@ -50,7 +50,7 @@ export class RemoteMcpClient {
   constructor(options = {}) {
     this.url = (options.url || DEFAULT_MCP_URL).trim();
     this.fetchImpl = options.fetch || globalThis.fetch;
-    this.clientInfo = options.clientInfo || { name: "hob-github-plugin", version: "2.0.0" };
+    this.clientInfo = options.clientInfo || { name: "hob-github-plugin", version: "2.1.0" };
     this.sessions = new Map();
     this.nextId = 1;
   }

@@ -15,7 +15,9 @@ const GITHUB_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BIN_DIR = join(GITHUB_DIR, "bin");
 
 async function startHobToolsBridge(serverEnv) {
-  const mcpServer = createGitHubServer({ env: serverEnv });
+  // Empty HOME / GH_CONFIG_DIR: the bridge must never pick up the real gh login on this machine.
+  const home = mkdtempSync(join(tmpdir(), "hob-github-bridge-home-"));
+  const mcpServer = createGitHubServer({ env: { HOME: home, GH_CONFIG_DIR: join(home, "gh"), ...serverEnv } });
   const expectedToken = "hob-tools-test-secret";
   let calls = 0;
   const httpServer = createServer((req, res) => {
@@ -58,7 +60,10 @@ async function startHobToolsBridge(serverEnv) {
     },
     get calls() { return calls; },
     close() {
-      return new Promise((resolve) => httpServer.close(() => resolve()));
+      return new Promise((resolve) => httpServer.close(() => {
+        rmSync(home, { recursive: true, force: true });
+        resolve();
+      }));
     },
   };
 }
@@ -463,6 +468,122 @@ process.stdout.write(JSON.stringify({ token: process.env.GH_TOKEN || null, args,
     await bridgeOff.close();
     await fake.close();
     repo.cleanup();
+    keyTmp.cleanup();
+    rmSync(fakeBinDir, { recursive: true, force: true });
+  }
+});
+
+test("bin/git 与 git-credential-hob：只读命令可用 App 装在别处的令牌，写命令不会借", async () => {
+  const keyTmp = makeTempKeyPair();
+  const fake = await startFakeGitHub({
+    app: { id: 401, slug: "ro-bot" },
+    installations: [{ id: 6100, account: { login: "corp-org" } }],
+    repoInstallations: { "corp-org/web": { id: 6100 } },
+    accessTokenHandler(id) {
+      return { status: 201, body: { token: `ghs_ro_${id}`, expires_at: new Date(Date.now() + 3600_000).toISOString() } };
+    },
+  });
+  // App installed on corp-org/web only; friend-org/demo is someone else's repository.
+  const bridge = await startHobToolsBridge({
+    ...fake.env(),
+    GITHUB_APP_ID: "401",
+    GITHUB_APP_PRIVATE_KEY: readFileSync(keyTmp.keyPath, "utf8"),
+  });
+  const repo = initTempGitRepo("https://github.com/friend-org/demo.git");
+
+  // A stand-in "real git" after the wrapper prints the read-only marker it was given.
+  const fakeGitDir = mkdtempSync(join(tmpdir(), "hob-fallback-fake-git-"));
+  const realGit = execFileSync("sh", ["-c", "command -v git"], { encoding: "utf8" }).trim();
+  writeFileSync(
+    join(fakeGitDir, "git"),
+    `#!/bin/sh\nfor a; do [ "$a" = remote ] && exec ${realGit} "$@"; done\necho "READ=$HOB_GIT_READ_ONLY ARGS $*"\n`,
+  );
+  chmodSync(join(fakeGitDir, "git"), 0o755);
+  const fakePath = { PATH: `${BIN_DIR}${delimiter}${fakeGitDir}${delimiter}${process.env.PATH}` };
+
+  try {
+    const fetchRes = await runBin("git", ["fetch", "origin"], { cwd: repo.dir, env: { ...bridge.env, ...fakePath } });
+    assert.equal(fetchRes.status, 0, fetchRes.stderr);
+    assert.match(fetchRes.stdout, /READ=1/, "fetch 应标成只读，拿到别处的安装令牌");
+
+    const pushRes = await runBin("git", ["push", "origin", "main"], { cwd: repo.dir, env: { ...bridge.env, ...fakePath } });
+    assert.equal(pushRes.status, 0, pushRes.stderr);
+    assert.equal(pushRes.stdout.trim(), "READ= ARGS push origin main", "写命令拿不到写权限时不挂凭据助手");
+
+    const readGet = await runBin("git-credential-hob", ["get"], {
+      env: { ...bridge.env, HOB_GIT_READ_ONLY: "1" },
+      input: "protocol=https\nhost=github.com\npath=friend-org/demo.git\n\n",
+    });
+    assert.equal(readGet.stdout, "username=x-access-token\npassword=ghs_ro_6100\n");
+
+    const writeGet = await runBin("git-credential-hob", ["get"], {
+      env: bridge.env,
+      input: "protocol=https\nhost=github.com\npath=friend-org/demo.git\n\n",
+    });
+    assert.equal(writeGet.stdout, "", "写路径不应该拿到别处的安装令牌");
+  } finally {
+    await bridge.close();
+    await fake.close();
+    repo.cleanup();
+    keyTmp.cleanup();
+    rmSync(fakeGitDir, { recursive: true, force: true });
+  }
+});
+
+test("bin/gh：gh auth 子命令不塞 GH_TOKEN，只读命令用只读凭据", async () => {
+  const keyTmp = makeTempKeyPair();
+  const fakeBinDir = mkdtempSync(join(tmpdir(), "hob-fallback-gh-bin-"));
+  const fakeGhPath = join(fakeBinDir, "gh");
+  writeFileSync(
+    fakeGhPath,
+    `#!/usr/bin/env node
+const args = process.argv.slice(2);
+process.stdout.write(JSON.stringify({ token: process.env.GH_TOKEN || null, args }));
+`,
+    { mode: 0o755 },
+  );
+  chmodSync(fakeGhPath, 0o755);
+
+  const fake = await startFakeGitHub({
+    app: { id: 402, slug: "ro-gh-bot" },
+    installations: [{ id: 6200, account: { login: "corp-org" } }],
+    repoInstallations: { "corp-org/web": { id: 6200 } },
+    accessTokenHandler(id) {
+      return { status: 201, body: { token: `ghs_gh_ro_${id}`, expires_at: new Date(Date.now() + 3600_000).toISOString() } };
+    },
+  });
+  const bridge = await startHobToolsBridge({
+    ...fake.env(),
+    GITHUB_APP_ID: "402",
+    GITHUB_APP_PRIVATE_KEY: readFileSync(keyTmp.keyPath, "utf8"),
+  });
+  const pathWithFakeGh = `${BIN_DIR}${delimiter}${fakeBinDir}${delimiter}${process.env.PATH}`;
+
+  try {
+    const callsBefore = bridge.calls;
+    const authStatus = await runBin("gh", ["auth", "status"], {
+      cwd: tmpdir(),
+      env: { ...bridge.env, PATH: pathWithFakeGh },
+    });
+    assert.equal(authStatus.status, 0, authStatus.stderr);
+    assert.equal(JSON.parse(authStatus.stdout).token, null, "gh auth 应原样交给真 gh");
+    assert.equal(bridge.calls, callsBefore, "gh auth 不该去问插件要凭据");
+
+    const authToken = await runBin("gh", ["auth", "token"], {
+      cwd: tmpdir(),
+      env: { ...bridge.env, PATH: pathWithFakeGh },
+    });
+    assert.equal(JSON.parse(authToken.stdout).token, null);
+
+    const prView = await runBin("gh", ["pr", "view", "1", "-R", "friend-org/demo"], {
+      cwd: tmpdir(),
+      env: { ...bridge.env, PATH: pathWithFakeGh },
+    });
+    assert.equal(prView.status, 0, prView.stderr);
+    assert.equal(JSON.parse(prView.stdout).token, "ghs_gh_ro_6200", "只读 gh 命令可用 App 装在别处的令牌");
+  } finally {
+    await bridge.close();
+    await fake.close();
     keyTmp.cleanup();
     rmSync(fakeBinDir, { recursive: true, force: true });
   }

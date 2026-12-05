@@ -1,7 +1,7 @@
 {
   "name": "github",
   "displayName": "GitHub",
-  "version": "2.0.6",
+  "version": "2.1.0",
   "description": "Connect official GitHub tools and bundled git/gh commands with hob-bot sign-in, your own GitHub App, or a personal access token, with automatic Hob attribution.",
   "homepage": "https://github.com/github/github-mcp-server",
   "userConfig": {
@@ -42,12 +42,12 @@
         "subprocess"
       ],
       "summary": {
-        "zh": "连接 GitHub 官方工具与 git/gh 命令行，支持 hob-bot 登录、自有 GitHub App 或个人访问令牌，自动带 Hob 署名。",
-        "en": "Connect official GitHub tools and git/gh commands via hob-bot sign-in, your own GitHub App, or a personal access token, with automatic Hob attribution."
+        "zh": "连接 GitHub 官方工具与 git/gh 命令行，支持 hob-bot 登录、自有 GitHub App、个人访问令牌或本机 gh 登录，自动带 Hob 署名。",
+        "en": "Connect official GitHub tools and git/gh commands via hob-bot sign-in, your own GitHub App, a personal access token, or the gh CLI login on this machine, with automatic Hob attribution."
       },
       "description": {
-        "zh": "让助手查看和操作 GitHub 上的仓库、issue 和 PR，命令行里的 git、gh 也自动用同一个身份。\n身份三选一：用 hob-bot 登录（最省事，显示成你本人）；填自己的 GitHub App（显示成这个 App 的机器人）；或者填个人访问令牌。",
-        "en": "Let assistants read and work on GitHub repositories, issues and pull requests; git and gh on the command line use the same identity.\nPick one identity: sign in with hob-bot (easiest, acts as you), your own GitHub App (acts as its bot), or a personal access token."
+        "zh": "让助手查看和操作 GitHub 上的仓库、issue 和 PR，命令行里的 git、gh 也自动用同一个身份。\n身份三选一：用 hob-bot 登录（最省事，显示成你本人）；填自己的 GitHub App（显示成这个 App 的机器人）；或者填个人访问令牌。\n取凭据的顺序：先看 App 有没有装在这个仓库上，再依次用 hob-bot 登录、个人访问令牌、本机 gh 登录。App 只装了几个仓库时，读公开仓库还能借用这个 App 在别处的安装；要往别人的仓库或 fork 里写，得用你本人的令牌（个人访问令牌或本机 gh 登录）。",
+        "en": "Let assistants read and work on GitHub repositories, issues and pull requests; git and gh on the command line use the same identity.\nPick one identity: sign in with hob-bot (easiest, acts as you), your own GitHub App (acts as its bot), or a personal access token.\nCredentials are tried in this order: the App installation for that repo, the hob-bot sign-in, a personal access token, and the gh CLI login on this machine. When the App is only installed on a few repositories, reading public repositories can also borrow any installation of the App; writing to someone else's repository or fork needs your own token (personal access token or gh login)."
       }
     }
   }

@@ -1,16 +1,22 @@
 // Minimal zero-dependency stdio MCP test client for testing github/server.mjs.
 
 import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SERVER_PATH = join(dirname(fileURLToPath(import.meta.url)), "..", "server.mjs");
 
 export async function startMcpTestClient(extraEnv = {}) {
+  // Keep the gh CLI away from the real login on this machine: an empty HOME / GH_CONFIG_DIR makes
+  // `gh auth token` fail, which is exactly the "no local gh login" case.
+  const home = mkdtempSync(join(tmpdir(), "hob-github-test-home-"));
   const child = spawn(process.execPath, [SERVER_PATH], {
     env: {
       PATH: process.env.PATH,
-      HOME: process.env.HOME,
+      HOME: home,
+      GH_CONFIG_DIR: join(home, "gh"),
       TMPDIR: process.env.TMPDIR,
       ...extraEnv,
     },
@@ -95,6 +101,7 @@ export async function startMcpTestClient(extraEnv = {}) {
         await exited;
         clearTimeout(timer);
       }
+      rmSync(home, { recursive: true, force: true });
     },
   };
 }

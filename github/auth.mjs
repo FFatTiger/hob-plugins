@@ -1,11 +1,17 @@
 // Identity resolution, GitHub App JWT, hob-bot device-code login, and GitHub API helpers.
-// Priority: 1. GitHub App (JWT + installation token) > 2. hob-bot login > 3. Personal Access Token.
+// Write credentials: 1. GitHub App installation token (this repo) > 2. hob-bot login > 3. Personal
+// Access Token > 4. the gh CLI login already on this machine.
+// Read-only requests that have none of those fall back to any installation of this App (enough for
+// public repositories), then to an anonymous read.
 
+import { execFile } from "node:child_process";
 import { createPrivateKey, randomBytes, sign as cryptoSign } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { HOB_BOT_CO_AUTHOR } from "./attribution.mjs";
+import { findRealBinary } from "./cli-helper.mjs";
 
 export const HOB_BOT_CLIENT_ID = "Iv23liZVDEIT17Ex36pI";
 // A key pasted into a one-line field loses its line breaks; rebuild the PEM layout.
@@ -18,8 +24,9 @@ export function normalizePem(text) {
 
 export const HOB_BOT_INSTALL_URL = "https://github.com/apps/hob-bot/installations/new";
 export const REFRESH_BUFFER_MS = 5 * 60 * 1000;
-export const NO_AUTH_MESSAGE =
-  "未配置 GitHub 身份。请在插件页面点击「登录」（hob-bot），或在配置中填写 GitHub App（App ID 和私钥），或填写个人访问令牌。";
+// How long the gh CLI login lookup stays cached (a miss is retried sooner, in case the user logs in).
+export const LOCAL_GH_TOKEN_TTL_MS = 5 * 60 * 1000;
+export const LOCAL_GH_MISS_TTL_MS = 60 * 1000;
 
 export class AuthError extends Error {
   constructor(message, { code, status } = {}) {
@@ -121,6 +128,10 @@ export function createAuthManager(env = process.env, options = {}) {
   const installationTokenCache = new Map(); // installationId -> { token, expiresAtMs }
   const botUserCache = new Map(); // slug -> { id, login }
   const userByTokenCache = new Map(); // token -> { id, login, name }
+  // The plugin's own bin directory must never be offered as the "real" gh.
+  const pluginBinDir = join(dirname(fileURLToPath(import.meta.url)), "bin");
+  let localGhTokenCache = null; // { value, until }
+  let localGhTokenPending = null;
 
   // hob-bot device-code login state
   let storedAuth = undefined; // undefined = not loaded from disk yet; null = no file
@@ -188,7 +199,7 @@ export function createAuthManager(env = process.env, options = {}) {
     const headers = {
       accept: "application/vnd.github+json",
       "x-github-api-version": "2022-11-28",
-      "user-agent": "hob-github-plugin/2.0.0",
+      "user-agent": "hob-github-plugin/2.1.0",
     };
     if (token) headers.authorization = `Bearer ${token}`;
 
@@ -217,7 +228,7 @@ export function createAuthManager(env = process.env, options = {}) {
       headers: {
         accept: "application/json",
         "content-type": "application/x-www-form-urlencoded",
-        "user-agent": "hob-github-plugin/2.0.0",
+        "user-agent": "hob-github-plugin/2.1.0",
       },
       body,
     });
@@ -438,7 +449,7 @@ export function createAuthManager(env = process.env, options = {}) {
   async function signedOutStatus() {
     if (appConfigured) {
       const slug = (await getAppInfo().catch(() => null))?.slug;
-      return { signedIn: false, optional: true, detail: `正在用 GitHub App${slug ? `（${slug}）` : ""}，不用再登录。App 没装的仓库，可以再用 hob-bot 登录补上。`, startLabel: "用 hob-bot 登录" };
+      return { signedIn: false, optional: true, detail: `正在用 GitHub App${slug ? `（${slug}）` : ""}，不用再登录。App 没装的仓库，会依次用 hob-bot 登录、个人访问令牌、本机 gh 登录兜底；读公开仓库还能用 App 装在别处的令牌。`, startLabel: "用 hob-bot 登录" };
     }
     if (pat) {
       const login = (await getUserForToken(pat))?.login;
@@ -471,9 +482,12 @@ export function createAuthManager(env = process.env, options = {}) {
       // Best effort: still report signed-in user if /user/installations fails.
     }
 
-    const detail = accounts.length > 0
+    const summary = accounts.length > 0
       ? `已登录 ${login} · hob-bot 已装在 ${accounts.join("、")}（[管理安装](${HOB_BOT_INSTALL_URL})）`
       : `已登录 ${login} · hob-bot 尚未安装到任何账号或组织，[去安装 hob-bot](${HOB_BOT_INSTALL_URL})`;
+    const detail = appConfigured
+      ? `${summary}。App 没装的仓库，会依次用 hob-bot 登录、个人访问令牌、本机 gh 登录兜底。`
+      : summary;
 
     return {
       signedIn: true,
@@ -488,17 +502,105 @@ export function createAuthManager(env = process.env, options = {}) {
     return { ok: true };
   }
 
-  async function resolveToken(scope = {}) {
-    let appNotInstalled = false;
+  // The gh CLI already logged in on this machine is a last resort: the wrappers run the real gh
+  // anyway, so this adds no permission the assistant did not already have. Spawning gh is slow, so
+  // the answer (found or not) is kept for a few minutes.
+  function readLocalGhToken() {
+    const realGh = findRealBinary("gh", pluginBinDir);
+    if (!realGh) return Promise.resolve(null);
+    const childEnv = { ...process.env, ...env };
+    // GH_TOKEN would make `gh auth token` print the token we already passed down instead of the login.
+    delete childEnv.GH_TOKEN;
+    delete childEnv.GITHUB_TOKEN;
+    return new Promise((resolve) => {
+      execFile(realGh, ["auth", "token"], {
+        encoding: "utf8",
+        env: childEnv,
+        timeout: 5000,
+        maxBuffer: 64 * 1024,
+        windowsHide: true,
+      }, (error, stdout) => {
+        const token = !error && typeof stdout === "string" ? stdout.trim() : "";
+        resolve(token || null);
+      });
+    });
+  }
 
-    // 1. GitHub App identity
+  function getLocalGhToken() {
+    if (localGhTokenCache && now() < localGhTokenCache.until) {
+      return Promise.resolve(localGhTokenCache.value);
+    }
+    if (!localGhTokenPending) {
+      localGhTokenPending = readLocalGhToken()
+        .catch(() => null)
+        .then((token) => {
+          localGhTokenCache = { value: token, until: now() + (token ? LOCAL_GH_TOKEN_TTL_MS : LOCAL_GH_MISS_TTL_MS) };
+          localGhTokenPending = null;
+          return token;
+        });
+    }
+    return localGhTokenPending;
+  }
+
+  // Reads of public repositories work with any installation of this App, even when the App is not
+  // installed on the target repo. Prefer an installation on the target's account, then any.
+  async function findReadOnlyInstallation(scope) {
+    if (!appConfigured) return null;
+    if (scope.owner) {
+      const onOwner = await findAppInstallation({ owner: scope.owner }).catch(() => null);
+      if (onOwner?.id !== undefined) return onOwner;
+    }
+    return await findAppInstallation({}).catch(() => null);
+  }
+
+  async function installationSettingsUrl(installation) {
+    if (typeof installation?.html_url === "string" && installation.html_url) return installation.html_url;
+    return `${webBase}/settings/installations`;
+  }
+
+  function describeScope(scope) {
+    if (scope.owner && scope.repo) return `${scope.owner}/${scope.repo}`;
+    return scope.owner || "";
+  }
+
+  // Written for the model: say what is missing, why an App token cannot do this job, and the two
+  // routes that do work. Installing the App on someone else's account is not one of them.
+  async function writeAuthError(scope) {
+    const target = describeScope(scope);
+    const parts = [];
+
+    if (!appConfigured) {
+      parts.push(target ? `写不了 ${target}：没有可写的 GitHub 身份（没有 GitHub App、hob-bot 登录、个人访问令牌、本机 gh 登录）。` : "这次写操作没有可用的 GitHub 身份（没有 GitHub App、hob-bot 登录、个人访问令牌、本机 gh 登录）。");
+      parts.push("请在插件页面点「登录」（hob-bot），或在配置里填一个个人访问令牌（classic，勾 repo 权限），或在运行 Hob 的机器上执行 gh auth login，然后重试。");
+      return new AuthError(parts.join(""), { code: "no_write_auth" });
+    }
+
+    parts.push(target
+      ? (scope.repo ? `App 没有装在 ${target} 这个仓库上。` : `App 没有装在这个账号（${target}）的仓库上。`)
+      : "App 没有装在任何仓库上。");
+    const onOwner = scope.owner ? await findAppInstallation({ owner: scope.owner }).catch(() => null) : null;
+    if (onOwner?.id !== undefined) {
+      parts.push(`App 装在这个账号上，只是没把这个仓库加进去。在 App 的安装设置里加上它再试：${await installationSettingsUrl(onOwner)}`);
+    } else {
+      parts.push("App 的安装令牌按 GitHub 规定写不了别人的仓库和 fork。如果要写的是别人的仓库或 fork，可以走另开一个 PR 这条路：把改动推到自己有权限的仓库的新分支（原作者的提交都保留），再从那里开 PR 指回原来的仓库。");
+      parts.push("也可以请用户在 GitHub 插件里填一个个人访问令牌（classic，勾 repo 权限），或在运行 Hob 的机器上执行 gh auth login，然后重试。");
+    }
+    if (!target) parts.push(`安装链接：${await getAppInstallUrl()}`);
+    return new AuthError(parts.join(""), { code: "no_write_auth" });
+  }
+
+  // options.readOnly: the request only reads (MCP read tools, git fetch/clone/ls-remote, gh list/view).
+  // Anything undecided must be treated as a write.
+  async function resolveToken(scope = {}, options = {}) {
+    const readOnly = options.readOnly === true;
+
+    // 1. GitHub App identity installed on this repo
     if (appConfigured) {
       const installation = await findAppInstallation(scope);
       if (installation?.id !== undefined) {
         const token = await getInstallationToken(installation.id);
         return { token, source: "app", installationId: installation.id };
       }
-      appNotInstalled = true;
     }
 
     // 2. hob-bot login identity
@@ -512,16 +614,23 @@ export function createAuthManager(env = process.env, options = {}) {
       return { token: pat, source: "pat" };
     }
 
-    if (appNotInstalled) {
-      const installUrl = await getAppInstallUrl();
-      const target = scope.owner || "";
-      const msg = target
-        ? `这个 App 没有装在 ${target} 上，也没有登录或令牌。安装链接：${installUrl}`
-        : `这个 App 没有装在任何账号或组织上，也没有登录或令牌。安装链接：${installUrl}`;
-      throw new AuthError(msg, { code: "app_not_installed" });
+    // 4. gh CLI login already on this machine
+    const localGhToken = await getLocalGhToken();
+    if (localGhToken) {
+      return { token: localGhToken, source: "local-gh" };
     }
 
-    throw new AuthError(NO_AUTH_MESSAGE, { code: "no_auth" });
+    if (readOnly) {
+      const installation = await findReadOnlyInstallation(scope);
+      if (installation?.id !== undefined) {
+        const token = await getInstallationToken(installation.id);
+        return { token, source: "app-any", installationId: installation.id };
+      }
+      // Public repositories can be read without credentials; callers decide how to proceed.
+      return { token: null, source: "anonymous" };
+    }
+
+    throw await writeAuthError(scope);
   }
 
   async function getBotUser(slug, token) {
@@ -559,13 +668,17 @@ export function createAuthManager(env = process.env, options = {}) {
     return null;
   }
 
-  async function resolveCommandCredentials(scope = {}) {
-    const resolved = await resolveToken(scope);
+  async function resolveCommandCredentials(scope = {}, options = {}) {
+    const resolved = await resolveToken(scope, options);
+    if (!resolved.token) {
+      // Anonymous read: the wrappers run git/gh without a token and let it read public data.
+      return { token: null, attribution };
+    }
     let authorName;
     let authorEmail;
     let isHobBotSelf = false;
 
-    if (resolved.source === "app") {
+    if (resolved.source === "app" || resolved.source === "app-any") {
       const appInfo = await getAppInfo();
       const slug = appInfo?.slug;
       if (slug) {

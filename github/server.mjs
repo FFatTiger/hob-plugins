@@ -6,7 +6,7 @@ import { appendAttribution, appendCoAuthor, commitMessageArg, shouldAttributeToo
 import { AuthError, createAuthManager, extractScopeFromArgs } from "./auth.mjs";
 import { RemoteMcpClient } from "./remote-mcp.mjs";
 
-const SERVER_INFO = { name: "github", version: "2.0.6" };
+const SERVER_INFO = { name: "github", version: "2.1.0" };
 const DEFAULT_PROTOCOL_VERSION = "2025-03-26";
 
 function errorToolResult(message) {
@@ -59,11 +59,15 @@ const COMMAND_TOOLS = [
       properties: {
         owner: { type: "string", description: "Optional repository owner (user or organization)." },
         repo: { type: "string", description: "Optional repository name." },
+        read: { type: "boolean", description: "True when the command only reads (fetch, clone, ls-remote, list, view)." },
       },
     },
     _meta: { ui: { visibility: ["app"] }, "hob/command": true },
   },
 ];
+
+const ANONYMOUS_MCP_MESSAGE =
+  "没有可用的 GitHub 凭据，连不上 GitHub 的 MCP 服务（它要令牌才能连）。请在插件页面点「登录」（hob-bot），或在配置里填一个个人访问令牌，或在运行 Hob 的机器上执行 gh auth login，然后重试。";
 
 export function createGitHubServer(options = {}) {
   const env = options.env || process.env;
@@ -83,17 +87,20 @@ export function createGitHubServer(options = {}) {
     ["hob_login_logout", async () => structuredToolResult(await auth.loginLogout())],
     ["command_credentials", async (args) => {
       const scope = extractScopeFromArgs(args);
-      return structuredToolResult(await auth.resolveCommandCredentials(scope));
+      return structuredToolResult(await auth.resolveCommandCredentials(scope, { readOnly: args?.read === true }));
     }],
     ...(options.internalHandlers ? options.internalHandlers.entries() : []),
   ]);
   let cachedRemoteTools = [];
+  // Tools the remote MCP server marks read-only; every other tool (and every unknown one) counts as a
+  // write, so it only runs with credentials that can actually write.
+  const remoteReadOnlyTools = new Set();
 
   async function listTools() {
     let remoteTools = [];
     let tokenResult = null;
     try {
-      tokenResult = await auth.resolveToken({});
+      tokenResult = await auth.resolveToken({}, { readOnly: true });
     } catch (error) {
       if (!(error instanceof AuthError)) {
         console.error(`[github-mcp] failed to resolve auth for tools/list: ${error?.message || error}`);
@@ -104,6 +111,10 @@ export function createGitHubServer(options = {}) {
       try {
         remoteTools = await remote.listTools(tokenResult.token);
         cachedRemoteTools = remoteTools;
+        remoteReadOnlyTools.clear();
+        for (const tool of remoteTools) {
+          if (tool?.annotations?.readOnlyHint === true) remoteReadOnlyTools.add(tool.name);
+        }
       } catch (error) {
         console.error(`[github-mcp] failed to list remote tools: ${error?.message || error}`);
         remoteTools = cachedRemoteTools;
@@ -127,9 +138,12 @@ export function createGitHubServer(options = {}) {
     let tokenResult;
     try {
       const scope = extractScopeFromArgs(args);
-      tokenResult = await auth.resolveToken(scope);
+      tokenResult = await auth.resolveToken(scope, { readOnly: remoteReadOnlyTools.has(name) });
     } catch (error) {
       return errorToolResult(error instanceof Error ? error.message : String(error));
+    }
+    if (!tokenResult.token) {
+      return errorToolResult(ANONYMOUS_MCP_MESSAGE);
     }
 
     const forwardArgs = args && typeof args === "object" ? { ...args } : {};

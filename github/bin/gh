@@ -56,6 +56,31 @@ function parseGhScopeAndCommand(args) {
   return { scope, positionals };
 }
 
+// Read-only gh subcommands can run with an App installation from somewhere else (enough for public
+// repositories). Anything not listed here, including `gh api`, counts as a write.
+const READ_ONLY_SUBCOMMANDS = {
+  repo: ["view", "list"],
+  pr: ["view", "list", "diff", "checks", "status"],
+  issue: ["view", "list", "status"],
+  release: ["view", "list", "download"],
+  run: ["view", "list", "download"],
+  workflow: ["view", "list"],
+  label: ["list"],
+  gist: ["list", "view"],
+  ruleset: ["view", "list"],
+  cache: ["list"],
+  secret: ["list"],
+  variable: ["list"],
+  codespace: ["list", "view"],
+};
+
+function isReadOnlyGhCommand(positionals) {
+  const [group, sub] = positionals;
+  if (!group) return false;
+  if (group === "search" || group === "status" || group === "version") return true;
+  return (READ_ONLY_SUBCOMMANDS[group] || []).includes(sub);
+}
+
 async function readStdinText() {
   let text = "";
   process.stdin.setEncoding("utf8");
@@ -65,13 +90,20 @@ async function readStdinText() {
 
 const rawArgs = process.argv.slice(2);
 const { scope: flagScope, positionals } = parseGhScopeAndCommand(rawArgs);
-let scope = flagScope;
-if (!scope.owner) {
-  const realGit = findRealBinary("git", selfDir);
-  scope = detectGitHubRemote(realGit, process.cwd());
+
+// `gh auth ...` asks gh about its own login state; injecting our token would hide the real answer.
+const isAuthCommand = positionals[0] === "auth";
+
+let creds = null;
+if (!isAuthCommand) {
+  let scope = flagScope;
+  if (!scope.owner) {
+    const realGit = findRealBinary("git", selfDir);
+    scope = detectGitHubRemote(realGit, process.cwd());
+  }
+  creds = await fetchHobCredentials(scope, { read: isReadOnlyGhCommand(positionals) });
 }
 
-const creds = await fetchHobCredentials(scope);
 const childEnv = { ...process.env };
 if (!childEnv.GH_TOKEN && creds?.token) {
   childEnv.GH_TOKEN = creds.token;

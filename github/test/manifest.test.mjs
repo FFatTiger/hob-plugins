@@ -6,12 +6,12 @@ import test from "node:test";
 
 const GITHUB_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-test("plugin.json 与 mcp.json 符合 2.0.0 规范且 bin 命令可执行", () => {
+test("plugin.json 与 mcp.json 符合 2.0 规范且 bin 命令可执行", () => {
   const manifest = JSON.parse(readFileSync(join(GITHUB_DIR, "plugin.json"), "utf8"));
   const mcp = JSON.parse(readFileSync(join(GITHUB_DIR, "mcp.json"), "utf8"));
 
   assert.equal(manifest.name, "github");
-  assert.equal(manifest.version, "2.0.6");
+  assert.equal(manifest.version, "2.1.0");
   assert.equal(manifest.extensions["com.hob.plugins"].bin, "bin");
   assert.ok(manifest.extensions["com.hob.plugins"].summary.zh);
   assert.ok(manifest.extensions["com.hob.plugins"].summary.en);

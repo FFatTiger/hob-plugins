@@ -93,7 +93,7 @@ export function detectGitHubRemote(realGit, cwd) {
   return {};
 }
 
-export async function fetchHobCredentials(scope = {}) {
+export async function fetchHobCredentials(scope = {}, { read = false } = {}) {
   const url = process.env.HOB_TOOLS_URL;
   const token = process.env.HOB_TOOLS_TOKEN;
   if (!url || !token) return null;
@@ -101,6 +101,7 @@ export async function fetchHobCredentials(scope = {}) {
   const args = {};
   if (scope.owner) args.owner = scope.owner;
   if (scope.repo) args.repo = scope.repo;
+  if (read) args.read = true;
 
   try {
     const response = await fetch(url, {
