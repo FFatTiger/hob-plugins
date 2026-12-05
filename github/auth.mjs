@@ -449,7 +449,7 @@ export function createAuthManager(env = process.env, options = {}) {
   async function signedOutStatus() {
     if (appConfigured) {
       const slug = (await getAppInfo().catch(() => null))?.slug;
-      return { signedIn: false, optional: true, detail: `正在用 GitHub App${slug ? `（${slug}）` : ""}，不用再登录。App 没装的仓库，会依次用 hob-bot 登录、个人访问令牌、本机 gh 登录兜底；读公开仓库还能用 App 装在别处的令牌。`, startLabel: "用 hob-bot 登录" };
+      return { signedIn: false, optional: true, detail: `正在用 GitHub App${slug ? `（${slug}）` : ""}，不用再登录。App 没装的仓库，会依次用 hob-bot 登录、个人访问令牌、本机 gh 登录兜底；往别人的 fork 推只能用个人访问令牌或本机 gh 登录。`, startLabel: "用 hob-bot 登录" };
     }
     if (pat) {
       const login = (await getUserForToken(pat))?.login;
@@ -486,7 +486,7 @@ export function createAuthManager(env = process.env, options = {}) {
       ? `已登录 ${login} · hob-bot 已装在 ${accounts.join("、")}（[管理安装](${HOB_BOT_INSTALL_URL})）`
       : `已登录 ${login} · hob-bot 尚未安装到任何账号或组织，[去安装 hob-bot](${HOB_BOT_INSTALL_URL})`;
     const detail = appConfigured
-      ? `${summary}。App 没装的仓库，会依次用 hob-bot 登录、个人访问令牌、本机 gh 登录兜底。`
+      ? `${summary}。App 没装的仓库，会依次用 hob-bot 登录、个人访问令牌、本机 gh 登录兜底；往别人的 fork 推只能用个人访问令牌或本机 gh 登录。`
       : summary;
 
     return {
@@ -603,8 +603,11 @@ export function createAuthManager(env = process.env, options = {}) {
       }
     }
 
-    // 2. hob-bot login identity
-    const loginToken = await getLoginToken();
+    // 2. hob-bot login identity. Its token is a user token of the hob-bot App, so it only reaches repos
+    // hob-bot is installed on. When the configured App is hob-bot itself and just missed this repo, a
+    // write with the login would fail too: skip it and let the personal token or the gh login write.
+    const sameAppMissed = appConfigured && !readOnly && (await getAppInfo().catch(() => null))?.slug === "hob-bot";
+    const loginToken = sameAppMissed ? null : await getLoginToken();
     if (loginToken) {
       return { token: loginToken, source: "login" };
     }

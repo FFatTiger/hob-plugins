@@ -9,7 +9,7 @@ import { startMcpTestClient } from "./mcp-client.mjs";
 
 // Fake GitHub + App fixtures shared by these tests: the App is installed on corp-org/web only,
 // own-org has the App on the account but not on the repo, and friend-org/demo is someone else's.
-async function startFixture() {
+async function startFixture(slug = "corp-app") {
   const dir = mkdtempSync(join(tmpdir(), "hob-github-fallback-"));
   const { privateKey } = generateKeyPairSync("rsa", {
     modulusLength: 2048,
@@ -20,7 +20,7 @@ async function startFixture() {
   writeFileSync(keyPath, privateKey, { mode: 0o600 });
 
   const fake = await startFakeGitHub({
-    app: { id: 400, slug: "corp-app" },
+    app: { id: 400, slug },
     installations: [
       { id: 4100, account: { login: "corp-org" } },
       { id: 4200, account: { login: "own-org" } },
@@ -41,7 +41,7 @@ async function startFixture() {
       ghp_local_gh: { id: 1003, login: "carol" },
     },
     usersByLogin: {
-      "corp-app[bot]": { id: 555, login: "corp-app[bot]" },
+      [`${slug}[bot]`]: { id: 555, login: `${slug}[bot]` },
     },
   });
 
@@ -133,6 +133,30 @@ test("App 没装在这个仓库时，写操作依次落到 hob-bot 登录、个�
     fixture.cleanup();
     login.cleanup();
     fakeGh.cleanup();
+  }
+});
+
+test("配的 App 就是 hob-bot 时，它没装的仓库写操作跳过 hob-bot 登录（同一个 App 也写不进去），落到个人访问令牌", async () => {
+  const fixture = await startFixture("hob-bot");
+  const login = makeTempDir("hob-fallback-login-");
+  writeFileSync(join(login.dir, "auth.json"), JSON.stringify({
+    accessToken: "ghu_login_user",
+    expiresAt: Date.now() + 60 * 60 * 1000,
+  }), { mode: 0o600 });
+  const client = await startMcpTestClient({
+    ...fixture.appEnv,
+    GITHUB_PLUGIN_DATA: login.dir,
+    GITHUB_PERSONAL_ACCESS_TOKEN: "ghp_pat_user",
+  });
+  try {
+    const res = await client.callTool("create_issue", { owner: "friend-org", repo: "demo", title: "T" });
+    assert.equal(res.isError, undefined, await textOf(res));
+    assert.equal(JSON.parse(res.content[0].text).token, "ghp_pat_user");
+  } finally {
+    await client.close();
+    await fixture.fake.close();
+    fixture.cleanup();
+    login.cleanup();
   }
 });
 
