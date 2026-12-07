@@ -155,3 +155,11 @@ npm view <pkg>@<version> dist.integrity
 - 所有持久数据（JSON、SQLite、上传文件等）必须写入环境变量 `HOB_APP_DATA` 指向的目录。不要把可变数据写进代码目录：更新时会切换到新版本代码目录，并只保留上一个旧版本。
 - `setup` 应保持幂等和可重复；更新时若 `setup` 失败，Hob 会自动回退并重新拉起旧版本。
 - 提交前运行 `node scripts/build-index.mjs` 和 `node scripts/validate-apps.mjs`。
+
+### 从 Hob 发布应用
+
+在 Hob 的应用详情页点击**发布到市场**（已有发布记录或修改过的市场应用显示**发布新版本**），并选择支持发布的 Git 市场来源：
+
+1. **前置与导出检查**：确认已安装、启用并登录 `github` 插件。Hob 会派发发布任务协助整理 `app.json` 与 `HOB_APP_DATA` 数据分离；代码导出时自动排除 `.env*`、`node_modules`、`.git`、数据库与日志文件、超过 `5 MB` 的文件及指向目录外的符号链接，遇到硬编码密钥会直接拒绝发布，并通过确认卡列出完整文件清单后再导出。
+2. **发布到自己的 Fork / 自有 Git 源**：克隆你的仓库，将导出的目录复制到 `apps/<id>/`，运行 `node scripts/build-index.mjs` 和 `node scripts/validate-apps.mjs`，确认无误后提交并直接推送到默认分支；其他用户添加并刷新该市场源即可看到并安装你的应用。
+3. **向官方仓库 `FFatTiger/hob-plugins` 提交 PR**：Fork `FFatTiger/hob-plugins` 并新建特性分支，将导出的目录复制到 `apps/<id>/`，运行 `node scripts/build-index.mjs` 和 `node scripts/validate-apps.mjs`，推送分支到你的 Fork 后向 `FFatTiger/hob-plugins` 发起 Pull Request（不要尝试直接推送到官方上游仓库）。

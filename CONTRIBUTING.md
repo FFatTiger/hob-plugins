@@ -153,3 +153,11 @@ Apps are standalone programs hosted under `apps/<id>/` (see [`apps/example-notes
 - Read `process.env.HOB_APP_DATA` for all persistent state (files, SQLite DBs, JSON stores). Never write mutable data into the code directory, because updates swap to a new versioned code directory and delete versions older than the previous one.
 - Keep `setup` deterministic and self-contained; if `setup` exits non-zero during an update, Hob automatically rolls back to the previous running version.
 - Run `node scripts/build-index.mjs` and `node scripts/validate-apps.mjs` before committing.
+
+### Publishing an App from Hob
+
+In Hob, click **Publish to Market** (**Publish New Version** for subsequent releases) on an app's detail page and choose a Git-backed market source:
+
+1. **Prerequisites**: Make sure the `github` plugin is installed, enabled, and signed in. Hob dispatches a publish job that validates `app.json`, isolates persistent data under `HOB_APP_DATA`, excludes `.env*`, `node_modules`, `.git`, database/log files, oversized files (`> 5 MB`), and out-of-directory symlinks, blocks hardcoded secrets, and presents an approval card listing the exact files before exporting.
+2. **Publishing to your own fork / custom Git source**: Clone your repository, copy the exported release directory into `apps/<id>/`, run `node scripts/build-index.mjs` and `node scripts/validate-apps.mjs`, then commit and push directly to the default branch. Users who add your repository URL as a market source will see the app after refreshing.
+3. **Submitting a PR to the official `FFatTiger/hob-plugins` repository**: Fork `FFatTiger/hob-plugins`, create a feature branch, copy the exported release directory into `apps/<id>/`, run `node scripts/build-index.mjs` and `node scripts/validate-apps.mjs`, push the branch to your fork, and open a Pull Request targeting `FFatTiger/hob-plugins` (do not push directly to upstream).
