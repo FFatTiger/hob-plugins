@@ -133,3 +133,25 @@ npm view <pkg>@<version> dist.integrity
 - 按 semver 递增 `plugin.json` 中的 `version`（修复升补丁号，兼容增强升次版本号，破坏性变更升主版本号）。
 - 若新增必填 `userConfig` 或扩展 `permissions`，请在 PR 中明确标注（插件能力扩大时，Hob 会在更新时要求用户重新确认）。
 - 运行 `node scripts/build-index.mjs`，若文件清单有变化一并提交 `index.json`。
+
+## 应用
+
+应用是放在 `apps/<id>/` 下的常驻程序（参考示例 [`apps/example-notes/`](apps/example-notes/)）。
+
+### 目录结构与 `app.json`
+
+- **目录名与 `id`**：满足 `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`（小写字母、数字和连字符，最长 63 字符）。
+- **禁止符号链接与硬编码密钥**：`node scripts/validate-apps.mjs` 会校验全部 `app.json` 并扫描敏感密钥。
+- **`app.json` 字段**：
+  - 必填：`id`、`version`（semver）、`name`、`description`、`web`（布尔值）、`autostart`（布尔值）、`license`
+  - `run`（仅 `web: true` 且存在 `index.html` 的纯静态网页可省略）：在代码目录中运行的启动命令
+  - `setup`（可选）：安装和每次更新后在代码目录里执行一次的命令（如 `"npm ci --omit=dev"`）
+  - `icon`（可选）：应用目录内的图标相对路径
+  - `config`（可选）：用户配置项（结构同 `userConfig`），以同名环境变量注入程序；密钥类项必须标 `"sensitive": true`
+  - `minHobVersion`（可选 semver）、`homepage`（可选 `http`/`https` 链接）
+
+### 数据分离（`HOB_APP_DATA`）与 `setup`
+
+- 所有持久数据（JSON、SQLite、上传文件等）必须写入环境变量 `HOB_APP_DATA` 指向的目录。不要把可变数据写进代码目录：更新时会切换到新版本代码目录，并只保留上一个旧版本。
+- `setup` 应保持幂等和可重复；更新时若 `setup` 失败，Hob 会自动回退并重新拉起旧版本。
+- 提交前运行 `node scripts/build-index.mjs` 和 `node scripts/validate-apps.mjs`。

@@ -16,6 +16,30 @@ Each plugin lives in its own directory, named with its ID (letters, digits, `_` 
 
 The generated index lists each ID, directory path and relative file paths. Hob can also read an index without `files` over HTTP; in that case it retrieves only `plugin.json`, `mcp.json` and the declared icon. A git source includes the complete plugin directory.
 
+## Apps
+
+Apps live under `apps/<id>/`, where `<id>` uses lowercase letters, digits, and hyphens (up to 63 characters). Each app directory includes:
+
+- `app.json`: app manifest with:
+  - `id`: matches the directory name (`^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`)
+  - `version`: semver string (e.g. `"1.0.0"`)
+  - `name`: display name
+  - `description`: one-line summary
+  - `web`: boolean; `true` if the app serves a web UI on `PORT`
+  - `autostart`: boolean; whether Hob starts the app automatically on startup
+  - `license`: SPDX license identifier (e.g. `"MIT"`)
+  - `run` (optional when `web` is `true` with `index.html`): start command run inside the app code directory
+  - `setup` (optional): command run once after install and each update inside the app code directory (e.g. `"npm ci --omit=dev"`)
+  - `icon` (optional): relative image path inside the app directory
+  - `config` (optional): user-configurable variables (same schema as `userConfig`), passed as environment variables
+  - `minHobVersion` (optional): minimum Hob semver version
+  - `homepage` (optional): project URL (`http` or `https`)
+- Code and assets required to run the app (see [`apps/example-notes/`](apps/example-notes/)).
+
+Persistent data must be written to the directory given by the `HOB_APP_DATA` environment variable, never inside the code directory. The code directory is replaced on updates, while `HOB_APP_DATA` is preserved across restarts, updates, and rollbacks.
+
+If your app needs dependencies or a build step, declare `"setup"` in `app.json`. Hob runs `setup` in the installed code directory during installation and after each update before switching over.
+
 ## Contributing
 
 To add a new plugin or update an existing one in the official source, see [CONTRIBUTING.md](CONTRIBUTING.md) ([简体中文](CONTRIBUTING.zh-CN.md)) for directory layout, provider dependency pinning, security requirements, and the PR workflow.

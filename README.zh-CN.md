@@ -16,6 +16,30 @@
 
 生成的索引记录每个插件的 ID、目录路径和相对文件清单。HTTP 索引也可以不写 `files`，此时 Hob 只取 `plugin.json`、`mcp.json` 和声明的图标；git 源包含完整的插件目录。
 
+## 应用
+
+应用放在 `apps/<id>/` 目录下，`<id>` 只包含小写字母、数字和连字符（最长 63 个字符）。每个应用目录包含：
+
+- `app.json`：应用清单，字段如下：
+  - `id`：与目录名一致（`^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`）
+  - `version`：semver 版本号（如 `"1.0.0"`）
+  - `name`：显示名称
+  - `description`：一句话说明
+  - `web`：布尔值，有网页时为 `true`（监听环境变量 `PORT`）
+  - `autostart`：布尔值，是否随 Hob 启动自动运行
+  - `license`：开源许可证（如 `"MIT"`）
+  - `run`（纯静态网页且有 `index.html` 时可不填）：在代码目录里执行的启动命令
+  - `setup`（可选）：安装和每次更新后在代码目录里跑一次的命令（如 `"npm ci --omit=dev"`）
+  - `icon`（可选）：应用目录内的图标相对路径
+  - `config`（可选）：需要用户填写的配置项（结构同 `userConfig`），以同名环境变量传给程序
+  - `minHobVersion`（可选）：最低支持的 Hob 版本（semver）
+  - `homepage`（可选）：项目主页地址（`http` 或 `https`）
+- 运行所需的全部代码与资源（参考 [`apps/example-notes/`](apps/example-notes/)）。
+
+应用产生的数据必须写到环境变量 `HOB_APP_DATA` 指向的目录，不要写进代码目录。代码目录只放代码，更新时会整体替换；`HOB_APP_DATA` 在重启、更新和回滚时都会原样保留。
+
+需要安装依赖或构建步骤时，在 `app.json` 里填写 `setup`。Hob 会在安装和每次更新切换前，先在新的代码目录里执行一次 `setup`。
+
 ## 参与贡献
 
 向官方源提交新插件或更新现有插件，请参阅 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)），了解目录规范、供应商依赖锁死、安全审查标准与 PR 流程。

@@ -131,3 +131,25 @@ Every PR undergoes a security and functionality review before merge. To avoid ba
 - Bump `version` in `plugin.json` using semver (`patch` for fixes, `minor` for backwards-compatible additions, `major` for breaking config/behavior changes).
 - Note any newly required `userConfig` fields or `permissions` in the PR description (Hob prompts users to re-approve when a plugin's declared capabilities expand).
 - Run `node scripts/build-index.mjs` and commit `index.json` if the file list changed.
+
+## Apps
+
+Apps are standalone programs hosted under `apps/<id>/` (see [`apps/example-notes/`](apps/example-notes/)).
+
+### Directory layout and `app.json`
+
+- **Directory name / `id`**: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$` (lowercase letters, digits, hyphens, max 63 chars).
+- **No symlinks or hardcoded secrets**: `node scripts/validate-apps.mjs` checks every app manifest and scans for leaked tokens/keys.
+- **`app.json` fields**:
+  - `id`, `version` (semver), `name`, `description`, `web` (boolean), `autostart` (boolean), `license`
+  - `run` (optional only when `web: true` and `index.html` exists)
+  - `setup` (optional): command executed once inside the versioned code directory during installation and after every update (e.g. `"npm ci --omit=dev"`)
+  - `icon` (optional): relative image path inside the app directory
+  - `config` (optional): user-configurable environment variables using the same schema as `userConfig`; mark tokens/passwords `"sensitive": true`
+  - `minHobVersion` (optional semver), `homepage` (optional `http`/`https` URL)
+
+### Data separation (`HOB_APP_DATA`) and `setup`
+
+- Read `process.env.HOB_APP_DATA` for all persistent state (files, SQLite DBs, JSON stores). Never write mutable data into the code directory, because updates swap to a new versioned code directory and delete versions older than the previous one.
+- Keep `setup` deterministic and self-contained; if `setup` exits non-zero during an update, Hob automatically rolls back to the previous running version.
+- Run `node scripts/build-index.mjs` and `node scripts/validate-apps.mjs` before committing.

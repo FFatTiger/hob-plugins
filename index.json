@@ -129,5 +129,16 @@
         "test/launch.test.mjs"
       ]
     }
+  ],
+  "apps": [
+    {
+      "id": "example-notes",
+      "path": "apps/example-notes",
+      "files": [
+        "app.json",
+        "icon.svg",
+        "server.mjs"
+      ]
+    }
   ]
 }

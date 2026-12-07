@@ -1,0 +1,19 @@
+{
+  "id": "example-notes",
+  "version": "1.0.0",
+  "name": "便签本",
+  "description": "随手记几条便签的网页应用，数据存在 HOB_APP_DATA 下的 JSON 文件里。",
+  "icon": "icon.svg",
+  "run": "node server.mjs",
+  "web": true,
+  "autostart": true,
+  "config": {
+    "NOTE_TITLE": {
+      "type": "string",
+      "title": "标题",
+      "description": "显示在页面顶部的标题",
+      "default": "便签本"
+    }
+  },
+  "license": "MIT"
+}

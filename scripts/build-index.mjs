@@ -2,6 +2,7 @@
 import { existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateAppsRoot } from "./validate-apps.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const validId = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
@@ -22,10 +23,16 @@ function filesIn(root, dir = root) {
 }
 
 const plugins = [];
+const apps = [];
 let prior = [];
-try { const index = json(join(root, "index.json")); if (Array.isArray(index.plugins)) prior = index.plugins.map(item => item.id); } catch { /* A new source has no index yet. */ }
+let priorApps = [];
+try {
+  const index = json(join(root, "index.json"));
+  if (Array.isArray(index.plugins)) prior = index.plugins.map(item => item.id);
+  if (Array.isArray(index.apps)) priorApps = index.apps.map(item => item.id);
+} catch { /* A new source has no index yet. */ }
 for (const entry of readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-  if (!entry.isDirectory() || entry.name === "scripts" || entry.name.startsWith(".")) continue;
+  if (!entry.isDirectory() || entry.name === "scripts" || entry.name === "apps" || entry.name.startsWith(".")) continue;
   if (!validId.test(entry.name)) throw new Error(`Invalid plugin id: ${entry.name}`);
   const dirRoot = join(root, entry.name);
   const manifest = json(join(dirRoot, "plugin.json"));
@@ -64,4 +71,11 @@ plugins.sort((a, b) => {
   const ai = prior.indexOf(a.id), bi = prior.indexOf(b.id);
   return (ai < 0 ? Number.MAX_SAFE_INTEGER : ai) - (bi < 0 ? Number.MAX_SAFE_INTEGER : bi) || a.id.localeCompare(b.id);
 });
-writeFileSync(join(root, "index.json"), `${JSON.stringify({ name: "Hob 官方", plugins }, null, 2)}\n`);
+for (const appEntry of validateAppsRoot(join(root, "apps"))) {
+  apps.push({ id: appEntry.id, path: `apps/${appEntry.id}`, files: filesIn(appEntry.dir) });
+}
+apps.sort((a, b) => {
+  const ai = priorApps.indexOf(a.id), bi = priorApps.indexOf(b.id);
+  return (ai < 0 ? Number.MAX_SAFE_INTEGER : ai) - (bi < 0 ? Number.MAX_SAFE_INTEGER : bi) || a.id.localeCompare(b.id);
+});
+writeFileSync(join(root, "index.json"), `${JSON.stringify({ name: "Hob 官方", plugins, apps }, null, 2)}\n`);

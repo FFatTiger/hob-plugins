@@ -17,3 +17,5 @@ jobs:
         run: |
           node scripts/build-index.mjs
           git diff --exit-code index.json
+      - name: Validate apps and scan secrets
+        run: node scripts/validate-apps.mjs
