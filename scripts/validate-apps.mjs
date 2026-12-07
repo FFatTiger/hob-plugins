@@ -25,12 +25,12 @@ const CONFIG_KEY_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const CONFIG_FIELDS = new Set(["type", "title", "description", "required", "default", "options", "multiple", "sensitive", "min", "max"]);
 const CONFIG_TYPES = new Set(["string", "number", "boolean", "file", "directory"]);
 
-const FORBIDDEN_FILES = new Set([".env", ".env.local", ".env.production", ".env.development", "id_rsa", "id_ed25519", "secrets.json", "credentials.json"]);
-const FORBIDDEN_EXT_RE = /\.(?:pem|key|p12|pfx)$/i;
+export const FORBIDDEN_FILES = new Set([".env", ".env.local", ".env.production", ".env.development", "id_rsa", "id_ed25519", "secrets.json", "credentials.json"]);
+export const FORBIDDEN_EXT_RE = /\.(?:pem|key|p12|pfx)$/i;
 
-const SECRET_PATTERNS = [
+export const SECRET_PATTERNS = [
   { name: "private key", re: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/ },
-  { name: "sk-* API key", re: /\bsk-(?:ant-[A-Za-z0-9_-]{20,}|proj-[A-Za-z0-9_-]{20,}|live_[A-Za-z0-9]{16,}|test_[A-Za-z0-9]{16,}|[A-Za-z0-9]{20,})\b/ },
+  { name: "sk-* API key", re: /\bsk-(?:ant-[A-Za-z0-9_-]{20,}|proj-[A-Za-z0-9_-]{20,}|live_[A-Za-z0-9]{16,}|test_[A-Za-z0-9]{16,}|[A-Za-z0-9_-]{20,})\b/ },
   { name: "GitHub token", re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b/ },
   { name: "AWS access key", re: /\bAKIA[0-9A-Z]{16}\b/ },
   { name: "Slack token", re: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/ },
@@ -38,7 +38,7 @@ const SECRET_PATTERNS = [
   { name: "GitLab token", re: /\bglpat-[A-Za-z0-9_-]{20,}\b/ },
   { name: "npm token", re: /\bnpm_[A-Za-z0-9]{20,}\b/ },
   { name: "Bearer token", re: /Bearer\s+(?!\$\{)[A-Za-z0-9._-]{24,}/ },
-  { name: "hardcoded secret", re: /(?:api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|private[_-]?key|password)\s*[:=]\s*["'](?!\$\{|<|your[_-]|example|placeholder|changeme|dummy|test)[A-Za-z0-9/+=_.-]{16,}["']/i },
+  { name: "hardcoded secret", re: /(?:api[_-]?key|api[_-]?secret|secret(?:[_-]?key)?|access[_-]?token|auth[_-]?token|private[_-]?key|token|password|passwd)["']?\s*[:=]\s*["'](?!\$\{|<|your[_-]|example|placeholder|changeme|dummy|test)[A-Za-z0-9/+=_.-]{16,}["']/i },
 ];
 
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
