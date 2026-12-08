@@ -17,6 +17,12 @@ function fail(message) {
   process.exit(1);
 }
 
+// BW_FAKE_FAIL=1：一律拒绝保存；=echo：拒绝时把请求里的登录信息回显到 stderr（真 bw 解析失败时也可能带出请求内容），用来看服务端会不会把密码和两步验证密钥从错误信息里抹掉
+function refuseIfAsked(item) {
+  if (process.env.BW_FAKE_FAIL === "1") fail("假 Bitwarden 拒绝保存");
+  if (process.env.BW_FAKE_FAIL === "echo") fail(`假 Bitwarden 拒绝保存：${JSON.stringify(item.login)}`);
+}
+
 // 和真 bw 一样：create / edit 的内容要先 base64 编码（bw encode），直接给 JSON 就解析失败
 function decoded(value) {
   try { return JSON.parse(Buffer.from(String(value), "base64").toString("utf8")); }
@@ -56,6 +62,7 @@ if (command === "status") {
   if (!item) fail("没有这个登录");
   process.stdout.write(`${JSON.stringify(item)}\n`);
 } else if (command === "get" && subcommand === "totp") {
+  // 插件已经不用这条命令（secret 返回库里存的原始密钥）。假 bw 照样答一个当前验证码，测试据此分辨 secret 返回的是密钥还是验证码
   if (!db.items.some((entry) => entry.id === rest[0])) fail("没有这个登录");
   process.stdout.write("123456\n");
 } else if (command === "generate") {
@@ -73,16 +80,16 @@ if (command === "status") {
   save(db);
   process.stdout.write(`${JSON.stringify({ id, name: folder.name })}\n`);
 } else if (command === "create" && subcommand === "item") {
-  if (process.env.BW_FAKE_FAIL === "1") fail("假 Bitwarden 拒绝保存");
   const item = decoded(rest[0]);
+  refuseIfAsked(item);
   const created = { ...item, id: `login-${db.items.length + 1}` };
   db.items.push(created);
   save(db);
   process.stdout.write(`${JSON.stringify(created)}\n`);
 } else if (command === "edit" && subcommand === "item") {
-  if (process.env.BW_FAKE_FAIL === "1") fail("假 Bitwarden 拒绝保存");
   const id = rest[0];
   const replacement = decoded(rest[1]);
+  refuseIfAsked(replacement);
   const index = db.items.findIndex((entry) => entry.id === id);
   if (index < 0) fail("没有这个登录");
   db.items[index] = { ...replacement, id };
