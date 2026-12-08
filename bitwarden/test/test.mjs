@@ -325,11 +325,11 @@ test("credentials_secret 返回库里存的两步验证原始密钥：设置页�
   });
 });
 
-test("save_login 的 schema 和卡片带可选两步验证密钥，回调透传、结果卡片不回显，出错时密码和密钥都脱敏", async () => {
+test("save_login 的卡片带可选两步验证密钥（schema 不声明、不预填），回调透传、结果卡片不回显，出错时密码和密钥都脱敏", async () => {
   await withClient({}, async (client, db) => {
     const saveLogin = (await client.listTools()).tools.find((tool) => tool.name === "save_login");
-    assert.equal(saveLogin.inputSchema.properties.totp.type, "string");
-    // 这个工具的参数全是选填，schema 里干脆没有 required
+    // tools/list 的 schema 不声明 totp：密钥和密码一样，只能由用户在卡片里填，不经过助手
+    assert.equal("totp" in saveLogin.inputSchema.properties, false);
     assert.ok(!(saveLogin.inputSchema.required ?? []).includes("totp"));
     assert.match(saveLogin.description, /两步验证密钥/);
 
@@ -342,11 +342,10 @@ test("save_login 的 schema 和卡片带可选两步验证密钥，回调透传�
     assert.ok(form.indexOf(totpInput) < form.findIndex((element) => element.name === "notes"));
     assert.ok(!resultJson(shown).includes(LIST_SECRET));
 
-    // 调用方给了 totp 就预填进密钥框
-    const prefilled = await client.callTool({ name: "save_login", arguments: { name: "预填", totp: NEW_TOTP } });
-    const prefilledInput = prefilled._meta["hob/card"].body.elements[0].elements.find((element) => element.name === "totp");
-    assert.equal(prefilledInput.input_type, "password");
-    assert.equal(prefilledInput.default_value, NEW_TOTP);
+    // 调用方硬塞 totp 也不会被预填进卡片：密钥框照旧是空的，密钥不出现在返回里
+    const notPrefilled = await client.callTool({ name: "save_login", arguments: { name: "硬塞", totp: NEW_TOTP } });
+    assert.deepEqual(notPrefilled._meta["hob/card"].body.elements[0].elements.find((element) => element.name === "totp"), totpInput);
+    assert.ok(!resultJson(notPrefilled).includes(NEW_TOTP));
 
     // 保存：密钥进了 Bitwarden，文字和结果卡片里都只有「已填写」
     const saved = await client.callTool({ name: "save_login_submit", arguments: {

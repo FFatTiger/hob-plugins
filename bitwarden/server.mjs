@@ -188,7 +188,7 @@ function savedCard(values, folder, status) {
 // 文件夹下拉里「不放进文件夹」那一项的 value：Hob 要求选项的 value 非空，回调时再换回空
 const NO_FOLDER = "__none__";
 
-function saveLoginCard({ name, url, username, folder, totp, notes } = {}) {
+function saveLoginCard({ name, url, username, folder, notes } = {}) {
   const folders = listFolders();
   const options = [
     ...folders.filter((entry) => entry && typeof entry.name === "string").map((entry) => ({ text: entry.name, value: entry.name })),
@@ -210,7 +210,7 @@ function saveLoginCard({ name, url, username, folder, totp, notes } = {}) {
           { tag: "input", name: "url", label: "网址", default_value: url || "", input_type: "text" },
           { tag: "input", name: "username", label: "用户名", default_value: username || "", input_type: "text" },
           { tag: "input", name: "password", label: "密码", required: true, input_type: "password", generate: true },
-          { tag: "input", name: "totp", label: "两步验证密钥", input_type: "password", placeholder: "选填", ...(totp ? { default_value: totp } : {}) },
+          { tag: "input", name: "totp", label: "两步验证密钥", input_type: "password", placeholder: "选填" },
           { tag: "input", name: "notes", label: "备注", default_value: notes || "", input_type: "multiline_text", placeholder: "选填" },
           { tag: "button", name: "cancel", text: "取消", type: "default" },
           { tag: "button", name: "save", text: "保存", type: "primary_filled", form_action_type: "submit" },
@@ -318,8 +318,8 @@ server.registerTool("list_logins", {
 });
 
 server.registerTool("save_login", {
-  description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码、两步验证密钥和备注。密码和两步验证密钥由用户在卡片里填，直接交给 Bitwarden，不经过你；密码也可以点「生成」。参数都是预填到卡片上的值，可以不填：notes 写这个账号是做什么用的这类说明，用户可以在卡片上改；totp 用来预填两步验证密钥（验证器 App 扫的那串密钥，或 otpauth:// 开头的地址），只在用户把密钥交给你、让你代填时才传。用户保存或取消后会告诉你结果，结果里只说两步验证填没填，不含密钥。",
-  inputSchema: z.object({ name: z.string().optional(), url: z.string().optional(), username: z.string().optional(), folder: z.string().optional(), totp: z.string().optional(), notes: z.string().optional() }),
+  description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码、两步验证密钥和备注。密码和两步验证密钥只能由用户在卡片里填，直接交给 Bitwarden，不经过你，也不能由你预填；密码也可以点「生成」。参数都是预填到卡片上的值，可以不填：notes 写这个账号是做什么用的这类说明，用户可以在卡片上改。用户保存或取消后会告诉你结果，结果里只说两步验证填没填，不含密钥。",
+  inputSchema: z.object({ name: z.string().optional(), url: z.string().optional(), username: z.string().optional(), folder: z.string().optional(), notes: z.string().optional() }),
 }, async (values) => textResult("保存登录的卡片已显示给用户，用户填好保存后会告诉你结果。", { "hob/card": saveLoginCard(values) }));
 
 server.registerTool("save_login_submit", {
