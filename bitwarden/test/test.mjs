@@ -22,6 +22,9 @@ const { Client } = requireFromHob("@modelcontextprotocol/sdk/client/index.js");
 const { StdioClientTransport } = requireFromHob("@modelcontextprotocol/sdk/client/stdio.js");
 
 const LIST_SECRET = "unique-list-password-must-never-leak";
+// 初始密码库里那一条的两步验证密钥。假 bw 的 get totp 对它会答当前验证码 123456：secret 必须返回前者，不是验证码
+const FORUM_TOTP = "otpauth://totp/example";
+const NEW_TOTP = "JBSWY3DPEHPK3PXPNEVERLEAK";
 
 function initialDatabase() {
   return {
@@ -42,7 +45,8 @@ function initialDatabase() {
         },
       },
       { id: "login-photo", type: 1, name: "摄影社区", login: { username: "linphoto", password: "photo-secret", uris: [{ uri: "https://photo.example.org", match: null }] } },
-      { id: "login-book", type: 1, name: "二手书市", login: { username: "lin@example.com", password: "book-secret", uris: [{ uri: "https://books.example.com" }, { uri: "https://books.example.com/admin", match: 0 }] } },
+      // 真 bw 对没设两步验证的登录返回 totp: null
+      { id: "login-book", type: 1, name: "二手书市", login: { username: "lin@example.com", password: "book-secret", totp: null, uris: [{ uri: "https://books.example.com" }, { uri: "https://books.example.com/admin", match: 0 }] } },
     ],
   };
 }
@@ -62,7 +66,8 @@ async function withClient(options, callback) {
       ...(options?.launcher ? { BW_DATA: root, BW_FAKE_APPDATA: join(root, "bw"), BW_CLIENTID: "fake-client", BW_CLIENTSECRET: "fake-secret", BW_PASSWORD: "fake-password" } : {}),
       ...(options?.defaultUriMatch !== undefined ? { BW_DEFAULT_URI_MATCH: options.defaultUriMatch } : {}),
       BW_SESSION: "fake-session",
-      ...(options?.fail ? { BW_FAKE_FAIL: "1" } : {}),
+      // fail: true 或 "1" 一律拒绝保存；"echo" 拒绝时把请求里的登录信息回显到 stderr
+      ...(options?.fail ? { BW_FAKE_FAIL: options.fail === true ? "1" : String(options.fail) } : {}),
     },
     stderr: "pipe",
   });
@@ -179,8 +184,9 @@ test("五个凭据工具返回 structuredContent，支持取秘密、生成、�
     assert.deepEqual(byId["login-book"].uris, [{ uri: "https://books.example.com", match: 0 }, { uri: "https://books.example.com/admin", match: 0 }]);
     assert.ok(!resultJson(listed).includes(LIST_SECRET));
 
+    // secret 里的 totp 是库里存的原始密钥，和内置密码库一致；不是假 bw 用 get totp 算的 123456
     const secret = await client.callTool({ name: "credentials_secret", arguments: { id: "login-forum" } });
-    assert.deepEqual(secret.structuredContent, { username: "lin@example.com", password: LIST_SECRET, notes: "原来的备注", totp: "123456" });
+    assert.deepEqual(secret.structuredContent, { username: "lin@example.com", password: LIST_SECRET, totp: FORUM_TOTP, notes: "原来的备注" });
 
     const generated = await client.callTool({ name: "credentials_generate", arguments: { length: 20, lowercase: true, uppercase: true, numbers: true, symbols: true } });
     assert.match(generated.structuredContent.password, /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*-])[A-Za-z\d!@#$%^&*-]{20}$/);
@@ -204,6 +210,196 @@ test("五个凭据工具返回 structuredContent，支持取秘密、生成、�
     const deleted = await client.callTool({ name: "credentials_delete", arguments: { id: "login-social" } });
     assert.deepEqual(deleted.structuredContent ?? {}, {});
     assert.ok(!JSON.parse(readFileSync(db, "utf8")).items.some((item) => item.id === "login-social"));
+  });
+});
+
+test("credentials_save 接受可选 totp：新建写入，编辑时省略保留、非空覆盖、空字符串删除，列表不泄露密钥", async () => {
+  await withClient({}, async (client, db) => {
+    const read = (id) => JSON.parse(readFileSync(db, "utf8")).items.find((item) => item.id === id);
+    const forum = { id: "login-forum", name: "Example 论坛", uris: ["https://forum.example.net/login"], username: "lin@example.com", password: LIST_SECRET };
+    const saveTool = (await client.listTools()).tools.find((tool) => tool.name === "credentials_save");
+    assert.equal(saveTool.inputSchema.properties.totp.type, "string");
+    assert.ok(!saveTool.inputSchema.required.includes("totp"));
+
+    // 新建：写入 login.totp
+    const base = { name: "带两步验证的站", uris: ["https://totp.example"], username: "totp@example.com", password: "totp-password-secret" };
+    const created = await client.callTool({ name: "credentials_save", arguments: { ...base, totp: NEW_TOTP, notes: "申诉用的账号" } });
+    const id = created.structuredContent.id;
+    assert.equal(read(id).login.totp, NEW_TOTP);
+
+    // 列表只说存了两步验证，不带密钥；secret 里的 totp 是库里存的原始密钥
+    const listed = await client.callTool({ name: "credentials_list", arguments: {} });
+    const entry = listed.structuredContent.logins.find((login) => login.id === id);
+    assert.equal(entry.hasTotp, true);
+    assert.equal(entry.hasPassword, true);
+    assert.ok(!resultJson(listed).includes(NEW_TOTP));
+    const text = await client.callTool({ name: "list_logins", arguments: { search: "totp@example.com" } });
+    assert.match(text.content[0].text, /共 1 条\n带两步验证的站 · totp@example\.com · https:\/\/totp\.example · 无文件夹 · 存了：密码、两步验证/);
+    assert.ok(!resultJson(text).includes(NEW_TOTP));
+    const secret = await client.callTool({ name: "credentials_secret", arguments: { id } });
+    assert.deepEqual(secret.structuredContent, { username: "totp@example.com", password: "totp-password-secret", totp: NEW_TOTP, notes: "申诉用的账号" });
+
+    // 编辑，没给 totp：原来的密钥不动
+    await client.callTool({ name: "credentials_save", arguments: forum });
+    assert.equal(read("login-forum").login.totp, FORUM_TOTP);
+
+    // 编辑，给了非空 totp：覆盖；未知字段、备注、文件夹照旧
+    await client.callTool({ name: "credentials_save", arguments: { ...forum, totp: NEW_TOTP } });
+    const overwritten = read("login-forum");
+    assert.equal(overwritten.login.totp, NEW_TOTP);
+    assert.equal(overwritten.login.extraField, "preserve me");
+    assert.equal(overwritten.notes, "原来的备注");
+    assert.equal(overwritten.folderId, "folder-forum");
+    assert.deepEqual(overwritten.login.uris, [{ uri: "https://forum.example.net/login" }]);
+
+    // 编辑，给了空字符串：删掉 login.totp；其余不动
+    await client.callTool({ name: "credentials_save", arguments: { ...forum, totp: "" } });
+    const cleared = read("login-forum");
+    assert.equal("totp" in cleared.login, false);
+    assert.equal(cleared.login.extraField, "preserve me");
+    assert.equal(cleared.notes, "原来的备注");
+    assert.equal(cleared.folderId, "folder-forum");
+    const listedAfter = await client.callTool({ name: "credentials_list", arguments: {} });
+    assert.equal(listedAfter.structuredContent.logins.find((login) => login.id === "login-forum").hasTotp, false);
+    const textAfter = await client.callTool({ name: "list_logins", arguments: { search: "forum.example.net" } });
+    assert.match(textAfter.content[0].text, /Example 论坛 · lin@example\.com · https:\/\/forum\.example\.net\/login · 论坛账号 · 存了：密码$/m);
+    const secretAfter = await client.callTool({ name: "credentials_secret", arguments: { id: "login-forum" } });
+    assert.deepEqual(secretAfter.structuredContent, { username: "lin@example.com", password: LIST_SECRET, notes: "原来的备注" });
+
+    // 已经没有密钥的条目再清一次也不报错；totp 只认字符串（数字、null 都直接拒绝，不会被悄悄转成密钥存进去）
+    const again = await client.callTool({ name: "credentials_save", arguments: { ...forum, totp: "" } });
+    assert.equal(again.structuredContent.id, "login-forum");
+    const countBefore = JSON.parse(readFileSync(db, "utf8")).items.length;
+    for (const totp of [123456, null]) {
+      const rejected = await client.callTool({ name: "credentials_save", arguments: { ...base, totp } });
+      assert.equal(rejected.isError, true);
+      assert.match(rejected.content[0].text, /Invalid arguments for tool credentials_save: .* at totp/);
+    }
+    assert.equal(JSON.parse(readFileSync(db, "utf8")).items.length, countBefore);
+    assert.equal(read("login-forum").login.totp, undefined);
+  });
+});
+
+test("credentials_secret 返回库里存的两步验证原始密钥：设置页编辑把它原样存回，密钥不变", async () => {
+  await withClient({}, async (client, db) => {
+    const read = (id) => JSON.parse(readFileSync(db, "utf8")).items.find((item) => item.id === id);
+    // Hob 设置页的编辑流程（web/src/components/PluginLogins.tsx）：打开时读 secret 预填表单，保存时把表单里的值原样发给 credentials_save
+    const editAndSave = async (id, fields) => {
+      const secret = (await client.callTool({ name: "credentials_secret", arguments: { id } })).structuredContent;
+      const edit = { id, ...fields, password: secret.password, totp: secret.totp ?? "", notes: secret.notes ?? "" };
+      const saved = await client.callTool({ name: "credentials_save", arguments: { id: edit.id, name: edit.name, uris: edit.uri ? [edit.uri] : [], username: edit.username, password: edit.password, folder: edit.folder, totp: edit.totp, notes: edit.notes } });
+      assert.equal(saved.structuredContent.id, id);
+      return secret;
+    };
+    const listed = (await client.callTool({ name: "credentials_list", arguments: {} })).structuredContent.logins;
+    const view = (id) => listed.find((login) => login.id === id);
+
+    // 存了密钥的条目：secret 给的是原始密钥（假 bw 的 get totp 会答 123456，不能是它），存回去还是它
+    const forumSecret = await editAndSave("login-forum", { name: "Example 论坛（改名）", folder: "论坛账号", uri: "https://forum.example.net/login", username: "lin@example.com" });
+    assert.equal(forumSecret.totp, FORUM_TOTP);
+    assert.notEqual(forumSecret.totp, "123456");
+    assert.deepEqual(Object.keys(forumSecret), ["username", "password", "totp", "notes"]);
+    assert.equal(read("login-forum").login.totp, FORUM_TOTP);
+    assert.equal(read("login-forum").login.extraField, "preserve me");
+    assert.equal(read("login-forum").notes, "原来的备注");
+
+    // 没存密钥的条目（一个没有 totp 字段，一个是真 bw 那样的 totp: null）：secret 不带 totp，表单发空字符串，存回去仍然没有
+    for (const [id, name, folder, uri] of [["login-photo", "摄影社区（改名）", "", "https://photo.example.org"], ["login-book", "二手书市（改名）", "", "https://books.example.com"]]) {
+      assert.equal(view(id).hasTotp, false);
+      const secret = await editAndSave(id, { name, folder, uri, username: view(id).username });
+      assert.equal("totp" in secret, false);
+      const item = read(id);
+      assert.equal("totp" in item.login, false);
+      assert.equal(item.name, name);
+    }
+
+    // 库里存的是空字符串（等于没存）：列表说没有，secret 也不带，存回去还是没有
+    const vault = JSON.parse(readFileSync(db, "utf8"));
+    vault.items.find((item) => item.id === "login-photo").login.totp = "";
+    writeFileSync(db, `${JSON.stringify(vault, null, 2)}\n`);
+    const emptyListed = (await client.callTool({ name: "credentials_list", arguments: {} })).structuredContent.logins.find((login) => login.id === "login-photo");
+    assert.equal(emptyListed.hasTotp, false);
+    const emptySecret = await editAndSave("login-photo", { name: "摄影社区（再改名）", folder: "", uri: "https://photo.example.org", username: "linphoto" });
+    assert.equal("totp" in emptySecret, false);
+    assert.equal("totp" in read("login-photo").login, false);
+  });
+});
+
+test("save_login 的卡片带可选两步验证密钥（schema 不声明、不预填），回调透传、结果卡片不回显，出错时密码和密钥都脱敏", async () => {
+  await withClient({}, async (client, db) => {
+    const saveLogin = (await client.listTools()).tools.find((tool) => tool.name === "save_login");
+    // tools/list 的 schema 不声明 totp：密钥和密码一样，只能由用户在卡片里填，不经过助手
+    assert.equal("totp" in saveLogin.inputSchema.properties, false);
+    assert.ok(!(saveLogin.inputSchema.required ?? []).includes("totp"));
+    assert.match(saveLogin.description, /两步验证密钥/);
+
+    // 卡片：密码框后面多一个选填的密钥框，遮住显示，不用必填、不提供生成
+    const shown = await client.callTool({ name: "save_login", arguments: { name: "新论坛", url: "https://new.example", username: "new@example.com", folder: "论坛账号" } });
+    const form = shown._meta["hob/card"].body.elements[0].elements;
+    const totpInput = form.find((element) => element.name === "totp");
+    assert.deepEqual(totpInput, { tag: "input", name: "totp", label: "两步验证密钥", input_type: "password", placeholder: "选填" });
+    assert.ok(form.indexOf(totpInput) > form.findIndex((element) => element.name === "password"));
+    assert.ok(form.indexOf(totpInput) < form.findIndex((element) => element.name === "notes"));
+    assert.ok(!resultJson(shown).includes(LIST_SECRET));
+
+    // 调用方硬塞 totp 也不会被预填进卡片：密钥框照旧是空的，密钥不出现在返回里
+    const notPrefilled = await client.callTool({ name: "save_login", arguments: { name: "硬塞", totp: NEW_TOTP } });
+    assert.deepEqual(notPrefilled._meta["hob/card"].body.elements[0].elements.find((element) => element.name === "totp"), totpInput);
+    assert.ok(!resultJson(notPrefilled).includes(NEW_TOTP));
+
+    // 保存：密钥进了 Bitwarden，文字和结果卡片里都只有「已填写」
+    const saved = await client.callTool({ name: "save_login_submit", arguments: {
+      card_id: "card-totp", action: { tag: "button", name: "save", form_value: { name: "带两步验证的站", url: "https://totp.example", username: "totp@example.com", password: "totp-password-secret", totp: NEW_TOTP, notes: "申诉用的账号" } },
+    } });
+    assert.equal(saved.content[0].text, "用户在 Bitwarden 存好了登录：带两步验证的站（totp@example.com），文件夹「」。");
+    const card = saved._meta["hob/card"];
+    const rows = card.body.elements.filter((element) => element.tag === "column_set").map((element) => element.columns.map((column) => column.elements[0].text));
+    assert.deepEqual(rows, [["名称", "带两步验证的站"], ["网址", "https://totp.example"], ["用户名", "totp@example.com"], ["密码", "已填写"], ["两步验证", "已填写"], ["备注", "申诉用的账号"]]);
+    assert.match(card.body.elements.at(-1).text, /^已保存/);
+    assert.ok(!resultJson(saved).includes(NEW_TOTP));
+    assert.ok(!resultJson(saved).includes("totp-password-secret"));
+    const created = JSON.parse(readFileSync(db, "utf8")).items.find((item) => item.name === "带两步验证的站");
+    assert.equal(created.login.totp, NEW_TOTP);
+    assert.equal(created.notes, "申诉用的账号");
+
+    // 没填密钥：结果卡片没有「两步验证」这一行
+    const plain = await client.callTool({ name: "save_login_submit", arguments: {
+      card_id: "card-plain", action: { tag: "button", name: "save", form_value: { name: "没填密钥的站", url: "https://plain.example", username: "plain@example.com", password: "plain-password-secret", totp: "" } },
+    } });
+    const plainRows = plain._meta["hob/card"].body.elements.filter((element) => element.tag === "column_set").map((element) => element.columns[0].elements[0].text);
+    assert.deepEqual(plainRows, ["名称", "网址", "用户名", "密码"]);
+    assert.equal("totp" in JSON.parse(readFileSync(db, "utf8")).items.find((item) => item.name === "没填密钥的站").login, false);
+
+    // 取消、重复：填过的密钥不跟着回来
+    const cancelled = await client.callTool({ name: "save_login_submit", arguments: {
+      card_id: "card-cancel-totp", action: { tag: "button", name: "cancel", form_value: { name: "取消的站", password: "cancel-password", totp: NEW_TOTP } },
+    } });
+    assert.match(resultJson(cancelled), /两步验证/);
+    assert.ok(!resultJson(cancelled).includes(NEW_TOTP));
+    assert.ok(!resultJson(cancelled).includes("cancel-password"));
+    const duplicate = await client.callTool({ name: "save_login_submit", arguments: {
+      card_id: "card-duplicate-totp", action: { tag: "button", name: "save", form_value: { name: "Example 论坛", url: "https://forum.example.net/login", username: "lin@example.com", password: "another-secret", totp: NEW_TOTP } },
+    } });
+    assert.equal(duplicate._meta["hob/errors"].name, "Bitwarden 里已经有这一条了");
+    assert.ok(!resultJson(duplicate).includes(NEW_TOTP));
+    assert.equal(JSON.parse(readFileSync(db, "utf8")).items.find((item) => item.id === "login-forum").login.totp, FORUM_TOTP);
+  });
+
+  // 假 bw 把整份请求回显到 stderr：密码和两步验证密钥都要被抹掉，卡片回调和 credentials_save 都一样
+  await withClient({ fail: "echo" }, async (client) => {
+    const failed = await client.callTool({ name: "save_login_submit", arguments: {
+      card_id: "card-error-totp", action: { tag: "button", name: "save", form_value: { name: "失败登录", url: "https://fail.example", username: "fail@example.com", password: "error-password-secret", totp: "error-totp-secret" } },
+    } });
+    assert.equal(failed.content.length, 0);
+    assert.equal(failed._meta["hob/toast"].type, "error");
+    assert.match(failed._meta["hob/toast"].content, /拒绝保存.*"totp":"\[已隐藏\]"/);
+    assert.ok(!resultJson(failed).includes("error-password-secret"));
+    assert.ok(!resultJson(failed).includes("error-totp-secret"));
+    const failedSave = await client.callTool({ name: "credentials_save", arguments: { name: "失败登录", uris: ["https://fail.example"], username: "fail@example.com", password: "save-password-secret", totp: "save-totp-secret" } });
+    assert.equal(failedSave.isError, true);
+    assert.match(failedSave.content[0].text, /拒绝保存.*"totp":"\[已隐藏\]"/);
+    assert.ok(!resultJson(failedSave).includes("save-password-secret"));
+    assert.ok(!resultJson(failedSave).includes("save-totp-secret"));
   });
 });
 

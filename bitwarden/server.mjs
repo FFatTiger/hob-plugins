@@ -171,14 +171,16 @@ function folderOf(values) {
 }
 
 // 结果行：标签栏窄、值栏宽（Hob 按 weight 分栏）；最后一句用 Hob 的结果行（勾 + 灰字）
+// 密码和两步验证密钥只说填没填，绝不写进卡片
 function savedCard(values, folder, status) {
   const name = valueOf(values, "name");
   const url = valueOf(values, "url");
   const username = valueOf(values, "username");
   const password = valueOf(values, "password");
+  const totp = valueOf(values, "totp");
   const row = (label, value) => ({ tag: "column_set", background_style: "light", columns: [{ weight: 1, elements: [{ tag: "div", text: label }] }, { weight: 5, elements: [{ tag: "div", text: value }] }] });
   const notes = valueOf(values, "notes");
-  const elements = [row("名称", name), row("网址", url || "（没填）"), row("用户名", username || "（没填）"), row("密码", password ? "已填写" : "未填写"), ...(notes ? [row("备注", notes)] : [])];
+  const elements = [row("名称", name), row("网址", url || "（没填）"), row("用户名", username || "（没填）"), row("密码", password ? "已填写" : "未填写"), ...(totp ? [row("两步验证", "已填写")] : []), ...(notes ? [row("备注", notes)] : [])];
   elements.push({ tag: "div", icon: "check", text: status || (folder ? `已保存到「${folder}」` : "已保存") });
   return { header: { title: "保存登录信息" }, body: { elements } };
 }
@@ -208,6 +210,7 @@ function saveLoginCard({ name, url, username, folder, notes } = {}) {
           { tag: "input", name: "url", label: "网址", default_value: url || "", input_type: "text" },
           { tag: "input", name: "username", label: "用户名", default_value: username || "", input_type: "text" },
           { tag: "input", name: "password", label: "密码", required: true, input_type: "password", generate: true },
+          { tag: "input", name: "totp", label: "两步验证密钥", input_type: "password", placeholder: "选填" },
           { tag: "input", name: "notes", label: "备注", default_value: notes || "", input_type: "multiline_text", placeholder: "选填" },
           { tag: "button", name: "cancel", text: "取消", type: "default" },
           { tag: "button", name: "save", text: "保存", type: "primary_filled", form_action_type: "submit" },
@@ -230,7 +233,7 @@ function getItem(id) {
   return item;
 }
 
-function saveCredential({ id, name, uris, username, password, folder, notes } = {}) {
+function saveCredential({ id, name, uris, username, password, folder, totp, notes } = {}) {
   const existing = id ? getItem(id) : undefined;
   let folderId = existing?.folderId;
   let folderName = folder;
@@ -248,6 +251,13 @@ function saveCredential({ id, name, uris, username, password, folder, notes } = 
     password,
     uris: (Array.isArray(uris) ? uris : []).map((uri) => ({ uri })),
   };
+  // 两步验证密钥没给（undefined）就沿用上面带过来的原值；给了非空值就覆盖，给了空字符串就删掉 login.totp
+  // （bw edit item 是整份替换，login 里没有 totp 就等于清空）
+  if (totp !== undefined) {
+    const value = String(totp);
+    if (value) login.totp = value;
+    else delete login.totp;
+  }
   // 备注没给就保留原来的（改密码、改网址不该把备注冲掉）
   const note = notes === undefined ? existing?.notes : notes || null;
   const payload = existing
@@ -256,20 +266,24 @@ function saveCredential({ id, name, uris, username, password, folder, notes } = 
   if (!folderId) delete payload.folderId;
   const body = encoded(payload);
   const command = existing ? ["edit", "item", id, body] : ["create", "item", body];
-  const result = jsonFrom(runBw(command, [password, name, username, body]), "保存结果");
+  // bw 的报错里要是带出了请求内容，密码和两步验证密钥都要抹掉
+  const secrets = [password, totp];
+  const result = jsonFrom(runBw(command, [...secrets, name, username, body]), "保存结果");
   if (!result?.id && !existing?.id) throw new BwError("Bitwarden 没有返回登录的 id");
-  runBw(["sync"], [password]);
+  runBw(["sync"], secrets);
   return { id: String(result?.id || existing.id), ...(folderName ? { folder: folderName } : {}) };
 }
 
+// 和 Hob 内置密码库一致：totp 返回库里存的两步验证原始密钥（或 otpauth:// 地址），设置页编辑时原样读出来、再原样存回去。
+// 不用 bw get totp 算出来的当前 6 位验证码——那不是密钥，存回去会把真正的密钥冲掉。要当前验证码得另设字段。
 function getSecret(id) {
   const item = getItem(id);
-  const secret = { username: String(item.login.username || ""), password: String(item.login.password || ""), ...(item.notes ? { notes: String(item.notes) } : {}) };
-  if (item.login.totp) {
-    const totp = runBw(["get", "totp", id], [secret.password]);
-    if (totp) secret.totp = totp;
-  }
-  return secret;
+  return {
+    username: String(item.login.username || ""),
+    password: String(item.login.password || ""),
+    ...(typeof item.login.totp === "string" && item.login.totp ? { totp: item.login.totp } : {}),
+    ...(item.notes ? { notes: String(item.notes) } : {}),
+  };
 }
 
 function deleteCredential(id) {
@@ -285,9 +299,9 @@ const loginInput = z.object({ search: z.string().optional(), folder: z.string().
 const saveFormInput = z.object({ card_id: z.string(), action: z.any() });
 const secretInput = z.object({ id: z.string() });
 const generateInput = z.object({ length: z.number(), lowercase: z.boolean(), uppercase: z.boolean(), numbers: z.boolean(), symbols: z.boolean() });
-const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), notes: z.string().optional() });
+const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), totp: z.string().optional(), notes: z.string().optional() });
 
-const server = new McpServer({ name: "bitwarden", version: "2.3.1" }, { capabilities: { tools: {} } });
+const server = new McpServer({ name: "bitwarden", version: "2.3.2" }, { capabilities: { tools: {} } });
 
 server.registerTool("list_logins", {
   description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。",
@@ -304,7 +318,7 @@ server.registerTool("list_logins", {
 });
 
 server.registerTool("save_login", {
-  description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码和备注。密码由用户在卡片里填或点「生成」，直接交给 Bitwarden，不经过你。参数都是预填到卡片上的值，可以不填；notes 写这个账号是做什么用的这类说明，用户可以在卡片上改。用户保存或取消后会告诉你结果。",
+  description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码、两步验证密钥和备注。密码和两步验证密钥只能由用户在卡片里填，直接交给 Bitwarden，不经过你，也不能由你预填；密码也可以点「生成」。参数都是预填到卡片上的值，可以不填：notes 写这个账号是做什么用的这类说明，用户可以在卡片上改。用户保存或取消后会告诉你结果，结果里只说两步验证填没填，不含密钥。",
   inputSchema: z.object({ name: z.string().optional(), url: z.string().optional(), username: z.string().optional(), folder: z.string().optional(), notes: z.string().optional() }),
 }, async (values) => textResult("保存登录的卡片已显示给用户，用户填好保存后会告诉你结果。", { "hob/card": saveLoginCard(values) }));
 
@@ -319,6 +333,7 @@ server.registerTool("save_login_submit", {
     return textResult("用户取消了保存登录。", { "hob/card": savedCard(values, undefined, "已取消") });
   }
   const password = valueOf(values, "password");
+  const totp = valueOf(values, "totp");
   try {
     if (existingLogin(values)) {
       return { content: [], _meta: { "hob/errors": { name: "Bitwarden 里已经有这一条了" } } };
@@ -329,17 +344,19 @@ server.registerTool("save_login_submit", {
       username: valueOf(values, "username"),
       password,
       folder: folderOf(values),
+      // 没填就不传，和 Hob 内置密码库一致（这张卡只用来新建，不传和传空字符串效果一样）
+      ...(totp ? { totp } : {}),
       notes: valueOf(values, "notes"),
     });
     const folderText = result.folder;
     return textResult(`用户在 Bitwarden 存好了登录：${valueOf(values, "name")}（${valueOf(values, "username")}），文件夹「${folderText || ""}」。`, { "hob/card": savedCard(values, folderText) });
   } catch (error) {
-    return { content: [], _meta: { "hob/toast": { type: "error", content: reasonFrom(error, [password]) } } };
+    return { content: [], _meta: { "hob/toast": { type: "error", content: reasonFrom(error, [password, totp]) } } };
   }
 });
 
 server.registerTool("credentials_list", { inputSchema: emptyObject, _meta: appOnly("list") }, async () => emptyResult({ logins: getLogins({}) }));
-server.registerTool("credentials_secret", { inputSchema: secretInput, _meta: appOnly("secret") }, async ({ id }) => emptyResult(getSecret(id)));
+server.registerTool("credentials_secret", { description: "返回一条登录的用户名、密码、备注和两步验证密钥。两步验证密钥是库里存的那串原始密钥（或 otpauth:// 地址），不是当前的 6 位验证码：设置页编辑时原样读出来、再原样存回去。只给 Hob 自己用（填充登录、设置页编辑），不进助手的对话。", inputSchema: secretInput, _meta: appOnly("secret") }, async ({ id }) => emptyResult(getSecret(id)));
 server.registerTool("credentials_generate", { inputSchema: generateInput, _meta: appOnly("generate") }, async ({ length, lowercase, uppercase, numbers, symbols }) => {
   const args = ["generate", "--length", String(length)];
   if (lowercase) args.push("--lowercase");
