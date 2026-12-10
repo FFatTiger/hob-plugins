@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-cursor",
+      "dependencies": {
+        "@magpie-community/opencode-cursor-auth": "0.2.81",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-cursor-auth": ["@magpie-community/opencode-cursor-auth@0.2.81", "", {}, "sha512-X7tqJftLybRcgkX5ons1qYZbjdLEAX4Kuu36K2nxjAV9SO2uBBNlWxn1KXKiDbLGltHI5tUwWgJvwjIVpshMjQ=="],
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "cursor",
+  "displayName": "Cursor",
+  "version": "1.0.0",
+  "description": "使用你的 Cursor 订阅（Pro / Pro+ / Ultra / Teams）作为模型，支持浏览器登录、复用 cursor-agent 登录或 API Key，并可查看用量窗口。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/cursor",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/cursor",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.2.81",
+      "summary": {
+        "zh": "通过 Cursor 订阅使用模型，支持浏览器登录、cursor-agent 登录复用与 API Key。",
+        "en": "Use models from your Cursor subscription with browser sign-in, cursor-agent sign-in reuse, or an API key."
+      },
+      "description": {
+        "zh": "接入 Cursor 的 Pro / Pro+ / Ultra / Teams 订阅，经由 cursor-agent 使用的同一套 API 发起请求。支持三种登录方式：浏览器登录（服务端轮询）、复用运行 Hob 机器上 cursor-agent CLI 的登录状态、以及在 cursor.com 创建的 API Key。登录后自动发现账号可用模型，并可查看 Cursor Models、Other Models 等用量窗口与重置时间。",
+        "en": "Connect a Cursor Pro, Pro+, Ultra, or Teams subscription through the same API cursor-agent talks to. Sign in with the browser (server polling), reuse the cursor-agent CLI sign-in on the Hob host machine, or use an API key created on cursor.com. Discovers the account's models after sign-in and shows usage windows such as Cursor Models and Other Models with their reset times."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Cursor 无关。通过第三方宿主使用订阅可能违反厂商条款并导致账号受限或封禁。选择「cursor-agent 的登录」会读取运行 Hob 机器上的本机凭据（macOS 钥匙串或 ~/.cursor/auth.json），并会启动 cursor-agent 子进程以续期令牌。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Cursor. Using a subscription through a third-party host may violate vendor terms and risk account restriction or suspension. The cursor-agent sign-in option reads local credentials on the Hob host machine (the macOS Keychain or ~/.cursor/auth.json) and runs the cursor-agent CLI as a subprocess to renew its token."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-cursor-auth",
+          "version": "0.2.81",
+          "integrity": "sha512-X7tqJftLybRcgkX5ons1qYZbjdLEAX4Kuu36K2nxjAV9SO2uBBNlWxn1KXKiDbLGltHI5tUwWgJvwjIVpshMjQ=="
+        }
+      ]
+    }
+  }
+}
