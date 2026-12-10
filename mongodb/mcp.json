@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "mongodb": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 180,
+      "timeout": 120,
+      "env": {
+        "HOB_MDB_DATA": "${hob.plugin_data}",
+        "HOB_MDB_URI": "${user_config.MDB_CONNECTION_STRING}",
+        "HOB_MDB_READ_ONLY": "${user_config.READ_ONLY}"
+      }
+    }
+  }
+}

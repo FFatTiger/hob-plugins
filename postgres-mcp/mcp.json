@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "postgres-mcp": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 180,
+      "timeout": 120,
+      "env": {
+        "HOB_PG_DATA": "${hob.plugin_data}",
+        "HOB_PG_DSN": "${user_config.DATABASE_URI}",
+        "HOB_PG_ACCESS_MODE": "${user_config.ACCESS_MODE}",
+        "HOB_PG_MAX_ROWS": "${user_config.MAX_ROWS}"
+      }
+    }
+  }
+}

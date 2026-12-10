@@ -1,0 +1,50 @@
+{
+  "name": "mongodb",
+  "displayName": "MongoDB",
+  "version": "1.0.0",
+  "description": "Explore and query MongoDB from your assistant with MongoDB's official MCP server: collections, indexes, aggregation pipelines and data. Read-only by default. The plugin installs the pinned npm package mongodb-mcp-server@3.5.0 into its data folder on first start and keeps the connection string out of command lines and logs.",
+  "homepage": "https://github.com/mongodb-js/mongodb-mcp-server",
+  "userConfig": {
+    "MDB_CONNECTION_STRING": {
+      "type": "string",
+      "title": "MongoDB 连接串",
+      "description": "例如 mongodb://user:password@host:27017/dbname，或者 mongodb+srv://…。建议给这个连接单独建一个只读数据库用户。",
+      "required": true,
+      "sensitive": true
+    },
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认只读：只允许查询和读取元数据，不能插入、修改、删除数据或建索引。关掉后助手可以写数据。",
+      "default": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "MongoDB",
+      "sourceUrl": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "categories": [
+        "data"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "3.5.0",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "查 MongoDB 的集合、索引和文档，跑聚合与查询，默认只读。",
+        "en": "Browse MongoDB collections, indexes and documents, run queries and aggregations, read-only by default."
+      },
+      "description": {
+        "zh": "连上你的 MongoDB：列数据库、集合和索引，查文档，跑查询和聚合管道，看集合结构。用的是 MongoDB 官方的 mongodb-mcp-server。\n首次启动时用 Node 自带的 npm 按锁文件把 mongodb-mcp-server@3.5.0 装进插件数据目录，之后直接复用，不会自动升级。\n默认只读模式，只允许读取和元数据操作；关掉只读后助手可以写入数据。连接串只放在子进程的环境变量里，不进命令行参数，也不写进日志；遥测默认关闭。",
+        "en": "Connect to your MongoDB: list databases, collections and indexes, read documents, run queries and aggregation pipelines, and inspect schemas, through MongoDB's official mongodb-mcp-server.\nOn first start it uses the npm bundled with Node to install mongodb-mcp-server@3.5.0 from the pinned lockfile into the plugin data folder, then reuses it without auto-updates.\nThe default read-only mode allows only reads and metadata operations; turning it off lets the assistant write data. The connection string stays in the child process environment, is never put on the command line or written to logs, and telemetry is disabled."
+      },
+      "risk": {
+        "zh": "非官方 Hob 插件，封装的是 MongoDB 官方的 mongodb-mcp-server。它会在本机用 Node 自带的 npm 联网下载固定版本的依赖（首次约 135MB，之后不再下载），并用你填的连接串从本机连到数据库；数据库的账号权限、网络可达性和审计都由你负责。默认只读，关掉只读模式后助手可以插入、修改和删除数据，这些操作通常无法撤回。连接串以敏感配置保存，只注入子进程环境，不写进日志和命令行，但本机同用户的进程仍可能读到环境变量。",
+        "en": "Unofficial Hob plugin wrapping MongoDB's official mongodb-mcp-server. On first start it uses the npm bundled with Node to download the fixed dependency tree (about 130MB, once), then connects from this machine to your database with the connection string you provide; account permissions, network reachability and auditing are your responsibility. It is read-only by default; with read-only mode off the assistant can insert, update and delete data, and those changes usually cannot be undone. The connection string is stored as a sensitive setting and only injected into the child process environment, never logged or put on a command line, though processes of the same user on this machine could still read it."
+      }
+    }
+  }
+}

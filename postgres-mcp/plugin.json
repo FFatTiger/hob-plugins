@@ -1,0 +1,63 @@
+{
+  "name": "postgres-mcp",
+  "displayName": "PostgreSQL",
+  "version": "1.0.0",
+  "description": "Query a PostgreSQL database from your assistant: list schemas, tables and indexes, explain plans, and run SQL. Read-only by default. The plugin installs the pinned npm package @bytebase/dbhub@2.2.0 into its data folder on first start and keeps the connection string out of files and command lines.",
+  "homepage": "https://github.com/bytebase/dbhub",
+  "userConfig": {
+    "DATABASE_URI": {
+      "type": "string",
+      "title": "数据库连接串",
+      "description": "例如 postgres://user:password@host:5432/dbname。即使开了只读模式，也建议给这个连接单独建一个只读数据库用户，多一层保护。",
+      "required": true,
+      "sensitive": true
+    },
+    "ACCESS_MODE": {
+      "type": "string",
+      "title": "访问模式",
+      "description": "restricted（默认）只允许只读查询；unrestricted 允许写入、修改和删除数据，风险由你承担。",
+      "options": [
+        "restricted",
+        "unrestricted"
+      ],
+      "default": "restricted",
+      "required": true
+    },
+    "MAX_ROWS": {
+      "type": "number",
+      "title": "每次查询最多返回的行数",
+      "description": "超过这个行数的结果会被截断，避免一次把大表全拉出来。",
+      "default": 1000,
+      "min": 1,
+      "max": 10000
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Bytebase",
+      "sourceUrl": "https://github.com/bytebase/dbhub",
+      "categories": [
+        "data"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "2.2.0",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "查 PostgreSQL：库表结构、执行计划和 SQL 查询，默认只读。",
+        "en": "Query PostgreSQL: schemas, tables, plans and SQL, read-only by default."
+      },
+      "description": {
+        "zh": "连上你的 PostgreSQL 数据库：列出 schema、表、字段和索引，看执行计划，跑 SQL 查询并拿回结果。底层是开源 MIT 项目 Bytebase DBHub 的固定版本。\n首次启动时用 Node 自带的 npm 按锁文件把 @bytebase/dbhub@2.2.0 装进插件数据目录，之后直接复用，不会自动升级。\n默认 restricted 只读模式：DBHub 拒绝写语句，包括可写 CTE、临时表和改配置；同时限定每次查询返回的行数和查询超时，避免一条大查询把数据库拖住。连接串只放在进程环境变量里，启动时生成的临时配置文件只引用变量名，不写入密码，也不出现在命令行参数里。改成 unrestricted 会打开写入和删除，请只在明确需要时切换。",
+        "en": "Connect to your PostgreSQL database: list schemas, tables, columns and indexes, read query plans, and run SQL. It runs the fixed version of Bytebase DBHub, an open-source MIT project.\nOn first start it uses the npm bundled with Node to install @bytebase/dbhub@2.2.0 from the pinned lockfile into the plugin data folder, then reuses it without auto-updates.\nThe default restricted mode rejects writes, including writable CTEs, temporary tables and setting changes, and caps rows per query plus a query timeout so one large query cannot tie up the database. The connection string stays in the process environment; the config file generated at start-up only references the variable name, so the password is never written to disk or put on a command line. Switching to unrestricted enables writes and deletes; only do that when you really need it."
+      },
+      "risk": {
+        "zh": "非官方 Hob 插件，由开源 MIT 项目 Bytebase DBHub 驱动。它会在本机用 Node 自带的 npm 联网下载固定版本的依赖（首次约 35MB，之后不再下载），并用你填的连接串从本机连到数据库；数据库的账号权限、网络可达性和审计都由你负责。默认只读，但切换到 unrestricted 后助手可以修改和删除数据，这些操作通常无法撤回。连接串以敏感配置保存，只注入子进程环境，不写进配置文件、日志和命令行，但本机同用户的进程仍可能读到环境变量。",
+        "en": "Unofficial Hob plugin powered by Bytebase DBHub, an open-source MIT project. On first start it uses the npm bundled with Node to download the fixed dependency tree (about 40MB, once), then connects from this machine to your database with the connection string you provide; account permissions, network reachability and auditing are your responsibility. It is read-only by default, but in unrestricted mode the assistant can modify and delete data, and those changes usually cannot be undone. The connection string is stored as a sensitive setting and only injected into the child process environment, never written to the config file, logs or command line, though processes of the same user on this machine could still read it."
+      }
+    }
+  }
+}

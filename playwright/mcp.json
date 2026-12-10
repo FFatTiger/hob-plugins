@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 180,
+      "timeout": 60,
+      "singleConnection": true,
+      "env": {
+        "HOB_PLAYWRIGHT_DATA": "${hob.plugin_data}",
+        "HOB_PLAYWRIGHT_BROWSER": "${user_config.BROWSER}",
+        "HOB_PLAYWRIGHT_HEADLESS": "${user_config.HEADLESS}",
+        "HOB_PLAYWRIGHT_VIEWPORT": "${user_config.VIEWPORT_SIZE}"
+      }
+    }
+  }
+}

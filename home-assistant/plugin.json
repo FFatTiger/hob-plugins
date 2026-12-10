@@ -1,0 +1,47 @@
+{
+  "name": "home-assistant",
+  "displayName": "Home Assistant",
+  "version": "1.0.0",
+  "description": "Read your smart home and control it through Home Assistant's built-in MCP server: entity states, history, and services such as lights, switches, covers and locks. Needs Home Assistant 2025.10 or later and a long-lived access token. Assistants can switch real devices, including locks, so give the token as little access as you can.",
+  "homepage": "https://www.home-assistant.io/integrations/mcp_server/",
+  "userConfig": {
+    "HA_URL": {
+      "type": "string",
+      "title": "Home Assistant 地址",
+      "description": "例如 `http://homeassistant.local:8123` 或 `https://ha.example.com`。不要带末尾斜杠，也不要带 /api/mcp。需要 Home Assistant 2025.10 或更新版本，并在「设置 → 设备与服务」里添加 Model Context Protocol Server 集成。",
+      "required": true
+    },
+    "HA_ACCESS_TOKEN": {
+      "type": "string",
+      "title": "长期访问令牌",
+      "description": "在 Home Assistant「个人资料 → 安全 → 长期访问令牌」里创建。助手拿到它就能读取家里所有实体的状态，并调用灯光、开关、门锁等设备的服务；建议单独建一个只给需要的实体的用户，或者用完随时撤销。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Home Assistant",
+      "sourceUrl": "https://www.home-assistant.io/integrations/mcp_server/",
+      "categories": [
+        "home"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能读取你家里全部实体的状态与历史，并调用灯光、开关、窗帘、门锁、空调等真实设备的服务——这些操作会当场改变家里的物理状态，有些无法撤回。令牌以你的身份生效，请按最小权限原则单独建用户或收窄授权，不要把管理员令牌交给不需要它的场景。",
+        "en": "Assistants can read the state and history of every entity in your home and call services on real devices such as lights, switches, covers, locks and climate units. Those actions change the physical state of your home immediately and some cannot be undone. The token acts as you, so create a dedicated user or narrow the grant, and do not hand over an administrator token where it is not needed."
+      },
+      "summary": {
+        "zh": "查看家里各实体的状态并控制灯光、开关、窗帘、门锁等设备。",
+        "en": "Read entity states and control lights, switches, covers, locks and other devices."
+      },
+      "description": {
+        "zh": "用 Home Assistant 自带的 MCP 服务查看家里的实体状态、历史记录和区域，并调用服务去开关灯、调亮度、开关插座、控制窗帘和门锁、设置空调等。\n这个插件能操作真实设备。 助手可以读取所有实体的状态，也可以当场改变它们——门锁、开关这类动作无法撤回。令牌以你的身份生效，建议单独建一个只授予必要实体的用户，或在不用时撤销令牌。\n连接的是 Home Assistant 2025.10 起内置的 `/api/mcp`（Streamable HTTP），地址只填到端口，不要带末尾斜杠。",
+        "en": "Use Home Assistant's built-in MCP server to read entity states, history and areas, and call services that switch lights, set brightness, toggle plugs, move covers and locks, or set the climate.\nThis plugin operates real devices. The assistant can read every entity and change them on the spot; actions such as unlocking a door or switching a plug cannot be undone. The token acts as your user, so create a dedicated user with only the entities it needs, or revoke the token when you are done.\nIt talks to the `/api/mcp` Streamable HTTP endpoint built into Home Assistant 2025.10 and later; enter the base URL without a trailing slash."
+      }
+    }
+  }
+}

@@ -128,6 +128,72 @@
         "skills/opskat/SKILL.md",
         "test/launch.test.mjs"
       ]
+    },
+    {
+      "id": "bigquery",
+      "path": "bigquery",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "home-assistant",
+      "path": "home-assistant",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "path": "mongodb",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "pinned/package-lock.json",
+        "pinned/package.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "playwright",
+      "path": "playwright",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "pinned/package-lock.json",
+        "pinned/package.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "postgres-mcp",
+      "path": "postgres-mcp",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "pinned/package-lock.json",
+        "pinned/package.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "slack",
+      "path": "slack",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [

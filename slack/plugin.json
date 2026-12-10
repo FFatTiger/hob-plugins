@@ -1,0 +1,44 @@
+{
+  "name": "slack",
+  "displayName": "Slack",
+  "version": "1.0.0",
+  "description": "Read and write Slack messages, channels, files, canvases and search through Slack's official MCP server. Slack does not support dynamic client registration, so you create a Slack app once and paste its client ID and secret here.",
+  "homepage": "https://docs.slack.dev/ai/slack-mcp-server/",
+  "userConfig": {
+    "SLACK_CLIENT_ID": {
+      "type": "string",
+      "title": "Slack OAuth 客户端 ID",
+      "description": "在 [Slack 应用](https://api.slack.com/apps) 建一个内部应用或 Marketplace 应用（Slack 的 MCP 服务不支持动态注册，也不支持 SSE）。OAuth 回调地址填 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，在 User Token Scopes 里勾上这个插件请求的权限，再在 Basic Information 页取 Client ID。Hob 登录固定带 PKCE，应用里不允许 PKCE 时先打开。请求的 scope 是固定的这一组，应用里少勾一个授权就会报 invalid_scope：canvases:read canvases:write channels:history channels:read channels:write chat:write emoji:read files:read files:write groups:history groups:read groups:write im:history im:read im:write lists:read lists:write mpim:history mpim:read mpim:write reactions:read reactions:write search:read.files search:read.im search:read.mpim search:read.private search:read.public search:read.users todos:read todos:write users:read users:read.email",
+      "required": true
+    },
+    "SLACK_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Slack OAuth 客户端密钥",
+      "description": "同一个应用 Basic Information 页的 Client Secret。Slack 只接受 client_secret_post 方式提交密钥。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Slack",
+      "sourceUrl": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "收发 Slack 消息、看频道与文件、搜索内容和画布，用 Slack 官方 MCP 服务。",
+        "en": "Read and write Slack messages, browse channels and files, search, and work with canvases through Slack's official MCP server."
+      },
+      "description": {
+        "zh": "读取频道和私信里的消息、发消息、看文件和画布、搜索 Slack 里的内容，用 Slack 官方的 MCP 服务。\nSlack 不支持动态注册客户端，所以要先在 Slack 建一个应用，把回调地址填成 Hob 的 OAuth 回调、勾上要用的 User Token Scopes，再把 Client ID 和 Client Secret 填到插件页。授权时申请哪些权限由插件里写死的 scope 列表决定，Slack 只给你在应用里勾过的那些。",
+        "en": "Read messages in channels and DMs, post messages, browse files and canvases, and search Slack, through Slack's official MCP server.\nSlack does not support dynamic client registration, so create a Slack app first: add Hob's OAuth callback URL, tick the User Token Scopes you need, then paste the client ID and secret into the plugin page. The scopes requested at sign-in come from the list pinned in this plugin; Slack only grants the ones that are also enabled on the app."
+      }
+    }
+  }
+}

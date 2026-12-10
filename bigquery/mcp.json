@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "bigquery": {
+      "url": "https://bigquery.googleapis.com/mcp",
+      "oauth": {
+        "clientId": "${user_config.GOOGLE_CLIENT_ID}",
+        "clientSecret": "${user_config.GOOGLE_CLIENT_SECRET}",
+        "scope": "https://www.googleapis.com/auth/bigquery",
+        "authorizationParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      },
+      "timeout": 120
+    }
+  }
+}
