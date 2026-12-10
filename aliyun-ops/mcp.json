@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "aliyun-ops": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "env": {
+        "HOB_ALIYUN_OPS_ALIBABA_CLOUD_ACCESS_KEY_ID": "${user_config.ALIBABA_CLOUD_ACCESS_KEY_ID}",
+        "HOB_ALIYUN_OPS_ALIBABA_CLOUD_ACCESS_KEY_SECRET": "${user_config.ALIBABA_CLOUD_ACCESS_KEY_SECRET}",
+        "HOB_ALIYUN_OPS_SERVICES": "${user_config.SERVICES}",
+        "HOB_ALIYUN_OPS_ENV": "${user_config.ENV}"
+      }
+    }
+  }
+}

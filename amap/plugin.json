@@ -1,0 +1,40 @@
+{
+  "name": "amap",
+  "displayName": "高德地图",
+  "version": "1.0.0",
+  "description": "AMap (高德地图) through AMap's hosted MCP service: geocoding, POI search, route planning and weather. Bring your own Web-service key from the AMap open platform; usage counts against your own quota.",
+  "homepage": "https://lbs.amap.com",
+  "userConfig": {
+    "AMAP_API_KEY": {
+      "type": "string",
+      "title": "高德 Web 服务 Key",
+      "description": "到[高德开放平台控制台](https://console.amap.com/dev/key/app)创建应用并添加 Key，服务平台选「Web服务」。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "AMap",
+      "categories": [
+        "other"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "用你自己的高德 Key 调官方 MCP：地理编码、周边搜索、路线规划和天气。",
+        "en": "AMap's hosted MCP with your own key: geocoding, POI search, route planning and weather."
+      },
+      "description": {
+        "zh": "接入高德官方托管的 MCP 服务（https://mcp.amap.com/mcp），支持地址转坐标、周边与关键字搜索、驾车/步行/公交路线规划、天气查询等。\nKey 由你自己在高德开放平台申请，填「Web服务」类型的 Key；插件把它拼进服务地址交给高德。用量计入你账号的配额。",
+        "en": "Connects to AMap's hosted MCP service (https://mcp.amap.com/mcp) for geocoding, nearby and keyword POI search, driving/walking/transit routes and weather.\nCreate a Web-service key on the AMap open platform yourself; the plugin appends it to the service URL. Usage counts against your account quota."
+      },
+      "risk": {
+        "zh": "Key 会随每次请求发送到高德服务器，请只在插件里填高德开放平台的 Web 服务 Key，不要填别家平台的密钥；泄露的 Key 会消耗你的配额，建议在控制台为它设置用量或 IP 限制。查询的位置信息（地址、坐标）会离开本机。",
+        "en": "The key is sent to AMap with every request. Only paste an AMap Web-service key here, never a key from another service; a leaked key burns your quota, so consider usage or IP restrictions in the AMap console. The places you look up (addresses, coordinates) leave your machine."
+      }
+    }
+  }
+}

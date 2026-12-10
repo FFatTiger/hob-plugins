@@ -1,0 +1,40 @@
+{
+  "name": "baidu-map",
+  "displayName": "百度地图",
+  "version": "1.0.0",
+  "description": "Baidu Maps through Baidu's hosted MCP service: geocoding, POI search, route planning and IP location. Bring your own server-side AK from the Baidu Maps open platform; usage counts against your own quota.",
+  "homepage": "https://lbsyun.baidu.com",
+  "userConfig": {
+    "BAIDU_MAP_API_KEY": {
+      "type": "string",
+      "title": "百度地图服务端 AK",
+      "description": "到[百度地图开放平台控制台](https://lbsyun.baidu.com/apiconsole/key)创建应用，应用类型选「服务端」，复制它的 AK。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Baidu Maps",
+      "categories": [
+        "other"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "用你自己的百度地图服务端 AK 调官方 MCP：地理编码、地点检索、路线规划。",
+        "en": "Baidu Maps' hosted MCP with your own AK: geocoding, place search and route planning."
+      },
+      "description": {
+        "zh": "接入百度地图官方托管的 MCP 服务（https://mcp.map.baidu.com/mcp），支持地址转坐标与逆地理编码、地点检索、路线规划、IP 定位等。\nAK 由你自己在百度地图开放平台创建，应用类型必须是「服务端」；插件把它拼进服务地址交给百度。用量计入你账号的配额。",
+        "en": "Connects to Baidu Maps' hosted MCP service (https://mcp.map.baidu.com/mcp) for geocoding and reverse geocoding, place search, route planning and IP location.\nCreate a server-side application on the Baidu Maps open platform yourself; the plugin appends its AK to the service URL. Usage counts against your account quota."
+      },
+      "risk": {
+        "zh": "AK 会随每次请求发送到百度服务器，请只在插件里填百度地图开放平台的「服务端」AK，不要填浏览器端（AK 类型填错会直接调不通）；泄露的 AK 会消耗你的配额，建议在控制台设置配额或 IP 白名单。查询的地址和坐标会离开本机。",
+        "en": "The AK is sent to Baidu with every request. Only paste a server-side AK here (a browser-side AK simply fails); a leaked AK burns your quota, so set quota or IP allow-lists in the console. The addresses and coordinates you look up leave your machine."
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "akshare-one",
+  "displayName": "AkShare 金融数据",
+  "version": "1.0.0",
+  "description": "Chinese market data — quotes, financials and indices — through the community akshare-one-mcp 0.5.3, run locally with uv (Python 3.12+). Data comes from public finance sites through AkShare, may be delayed or incomplete, and is not investment advice.",
+  "homepage": "https://github.com/zwldarren/akshare-one-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "zwldarren",
+      "categories": [
+        "finance",
+        "data"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "查 A 股行情、财报和指数等公开财经数据，数据仅供参考，不构成投资建议。",
+        "en": "Chinese market quotes, financials and indices from public sources. Informational only, not investment advice."
+      },
+      "description": {
+        "zh": "查询国内市场的公开财经数据：A 股历史行情、实时报价、财务报表、指数成分等，数据来自 AkShare 聚合的公开财经网站。\n由社区项目 akshare-one-mcp 0.5.3 提供，本插件用 uvx 在本机运行固定版本（uv 自动准备 Python 3.12 环境），需要本机安装 uv。\n数据仅供参考，可能有缺失、延迟或与交易所口径不一致，不构成投资建议。",
+        "en": "Looks up Chinese market data from public sources: A-share history, quotes, financial statements and index constituents, aggregated by AkShare.\nProvided by the community project akshare-one-mcp 0.5.3 and run locally with uvx (uv prepares a Python 3.12 environment); uv must be installed on this machine.\nThe data is informational only — it can be missing, delayed or differ from exchange figures — and is not investment advice."
+      },
+      "risk": {
+        "zh": "非官方开源项目：由个人开发者维护的 akshare-one-mcp 0.5.3（MIT，GitHub zwldarren/akshare-one-mcp），我们审过这个版本，不随上游自动升级。插件用 uvx 在本机运行（需要 uv 与 Python ≥ 3.12，首次启动会下载依赖）。行情、财报等数据取自公开财经网站，可能因页面或接口变动、限流而缺失或延迟，也可能与交易所口径不一致；数据仅供参考，不构成投资建议，据此交易的风险由你自己承担。",
+        "en": "Not an official project: the community akshare-one-mcp 0.5.3 (MIT, github.com/zwldarren/akshare-one-mcp), reviewed at this exact version with no auto-upgrade. It runs locally through uvx (uv and Python 3.12 or newer required; dependencies download on first start). Quotes and financials come from public finance sites, so they can be missing, delayed, rate-limited or inconsistent with exchange figures. The data is informational only, not investment advice, and any trading decision is your own risk."
+      },
+      "unofficial": true,
+      "reviewedVersion": "0.5.3",
+      "sourceUrl": "https://github.com/zwldarren/akshare-one-mcp"
+    }
+  }
+}

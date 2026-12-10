@@ -1,0 +1,31 @@
+{
+  "name": "tencent-cloudbase",
+  "displayName": "腾讯云 CloudBase",
+  "version": "1.0.0",
+  "description": "Tencent Cloud CloudBase (云开发) through Tencent's hosted MCP service: environments, static hosting, databases and cloud functions for your CloudBase account. Sign in with your Tencent Cloud account. The remote service cannot upload local files or download templates.",
+  "homepage": "https://cloud.tencent.com/product/tcb",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Tencent Cloud",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "用腾讯云账号登录，管理 CloudBase 云开发环境、静态托管、数据库与云函数（远程模式）。",
+        "en": "Sign in with Tencent Cloud to manage CloudBase environments, static hosting, databases and cloud functions (remote mode)."
+      },
+      "description": {
+        "zh": "接入腾讯云 CloudBase 官方托管的 MCP 服务（https://tcb-api.cloud.tencent.com/mcp/v1），用腾讯云账号网页 OAuth 授权，不需要填 SecretId/SecretKey。\n可以查询和管理云开发环境、静态网站托管、数据库集合与云函数等云端资源。\n注意：官方远程模式只覆盖云端 API，不包含本地文件上传和模板下载；需要这些能力时请在本机另装 CloudBase CLI 或使用官方本地 MCP。",
+        "en": "Connects to Tencent Cloud's hosted CloudBase MCP service (https://tcb-api.cloud.tencent.com/mcp/v1) with browser OAuth — no SecretId/SecretKey to paste.\nIt can inspect and manage CloudBase environments, static hosting, database collections and cloud functions in your account.\nNote: the remote service only covers cloud APIs; it cannot upload local files or download templates. For those, use the CloudBase CLI or the local MCP on your machine."
+      },
+      "risk": {
+        "zh": "登录用的是腾讯云官方 OAuth，助手在你的授权范围内可以创建、修改甚至删除 CloudBase 环境与资源（静态托管、数据库、云函数）。这类操作往往不可撤销，请在执行前确认目标环境，并优先用权限受限的子账号授权。远程模式无法上传本地文件，助手也不能替你下载模板。",
+        "en": "Sign-in uses Tencent Cloud's own OAuth. Within the scope you approve, assistants can create, modify or delete CloudBase resources (static hosting, databases, cloud functions); such changes are often irreversible, so confirm the target environment first and prefer an account with limited permissions. Remote mode can neither upload local files nor download templates."
+      }
+    }
+  }
+}

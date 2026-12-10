@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "flomo": {
+      "url": "https://flomoapp.com/mcp",
+      "oauth": {}
+    }
+  }
+}

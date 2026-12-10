@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "lark": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "env": {
+        "HOB_LARK_APP_ID": "${user_config.APP_ID}",
+        "HOB_LARK_APP_SECRET": "${user_config.APP_SECRET}",
+        "HOB_LARK_LARK_TOOLS": "${user_config.LARK_TOOLS}"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "feishu": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "env": {
+        "HOB_FEISHU_APP_ID": "${user_config.APP_ID}",
+        "HOB_FEISHU_APP_SECRET": "${user_config.APP_SECRET}",
+        "HOB_FEISHU_LARK_TOOLS": "${user_config.LARK_TOOLS}"
+      }
+    }
+  }
+}

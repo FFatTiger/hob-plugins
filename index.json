@@ -128,6 +128,130 @@
         "skills/opskat/SKILL.md",
         "test/launch.test.mjs"
       ]
+    },
+    {
+      "id": "akshare-one",
+      "path": "akshare-one",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "aliyun-ops",
+      "path": "aliyun-ops",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "amap",
+      "path": "amap",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "antv-chart",
+      "path": "antv-chart",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "baidu-map",
+      "path": "baidu-map",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "china-12306",
+      "path": "china-12306",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "dingtalk",
+      "path": "dingtalk",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "feishu",
+      "path": "feishu",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "flomo",
+      "path": "flomo",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "lark",
+      "path": "lark",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "tencent-cloudbase",
+      "path": "tencent-cloudbase",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "yuque",
+      "path": "yuque",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
     }
   ],
   "apps": [
