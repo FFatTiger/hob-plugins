@@ -1,0 +1,9 @@
+{
+  "name": "hob-plugin-mongodb-pinned",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned dependency tree for the Hob mongodb plugin: mongodb-mcp-server@3.5.0. Edited by hand only when the plugin bumps its reviewed version.",
+  "dependencies": {
+    "mongodb-mcp-server": "3.5.0"
+  }
+}

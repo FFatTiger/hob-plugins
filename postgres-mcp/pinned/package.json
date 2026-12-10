@@ -1,0 +1,10 @@
+{
+  "name": "hob-plugin-postgres-pinned",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned dependency tree for the Hob postgres-mcp plugin: @bytebase/dbhub@2.2.0 with its PostgreSQL driver. Edited by hand only when the plugin bumps its reviewed version.",
+  "dependencies": {
+    "@bytebase/dbhub": "2.2.0",
+    "pg": "8.23.1"
+  }
+}

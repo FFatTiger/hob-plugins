@@ -1,0 +1,42 @@
+{
+  "name": "bigquery",
+  "displayName": "BigQuery",
+  "version": "1.0.0",
+  "description": "Explore datasets and run SQL on Google BigQuery through Google's official remote MCP server. Create a Google Cloud OAuth client once, then sign in with OAuth.",
+  "homepage": "https://cloud.google.com/bigquery/docs/use-bigquery-mcp",
+  "userConfig": {
+    "GOOGLE_CLIENT_ID": {
+      "type": "string",
+      "title": "Google OAuth 客户端 ID",
+      "description": "在 [Google Cloud 控制台](https://console.cloud.google.com/apis/credentials) 建一个 Web 应用类型的 OAuth 客户端，授权重定向 URI 填 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，并确认项目里启用了 BigQuery API。",
+      "required": true
+    },
+    "GOOGLE_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Google OAuth 客户端密钥",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Google",
+      "sourceUrl": "https://cloud.google.com/bigquery/docs/use-bigquery-mcp",
+      "categories": [
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "列数据集和表、跑 SQL 查 BigQuery，OAuth 登录 Google 账号。",
+        "en": "List datasets and tables and run SQL on BigQuery with Google OAuth sign-in."
+      },
+      "description": {
+        "zh": "列项目和数据集、看表结构、跑只读 SQL 查数据，也能跑普通 SQL、取查询结果和取消或查看作业。用的是 Google 官方托管的 BigQuery MCP 端点。\n用 OAuth 登录 Google 账号，不用手动申请密钥。查询按你的账号计费和授权，需要的 IAM 角色是 BigQuery Job User、BigQuery Data Viewer 和 MCP Tool User；能查哪些项目由账号权限决定。",
+        "en": "List projects and datasets, inspect table schemas, and run SQL against BigQuery, including query results and job management, through Google's hosted BigQuery MCP endpoint.\nSigns in with OAuth, so no key has to be created by hand. Queries are billed and authorized as your Google account; the required IAM roles are BigQuery Job User, BigQuery Data Viewer and MCP Tool User, and the projects you can query follow from that account's permissions."
+      }
+    }
+  }
+}

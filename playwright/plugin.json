@@ -1,0 +1,61 @@
+{
+  "name": "playwright",
+  "displayName": "Playwright",
+  "version": "1.0.0",
+  "description": "Automate a real browser with Microsoft's Playwright MCP: open pages, click, type, read snapshots, take screenshots and run scripts. The plugin installs the pinned npm package @playwright/mcp@0.0.86 into its data folder on first start and launches a browser on this machine.",
+  "homepage": "https://github.com/microsoft/playwright-mcp",
+  "userConfig": {
+    "BROWSER": {
+      "type": "string",
+      "title": "浏览器",
+      "description": "chromium 用 Playwright 自己下载的内核（默认，第一次用之前要先装内核）；chrome 和 msedge 用本机已装的浏览器，不用下载；firefox、webkit 同理。",
+      "options": [
+        "chromium",
+        "chrome",
+        "firefox",
+        "webkit",
+        "msedge"
+      ],
+      "default": "chromium"
+    },
+    "HEADLESS": {
+      "type": "boolean",
+      "title": "无头模式",
+      "description": "默认不显示浏览器窗口。想看着助手操作时关掉它。",
+      "default": true
+    },
+    "VIEWPORT_SIZE": {
+      "type": "string",
+      "title": "视口大小",
+      "description": "可选，写成「宽x高」，例如 1280x720。留空用浏览器默认大小。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Microsoft",
+      "sourceUrl": "https://github.com/microsoft/playwright-mcp",
+      "categories": [
+        "development"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.0.86",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "让助手开真浏览器：打开网页、点击、输入、截图、跑页面脚本。",
+        "en": "Drive a real browser: open pages, click, type, take screenshots and run page scripts."
+      },
+      "description": {
+        "zh": "给助手一个真实的浏览器：打开网页、点按钮、填表单、读页面结构、截图、执行页面里的脚本，适合测试网页和抓取需要登录的内容。\n首次启动时用 Node 自带的 npm 按锁文件把 @playwright/mcp@0.0.86 装进插件数据目录（锁定版本，不自动升级），之后直接复用；浏览器配置文件和下载的内核也放在插件数据目录里。\n默认用 Playwright 自己的 chromium 内核，第一次调用浏览器工具前要先装内核，工具会提示安装命令；也可以把「浏览器」改成 chrome 或 msedge，直接用本机已装的浏览器。同一时间只跑一个浏览器实例，同时来的调用会排队。",
+        "en": "Gives the assistant a real browser: open pages, click buttons, fill forms, read the page structure, take screenshots and run scripts in the page, for testing sites and reading content behind a login.\nOn first start it uses the npm bundled with Node to install @playwright/mcp@0.0.86 from the pinned lockfile into the plugin data folder (fixed version, no auto-updates), then reuses that install. The browser profile and any downloaded browser builds also live in the plugin data folder.\nIt uses Playwright's own chromium by default; install that browser before the first browser tool call (the tool prints the command), or switch the browser option to chrome or msedge to use a browser already on this machine. Only one browser instance runs at a time, so concurrent calls queue."
+      },
+      "risk": {
+        "zh": "非官方 Hob 插件，封装的是微软开源的 @playwright/mcp。它会在本机用 Node 自带的 npm 联网下载固定版本的依赖（首次约 20MB，之后不再下载），并启动本机的浏览器进程；浏览器进程不是沙箱，页面里的脚本以你的用户身份运行。浏览器会带着你的网络身份访问网页，登录过的站点会留在插件数据目录的浏览器配置里。只在你信任的网站上用，别把登录后的会话交给不可信的页面。",
+        "en": "Unofficial Hob plugin wrapping Microsoft's open-source @playwright/mcp. On first start it uses the npm bundled with Node to download the fixed dependency tree (about 50MB, once) and launches a browser process on this machine. The browser is not a sandbox and page scripts run as your user. It browses with your network identity, and sites you sign in to stay in the browser profile inside the plugin data folder. Use it on sites you trust and do not hand a signed-in session to pages you do not trust."
+      }
+    }
+  }
+}

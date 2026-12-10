@@ -1,0 +1,9 @@
+{
+  "name": "hob-plugin-playwright-pinned",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned dependency tree for the Hob playwright plugin: @playwright/mcp@0.0.86. Edited by hand only when the plugin bumps its reviewed version.",
+  "dependencies": {
+    "@playwright/mcp": "0.0.86"
+  }
+}
