@@ -1,0 +1,37 @@
+{
+  "name": "qoder",
+  "displayName": "Qoder · 千问办公",
+  "version": "1.0.0",
+  "description": "接入阿里 Qoder（国际版 / 国内版 / 团队版）与千问办公订阅，支持设备码登录、个人访问令牌（PAT）、企业专属域，并可查看额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/qoder",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/qoder",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.2.94",
+      "summary": {
+        "zh": "接入 Qoder 与千问办公订阅，设备码或 PAT 登录，可查额度与每日签到。",
+        "en": "Connect Qoder and QwenWork subscriptions with device-code or PAT sign-in, quota views, and the daily check-in."
+      },
+      "description": {
+        "zh": "一个插件覆盖五个站点的账号：Qoder 国际版（qoder.com）、Qoder 国内版（qoder.cn）、Qoder Teams（qoder.com.cn）、千问办公 QwenWork（gateway.qwenwork.cn）以及千问办公企业专属域。每个站点使用与 Qoder 桌面端相同的设备码登录，也可用个人访问令牌（PAT）直接换取令牌；Qoder CN 还支持企业 VPC 实例与专属域地址。登录后按账号动态发现模型，并显示积分额度、重置时间与每日签到。",
+        "en": "One plugin for five sites: Qoder international (qoder.com), Qoder CN (qoder.cn), Qoder Teams (qoder.com.cn), QwenWork (gateway.qwenwork.cn), and a QwenWork enterprise dedicated domain. Each site signs in with the same device flow the Qoder desktop client uses, or exchanges a Personal Access Token (PAT); Qoder CN also accepts an enterprise VPC instance or dedicated domain. Models are discovered per account after sign-in, with credits, reset times, and the daily check-in."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与阿里巴巴无关。通过第三方宿主使用订阅可能违反厂商条款并导致账号受限或封禁。插件会运行 Qoder 桌面端自带的 runtime-info 小程序（子进程）读取设备标识，并可能读取运行 Hob 机器上 Qoder CN / Lingma IDE 的本机登录缓存。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Alibaba. Using a subscription through a third-party host may violate vendor terms and risk account restriction or suspension. It runs the Qoder desktop app's runtime-info helper (subprocess) to read a device identity and may read the local sign-in cache of the Qoder CN / Lingma IDE on the Hob host machine."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-qoder-auth",
+          "version": "0.2.94",
+          "integrity": "sha512-djUUmTqNHVRJ12+QIKtoIVpdapL67LRv7AJ+x+tvd5t5aCtEMgsHy2xiGnCkzftU77n50+hSAaw/ZHimSGosFw=="
+        }
+      ]
+    }
+  }
+}

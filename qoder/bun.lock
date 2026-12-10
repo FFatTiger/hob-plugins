@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-qoder",
+      "dependencies": {
+        "@magpie-community/opencode-qoder-auth": "0.2.94",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-qoder-auth": ["@magpie-community/opencode-qoder-auth@0.2.94", "", {}, "sha512-djUUmTqNHVRJ12+QIKtoIVpdapL67LRv7AJ+x+tvd5t5aCtEMgsHy2xiGnCkzftU77n50+hSAaw/ZHimSGosFw=="],
+  }
+}
