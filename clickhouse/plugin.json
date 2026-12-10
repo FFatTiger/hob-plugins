@@ -1,0 +1,28 @@
+{
+  "name": "clickhouse",
+  "displayName": "ClickHouse",
+  "version": "1.0.0",
+  "description": "查询 ClickHouse Cloud 服务：跑 SQL、看库表结构与表数据，做实时分析。使用 OAuth 登录 ClickHouse Cloud，不用手动申请密钥。",
+  "homepage": "https://clickhouse.com/docs/use-cases/AI/MCP/remote_mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "ClickHouse",
+      "sourceUrl": "https://github.com/ClickHouse/mcp-clickhouse",
+      "categories": [
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "在 ClickHouse Cloud 上跑 SQL、看表结构与数据。",
+        "en": "Run SQL and inspect tables on ClickHouse Cloud."
+      },
+      "description": {
+        "zh": "在 ClickHouse Cloud 服务上跑 SQL、列库和表、看字段与采样数据，做日志或事件大表的即席分析。\n用 OAuth 登录 ClickHouse Cloud 账号，不用手动申请密钥。大表聚合查询要注意超时和内存，助手会先说明代价。",
+        "en": "Run SQL against a ClickHouse Cloud service, list databases and tables, and inspect columns and sample rows for ad hoc analysis of large event or log tables.\nSigns in with OAuth against ClickHouse Cloud, so no key has to be created by hand. Large aggregations can be slow or memory heavy, so the assistant explains the cost first."
+      }
+    }
+  }
+}

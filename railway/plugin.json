@@ -1,0 +1,28 @@
+{
+  "name": "railway",
+  "displayName": "Railway",
+  "version": "1.0.0",
+  "description": "查看和操作 Railway 项目：服务状态、部署日志、环境变量与项目配置。使用 OAuth 登录 Railway 账号，不用手动申请令牌。",
+  "homepage": "https://docs.railway.com/agents",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Railway",
+      "sourceUrl": "https://github.com/railwayapp/railway-skills",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查 Railway 服务状态、部署日志与环境变量，OAuth 登录。",
+        "en": "Inspect Railway services, deploy logs and variables with OAuth sign-in."
+      },
+      "description": {
+        "zh": "列出项目与服务、看部署状态和日志、读写环境变量，排查一次部署失败或改配置。\n用 OAuth 登录 Railway 账号，不用手动申请令牌。重启服务和改变量影响线上，助手执行前会先确认。",
+        "en": "List projects and services, read deployment status and logs, and manage variables to debug a failed deploy or change configuration.\nSigns in with OAuth against your Railway account, so no token has to be created by hand. Service restarts and variable changes affect production, so the assistant confirms first."
+      }
+    }
+  }
+}
