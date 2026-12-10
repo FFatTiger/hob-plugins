@@ -20,6 +20,7 @@
     "com.hob.plugins": {
       "icon": "icon.svg",
       "publisher": "AntV",
+      "sourceUrl": "https://github.com/antvis/mcp-server-chart",
       "categories": [
         "design",
         "data"

@@ -17,6 +17,7 @@
     "com.hob.plugins": {
       "icon": "icon.svg",
       "publisher": "Baidu Maps",
+      "sourceUrl": "https://lbsyun.baidu.com/docs/ai?title=mcpserver/base",
       "categories": [
         "other"
       ],

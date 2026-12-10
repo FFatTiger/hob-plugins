@@ -7,8 +7,8 @@
       ],
       "startTimeout": 240,
       "env": {
-        "HOB_YUQUE_YUQUE_TOKEN": "${user_config.YUQUE_TOKEN}",
-        "HOB_YUQUE_YUQUE_HOST": "${user_config.YUQUE_HOST}"
+        "HOB_YUQUE_TOKEN": "${user_config.YUQUE_TOKEN}",
+        "HOB_YUQUE_HOST": "${user_config.YUQUE_HOST}"
       }
     }
   }

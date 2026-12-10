@@ -8,6 +8,7 @@
     "com.hob.plugins": {
       "icon": "icon.svg",
       "publisher": "Tencent Cloud",
+      "sourceUrl": "https://github.com/TencentCloudBase/CloudBase-AI-Toolkit",
       "categories": [
         "development"
       ],

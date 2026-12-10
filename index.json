@@ -504,15 +504,6 @@
       ]
     },
     {
-      "id": "figma",
-      "path": "figma",
-      "files": [
-        "icon.svg",
-        "mcp.json",
-        "plugin.json"
-      ]
-    },
-    {
       "id": "intercom",
       "path": "intercom",
       "files": [
@@ -605,17 +596,6 @@
     {
       "id": "akshare-one",
       "path": "akshare-one",
-      "files": [
-        "icon.svg",
-        "launcher.mjs",
-        "mcp.json",
-        "plugin.json",
-        "test/launcher.test.mjs"
-      ]
-    },
-    {
-      "id": "aliyun-ops",
-      "path": "aliyun-ops",
       "files": [
         "icon.svg",
         "launcher.mjs",

@@ -7,11 +7,11 @@
       ],
       "startTimeout": 240,
       "env": {
-        "HOB_DINGTALK_DINGTALK_CLIENT_ID": "${user_config.DINGTALK_CLIENT_ID}",
-        "HOB_DINGTALK_DINGTALK_CLIENT_SECRET": "${user_config.DINGTALK_CLIENT_SECRET}",
+        "HOB_DINGTALK_CLIENT_ID": "${user_config.DINGTALK_CLIENT_ID}",
+        "HOB_DINGTALK_CLIENT_SECRET": "${user_config.DINGTALK_CLIENT_SECRET}",
         "HOB_DINGTALK_ACTIVE_PROFILES": "${user_config.ACTIVE_PROFILES}",
         "HOB_DINGTALK_ROBOT_CODE": "${user_config.ROBOT_CODE}",
-        "HOB_DINGTALK_DINGTALK_AGENT_ID": "${user_config.DINGTALK_AGENT_ID}"
+        "HOB_DINGTALK_AGENT_ID": "${user_config.DINGTALK_AGENT_ID}"
       }
     }
   }

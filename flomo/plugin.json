@@ -8,6 +8,7 @@
     "com.hob.plugins": {
       "icon": "icon.svg",
       "publisher": "flomo",
+      "sourceUrl": "https://help.flomoapp.com/advance/mcp/",
       "categories": [
         "productivity"
       ],

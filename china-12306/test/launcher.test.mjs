@@ -1,6 +1,7 @@
 // china-12306 启动器的离线单测：不联网、不执行真的上游包，只验证 argv、环境隔离和失败路径。
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { chmodSync, readFileSync } from "node:fs";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -37,11 +38,15 @@ function runLauncher(env, { input = "" } = {}) {
   });
 }
 
-async function fakeRunner(source) {
+// 假的包运行器：在临时目录里写一个可执行的 npx，只把它拼在 PATH 最前面。
+// 生产代码照常按 PATH 找包运行器，没有任何能替换可执行文件的环境变量后门，
+// 所以这里跑的就是真实的 npx 查找路径。
+async function fakeRunner(body) {
   const dir = await mkdtemp(join(tmpdir(), "china-12306-launcher-"));
-  const file = join(dir, "fake-runner.mjs");
-  await writeFile(file, source, "utf8");
-  return file;
+  const file = join(dir, "npx");
+  await writeFile(file, "#!/usr/bin/env node\n" + body, "utf8");
+  chmodSync(file, 0o755);
+  return dir + ":" + (process.env.PATH ?? "");
 }
 
 test("POSIX 下用 argv 数组直接启动包运行器，不经过 shell", () => {
@@ -90,7 +95,7 @@ test("免配置插件：空配置也能拿到固定启动参数", () => {
 });
 
 test("假运行器：stdout 只有子进程输出、HOB_* 不外传、退出码原样透传", async () => {
-  const fake = await fakeRunner(`process.stdout.write(JSON.stringify({
+  const fakePath = await fakeRunner(`process.stdout.write(JSON.stringify({
   argv: process.argv.slice(2),
   hob: Object.keys(process.env).filter((key) => key.startsWith("HOB_")),
   aws: process.env.AWS_SECRET_ACCESS_KEY || null,
@@ -98,7 +103,7 @@ test("假运行器：stdout 只有子进程输出、HOB_* 不外传、退出码�
 process.stdin.resume();
 process.stdin.on("end", () => process.exit(7));
 `);
-  const result = await runLauncher({ ...VALID, PATH: HOST.PATH, HOME: HOST.HOME, HOB_TEST_BIN: fake, AWS_SECRET_ACCESS_KEY: "host-aws" });
+  const result = await runLauncher({ ...VALID, PATH: fakePath, HOME: HOST.HOME, AWS_SECRET_ACCESS_KEY: "host-aws" });
   assert.equal(result.code, 7, result.stderr);
   const lines = result.stdout.trim().split("\n");
   assert.equal(lines.length, 1, "stdout 只能有子进程自己的一行输出");
@@ -110,7 +115,7 @@ process.stdin.on("end", () => process.exit(7));
 
 test("SIGTERM 转发给子进程，退出码透传", async () => {
   // 先装信号处理再报告 READY，避免测试在两者之间发信号把子进程直接按默认行为杀掉。
-  const fake = await fakeRunner(`process.on("SIGTERM", () => {
+  const fakePath = await fakeRunner(`process.on("SIGTERM", () => {
   process.stderr.write("CHILD_GOT_SIGTERM\\n");
   process.exit(3);
 });
@@ -119,7 +124,7 @@ setInterval(() => {}, 1000);
 process.stderr.write("READY\\n");
 `);
   const child = spawn(process.execPath, [LAUNCHER], {
-    env: { ...VALID, PATH: HOST.PATH, HOME: HOST.HOME, HOB_TEST_BIN: fake },
+    env: { ...VALID, PATH: fakePath, HOME: HOST.HOME },
     stdio: ["pipe", "pipe", "pipe"],
   });
   let stderr = "";
@@ -131,4 +136,21 @@ process.stderr.write("READY\\n");
   const result = await exited;
   assert.match(stderr, /CHILD_GOT_SIGTERM/);
   assert.equal(result.code, 3);
+});
+
+// 端到端接线：免配置插件只需要确认 mcp.json 没给任何 userConfig 注入环境变量，
+// 用空环境就能按固定版本拉起包运行器。哪天有人加了配置却忘了接进 mcp.json，这里会先失败。
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+
+test("真实 mcp.json 接线：免配置插件不注入 userConfig，启动参数固定", () => {
+  const plugin = JSON.parse(readFileSync(join(ROOT, "plugin.json"), "utf8"));
+  const mcp = JSON.parse(readFileSync(join(ROOT, "mcp.json"), "utf8"));
+  const server = mcp.mcpServers[plugin.name];
+  assert.ok(server, "mcp.json 里没有 " + plugin.name + " 这个服务");
+  assert.equal(plugin.userConfig, undefined, "免配置插件不该多出 userConfig");
+  assert.deepEqual(server.env ?? {}, {}, "mcp.json 不该给免配置插件注入环境变量");
+
+  const spec = buildSpawnSpec({}, "linux");
+  assert.equal(spec.command, "npx");
+  assert.deepEqual(spec.args, ["--yes", "12306-mcp@0.3.10"]);
 });

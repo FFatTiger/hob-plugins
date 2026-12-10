@@ -10,6 +10,7 @@
       "publisher": "poe-platform",
       "sourceUrl": "https://github.com/poe-platform/poe-code",
       "categories": ["providers"],
+      "unofficial": true,
       "reviewedVersion": "0.0.4",
       "summary": {
         "zh": "Poe 官方 OAuth 登录插件：一个 Poe 账号使用 Claude、GPT、Gemini 等模型。",

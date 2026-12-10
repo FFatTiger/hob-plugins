@@ -1,6 +1,7 @@
 // lark 启动器的离线单测：不联网、不执行真的上游包，只验证 argv、环境隔离和失败路径。
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { chmodSync, readFileSync } from "node:fs";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -48,11 +49,15 @@ function runLauncher(env, { input = "" } = {}) {
   });
 }
 
-async function fakeRunner(source) {
+// 假的包运行器：在临时目录里写一个可执行的 npx，只把它拼在 PATH 最前面。
+// 生产代码照常按 PATH 找包运行器，没有任何能替换可执行文件的环境变量后门，
+// 所以这里跑的就是真实的 npx 查找路径。
+async function fakeRunner(body) {
   const dir = await mkdtemp(join(tmpdir(), "lark-launcher-"));
-  const file = join(dir, "fake-runner.mjs");
-  await writeFile(file, source, "utf8");
-  return file;
+  const file = join(dir, "npx");
+  await writeFile(file, "#!/usr/bin/env node\n" + body, "utf8");
+  chmodSync(file, 0o755);
+  return dir + ":" + (process.env.PATH ?? "");
 }
 
 test("POSIX 下用 argv 数组直接启动包运行器，不经过 shell", () => {
@@ -107,7 +112,7 @@ test("缺少必填配置时用 stderr 说明并以 1 退出，stdout 保持干�
 });
 
 test("假运行器：stdout 只有子进程输出、HOB_* 不外传、退出码原样透传", async () => {
-  const fake = await fakeRunner(`process.stdout.write(JSON.stringify({
+  const fakePath = await fakeRunner(`process.stdout.write(JSON.stringify({
   argv: process.argv.slice(2),
   hob: Object.keys(process.env).filter((key) => key.startsWith("HOB_")),
   aws: process.env.AWS_SECRET_ACCESS_KEY || null,
@@ -115,7 +120,7 @@ test("假运行器：stdout 只有子进程输出、HOB_* 不外传、退出码�
 process.stdin.resume();
 process.stdin.on("end", () => process.exit(7));
 `);
-  const result = await runLauncher({ ...VALID, PATH: HOST.PATH, HOME: HOST.HOME, HOB_TEST_BIN: fake, AWS_SECRET_ACCESS_KEY: "host-aws" });
+  const result = await runLauncher({ ...VALID, PATH: fakePath, HOME: HOST.HOME, AWS_SECRET_ACCESS_KEY: "host-aws" });
   assert.equal(result.code, 7, result.stderr);
   const lines = result.stdout.trim().split("\n");
   assert.equal(lines.length, 1, "stdout 只能有子进程自己的一行输出");
@@ -127,7 +132,7 @@ process.stdin.on("end", () => process.exit(7));
 
 test("SIGTERM 转发给子进程，退出码透传", async () => {
   // 先装信号处理再报告 READY，避免测试在两者之间发信号把子进程直接按默认行为杀掉。
-  const fake = await fakeRunner(`process.on("SIGTERM", () => {
+  const fakePath = await fakeRunner(`process.on("SIGTERM", () => {
   process.stderr.write("CHILD_GOT_SIGTERM\\n");
   process.exit(3);
 });
@@ -136,7 +141,7 @@ setInterval(() => {}, 1000);
 process.stderr.write("READY\\n");
 `);
   const child = spawn(process.execPath, [LAUNCHER], {
-    env: { ...VALID, PATH: HOST.PATH, HOME: HOST.HOME, HOB_TEST_BIN: fake },
+    env: { ...VALID, PATH: fakePath, HOME: HOST.HOME },
     stdio: ["pipe", "pipe", "pipe"],
   });
   let stderr = "";
@@ -156,4 +161,59 @@ test("LARK_TOOLS 只接受 preset 名和工具名", () => {
 
 test("带换行的配置直接拒绝，不写进子进程环境", () => {
   assert.throws(() => readConfig({ HOB_LARK_APP_ID: "a\nb", HOB_LARK_APP_SECRET: "b" }), /换行/);
+});
+
+// 端到端接线：直接读插件目录里真实的 plugin.json 和 mcp.json，把 mcp.json 的 env 模板换成测试值后
+// 交给 buildSpawnSpec。dingtalk / yuque 当初就是单测全用短名、mcp.json 写成长名，单测全绿而真实启动
+// 必失败；这条断言保证 mcp.json 的键名和 launcher.mjs 读的键名始终一致，且每个配置都真的进了子进程环境。
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+
+// mcp.json 里引用的每个 userConfig 项各给一个测试值。
+const SAMPLE = {
+  APP_ID: "cli_lark_test",
+  APP_SECRET: "sec_lark_test",
+  LARK_TOOLS: "preset.doc.default",
+};
+
+// 接线正确时，这些配置应该以这些名字和值进入子进程环境。
+const EXPECTED = {
+  APP_ID: "cli_lark_test",
+  APP_SECRET: "sec_lark_test",
+  LARK_TOOLS: "preset.doc.default",
+  LARK_DOMAIN: "https://open.larksuite.com",
+};
+
+test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映射进子进程环境", () => {
+  const plugin = JSON.parse(readFileSync(join(ROOT, "plugin.json"), "utf8"));
+  const mcp = JSON.parse(readFileSync(join(ROOT, "mcp.json"), "utf8"));
+  const server = mcp.mcpServers[plugin.name];
+  assert.ok(server, "mcp.json 里没有 " + plugin.name + " 这个服务");
+
+  const env = {};
+  for (const [name, template] of Object.entries(server.env ?? {})) {
+    const match = /^\$\{user_config\.([A-Za-z0-9_]+)\}$/.exec(template);
+    assert.ok(match, name + " 的值应该是 ${user_config.KEY} 形式，实际是 " + template);
+    const key = match[1];
+    assert.ok(Object.hasOwn(plugin.userConfig ?? {}, key), "mcp.json 引用了 userConfig 里没有的 " + key);
+    assert.ok(Object.hasOwn(SAMPLE, key), "接线测试缺 " + key + " 的样例值");
+    assert.ok(name.startsWith("HOB_"), name + " 应该以 HOB_ 开头");
+    env[name] = SAMPLE[key];
+  }
+  // 每个必填配置都必须真的接进 mcp.json，否则装好也启动不了。
+  for (const [key, config] of Object.entries(plugin.userConfig ?? {})) {
+    if (config.required) {
+      assert.ok(Object.values(server.env ?? {}).includes("${user_config." + key + "}"), "必填配置 " + key + " 没有接进 mcp.json 的 env");
+    }
+  }
+
+  // 键名对不上时 readConfig 会在这里抛 ConfigError。
+  const spec = buildSpawnSpec(env, "linux");
+  assert.equal(spec.command, "npx");
+  for (const [name, value] of Object.entries(EXPECTED)) {
+    assert.equal(spec.env[name], value, name + " 没有按预期进入子进程环境");
+  }
+  // 每个配置的测试值都要真的出现在子进程环境里，证明整条映射链路没丢东西。
+  for (const value of Object.values(SAMPLE)) {
+    assert.ok(Object.values(spec.env).includes(value), "配置值 " + value + " 没有进入子进程环境，实际 env：" + Object.keys(spec.env).join(","));
+  }
 });

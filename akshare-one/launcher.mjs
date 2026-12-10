@@ -15,7 +15,8 @@ const PACKAGE_SPEC = "akshare-one-mcp==0.5.3";
 // 上游 PyPI 包注册的命令名（pyproject 的 [project.scripts]）。
 const ENTRY = "akshare-one-mcp";
 
-// 包运行器的固定设置：npm 侧禁用安装脚本，不执行依赖里的 preinstall/postinstall。
+// uvx 只锁精确版本（==0.5.3），没有 npm_config_ignore_scripts 那种禁用安装脚本的开关：
+// 上游若没有对应的 wheel、退回源码构建，setup.py 会在本机执行。这是 uvx 渠道本身的边界。
 const RUNNER_ENV = {};
 
 // 只放行包运行器和上游工具真正需要的变量；Hob 宿主里的凭据、别的插件配置都不在名单里。
@@ -106,18 +107,12 @@ function quoteCmdArg(value) {
 /**
  * 拼出一次子进程调用。配置里的值全部走环境变量，argv 只有固定的包名、版本和枚举参数；
  * POSIX 下是 argv 数组、不经过 shell，Windows 下 .cmd 由 cmd.exe 启动并逐个参数加引号。
- * HOB_TEST_BIN 只给单元测试用：替换包运行器，不联网也能验证行为。
+ * 包运行器只按 PATH 查找，这里不读任何“覆盖可执行文件”的环境变量：生产路径没有测试后门。
  */
 export function buildSpawnSpec(env = process.env, platform = process.platform) {
   const config = readConfig(env);
   const args = buildArgs(config);
   const childEnv = buildChildEnv(config, env);
-  const override = typeof env.HOB_TEST_BIN === "string" ? env.HOB_TEST_BIN.trim() : "";
-  if (override) {
-    return /\.(?:mjs|cjs|js)$/i.test(override)
-      ? { command: process.execPath, args: [override].concat(args), env: childEnv, windowsVerbatimArguments: false }
-      : { command: override, args, env: childEnv, windowsVerbatimArguments: false };
-  }
   if (platform === "win32") {
     const comspec = typeof env.ComSpec === "string" && env.ComSpec.trim() ? env.ComSpec.trim() : "cmd.exe";
     const line = [RUNNER.win32].concat(args).map(quoteCmdArg).join(" ");

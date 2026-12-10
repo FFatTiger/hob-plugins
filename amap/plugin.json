@@ -17,6 +17,7 @@
     "com.hob.plugins": {
       "icon": "icon.svg",
       "publisher": "AMap",
+      "sourceUrl": "https://lbs.amap.com/api/mcp-server/summary",
       "categories": [
         "other"
       ],
