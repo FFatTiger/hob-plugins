@@ -1,0 +1,37 @@
+{
+  "name": "qwen-cli-auth",
+  "displayName": "Qwen Code (通义千问账号登录)",
+  "version": "1.0.0",
+  "description": "复用 Qwen Code CLI 的 OAuth 设备码登录通义千问账号（无需 API Key），使用 DashScope 的 Qwen3 系列模型。",
+  "homepage": "https://github.com/TVD-00/opencode-qwen-cli-auth",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "TVD-00",
+      "sourceUrl": "https://github.com/TVD-00/opencode-qwen-cli-auth",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "3.1.2",
+      "summary": {
+        "zh": "用通义千问账号的设备码 OAuth 登录 Qwen Code 模型，无需 API Key。",
+        "en": "Sign in with a Qwen account through the Qwen Code device-code OAuth flow to use its models, no API key."
+      },
+      "description": {
+        "zh": "以 Qwen Code CLI 相同的 OAuth 设备码流程（PKCE）登录通义千问账号，通过 DashScope 的 OpenAI 兼容接口使用 Qwen3.6 Plus 等模型，登录账号内费用为 0。登录时在浏览器打开 Qwen 授权页确认即可；支持添加多个千问账号，并在额度用尽时自动切换到下一个账号。若运行 Hob 的机器上已有 Qwen Code CLI 的登录，会直接复用。",
+        "en": "Sign in with a Qwen account through the same OAuth device flow (PKCE) the Qwen Code CLI uses, and call Qwen3.6 Plus and other models over DashScope's OpenAI-compatible endpoint at no API charge. Approve the code in the browser to finish; several Qwen accounts can be added and are switched automatically when one runs out of quota. An existing Qwen Code CLI sign-in on the Hob host machine is reused."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与阿里巴巴无关；它非官方地复用 Qwen Code CLI 的登录方式，上游随时可能收紧校验。插件会读写运行 Hob 机器上 Qwen Code CLI 的凭据文件（~/.qwen/oauth_creds.json、oauth_accounts.json），登录时会调用系统命令在本机打开浏览器。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Alibaba; it reuses the Qwen Code CLI sign-in unofficially and the upstream client check may tighten at any time. The plugin reads and writes the Qwen Code CLI's credential files on the Hob host machine (~/.qwen/oauth_creds.json, oauth_accounts.json) and calls the system command to open a browser there when signing in."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "opencode-qwen-cli-auth",
+          "version": "3.1.2",
+          "integrity": "sha512-zCna+xfm4goD4Y/HRk5kESVNO/bEzW4eHbRhBk0dtfZCIXw8WCEW7+y9Ep2aReDsbzSV3ova+c3VRyFfjBILKA=="
+        }
+      ]
+    }
+  }
+}
