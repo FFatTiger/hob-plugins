@@ -1,8 +1,24 @@
 {
   "name": "cloudflare",
   "displayName": "Cloudflare",
-  "version": "1.0.0",
-  "description": "Manage DNS, Workers, R2, D1 and the rest of your Cloudflare account through Cloudflare's official API MCP server. Sign in with your Cloudflare account; no token needed.",
+  "version": "1.1.0",
+  "description": "Manage DNS, Workers, R2, D1 and the rest of your Cloudflare account through Cloudflare's official API MCP server, with Cloudflare's official agent skills for Workers, Wrangler, D1, R2 and Durable Objects bundled in.",
   "homepage": "https://github.com/cloudflare/mcp",
-  "extensions": { "com.hob.plugins": { "icon": "icon.svg", "publisher": "Cloudflare", "categories": ["development"] } }
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Cloudflare",
+      "sourceUrl": "https://github.com/cloudflare/skills",
+      "categories": ["development"],
+      "permissions": ["network"],
+      "summary": {
+        "zh": "Cloudflare 官方 API MCP 服务，附带 15 个官方技能（Workers / Wrangler / D1 / R2 / Pages 等）。",
+        "en": "Cloudflare's official API MCP server with 15 bundled official skills (Workers, Wrangler, D1, R2, Pages and more)."
+      },
+      "description": {
+        "zh": "接入 Cloudflare 官方托管的 MCP 服务（`https://mcp.cloudflare.com/mcp`），用你的 Cloudflare 账号登录后即可查询和修改 DNS、Workers、R2、D1、KV、Zero Trust 等几乎全部 Cloudflare 资源。插件同时附带 Cloudflare 官方开源的 15 个 Agent 技能（Workers、Wrangler、cf CLI、D1、R2、Pages、Durable Objects、Agents SDK 等，Apache-2.0），技能目录随插件一起安装，插件详情页会列出清单。",
+        "en": "Connect Cloudflare's hosted MCP server (`https://mcp.cloudflare.com/mcp`) and sign in with your Cloudflare account to read and change DNS, Workers, R2, D1, KV, Zero Trust and most other Cloudflare resources. The plugin also bundles Cloudflare's 15 official open-source agent skills (Workers, Wrangler, cf CLI, D1, R2, Pages, Durable Objects, Agents SDK and more, Apache-2.0); they ship with the plugin and are listed on the plugin page."
+      }
+    }
+  }
 }

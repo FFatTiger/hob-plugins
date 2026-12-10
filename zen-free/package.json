@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@magpie-community/opencode-zen-free-auth": "0.1.28"
+    "@magpie-community/opencode-zen-free-auth": "0.1.35"
   }
 }

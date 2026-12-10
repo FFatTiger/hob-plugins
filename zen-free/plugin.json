@@ -1,7 +1,7 @@
 {
   "name": "zen-free",
   "displayName": "OpenCode Zen Free",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "使用公共免登录凭证接入 OpenCode Zen 免费模型，自动发现当前免费模型并支持流式对话和工具调用。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/zen-free",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/zen-free",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.28",
+      "reviewedVersion": "0.1.35",
       "summary": {
         "zh": "免登录接入 OpenCode Zen 免费模型，自动发现当前免费列表。",
         "en": "Access OpenCode Zen free models with the public credential, automatic discovery, and native streaming."
@@ -28,8 +28,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-zen-free-auth",
-          "version": "0.1.28",
-          "integrity": "sha512-ytUerkExVwP52+ZHAjgdDmvnxE0cBKBwiPtRxrEOOgiq00C8nrXSXzsdBH+Yowgxgvr6C0hB0t/8jhcGqa6X9A=="
+          "version": "0.1.35",
+          "integrity": "sha512-rPVt6VZKSLBmGiu6s6SGiXxQxVRui/hDzjc/s1FDr0UK0/xpkp2WONrYK+WP+/V2nqVrpnp0m9TCJw0E4ddSGA=="
         }
       ]
     }

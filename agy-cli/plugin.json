@@ -1,8 +1,8 @@
 {
   "name": "agy-cli",
   "displayName": "Antigravity (本机 agy CLI)",
-  "version": "1.0.2",
-  "description": "通过运行 Hob 机器上的本机 agy CLI（ACP 协议）接入 Antigravity 订阅模型，支持检测/代装 CLI 与查看额度。",
+  "version": "1.1.0",
+  "description": "通过运行 Hob 机器上的本机 agy CLI（ACP 协议）接入 Antigravity 订阅模型，支持检测/代装 CLI、查看额度、原生联网搜索与图片生成。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/agy-cli",
   "extensions": {
     "com.hob.plugins": {
@@ -11,26 +11,26 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/agy-cli",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.140",
+      "reviewedVersion": "0.1.246",
       "summary": {
-        "zh": "走运行 Hob 机器上的本机 agy CLI 接入 Antigravity 订阅模型。",
-        "en": "Connect Antigravity subscription models through the local agy CLI installed on the Hob host machine."
+        "zh": "走运行 Hob 机器上的本机 agy CLI 接入 Antigravity 订阅模型，另含原生联网搜索与出图模型。",
+        "en": "Connect Antigravity subscription models through the local agy CLI on the Hob host, plus native web search and an image model."
       },
       "description": {
-        "zh": "通过运行 Hob 机器上的真实 agy CLI（`agy acp`）转发请求，使用 Antigravity 订阅模型并查看额度窗口。未安装 agy CLI 时可一键触发安装。",
-        "en": "Routes requests through the local agy CLI (`agy acp`) on the Hob host machine to use Antigravity subscription models and check quota windows. Can install the agy CLI if not present."
+        "zh": "通过运行 Hob 机器上的真实 agy CLI（`agy acp`）转发请求，使用 Antigravity 订阅模型并查看额度窗口。支持原生联网搜索（可选附带网页抓取）、`gemini-3.1-flash-image` 出图与改图、视频/音频/PDF 输入和 Orchestrator 模型。需要 agy 1.5.19 或更新版本：没有 CLI 时可一键触发安装，版本过旧时会先尝试 `agy update`，再退回插件自带的一份。",
+        "en": "Routes requests through the real agy CLI (`agy acp`) on the Hob host to use Antigravity subscription models and read quota windows. Adds native web search (with optional page fetching), the `gemini-3.1-flash-image` model for image generation and editing, video/audio/PDF input, and Orchestrator models. Requires agy 1.5.19 or newer: Hob can install the CLI when it is missing, and an outdated CLI is updated with `agy update` or replaced by the plugin's own copy."
       },
       "risk": {
-        "zh": "非官方社区维护插件。需要在本机启动 agy CLI 子进程并读取运行 Hob 那台机器上的本机登录状态，不是你当前浏览器设备的登录；非官方接入存在被厂商限制或封禁的风险。",
-        "en": "Unofficial community-maintained plugin. Spawns the local agy CLI subprocess and reads local login state on the Hob host machine (not your browser device); unofficial access carries vendor restriction risk."
+        "zh": "非官方社区维护插件。需要在本机启动 agy CLI 子进程并读取运行 Hob 那台机器上的本机登录状态，不是你当前浏览器设备的登录；非官方接入存在被厂商限制或封禁的风险。本版要求 agy 1.5.19 或更新版本，会运行 `agy update` 或下载一份自带的 agy；插件还会清理它为会话写下的 agy 历史文件（只删它自己开的会话，默认保留 48 小时以上）。开启网页抓取后，页面由 Magpie 自己的抓取服务从公网地址读取，不经过 Google 账号。",
+        "en": "Unofficial community-maintained plugin. Spawns the local agy CLI subprocess and reads local login state on the Hob host machine (not your browser device); unofficial access carries vendor restriction risk. This version requires agy 1.5.19 or newer and will run `agy update` or download its own agy copy; it also prunes the agy session history it wrote for its own sessions only (kept 48 hours or more by default). With page fetching enabled, Magpie's own fetcher reads pages from public addresses, not through the Google account."
       },
       "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
       "providers": [
         {
           "package": "@magpie-community/opencode-agy-cli-auth",
-          "version": "0.1.140",
-          "integrity": "sha512-bKALo7kNV9Igxq9ly9lNO/5k3BqCuDVkM4zJ58Yp9fQxos9k3PT/czb5Uocr2q2VbZlBa4WaJnjwngl2gODSMQ==",
-          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-agy-cli-auth-0.1.140.tgz"
+          "version": "0.1.246",
+          "integrity": "sha512-qJ2XfmOuf6yrzcuUOqCMCxeE/luaTJJN8/0XzQGv1pHRDVZJr4v/cK3KoWCim1KCBrksnEZzdLZkKwHZScwpcA==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-agy-cli-auth-0.1.246.tgz"
         }
       ]
     }

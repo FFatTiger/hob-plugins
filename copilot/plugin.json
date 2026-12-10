@@ -1,7 +1,7 @@
 {
   "name": "copilot",
   "displayName": "GitHub Copilot",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "使用你的 GitHub Copilot 订阅（GitHub.com 或 GitHub Enterprise）作为模型，支持设备码登录和额度查看。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/copilot",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/copilot",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.2",
+      "reviewedVersion": "0.1.3",
       "summary": {
         "zh": "通过 GitHub Copilot 订阅使用模型，设备码登录，可看额度窗口。",
         "en": "Use models from your GitHub Copilot subscription (GitHub.com or Enterprise) via device-code sign-in with quota tracking."
@@ -28,9 +28,9 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-copilot-auth",
-          "version": "0.1.2",
-          "integrity": "sha512-fXuKvcdMe6eL27cd8vsH5QHzjf8e/Sadj33ER+LPyPA5DvqcJGsWMN/s4tbsFpbb/6n4a3d4R+UgGF1AZlp3Ag==",
-          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-copilot-auth-0.1.2.tgz"
+          "version": "0.1.3",
+          "integrity": "sha512-VWNfF4COe7378DdyHKolJtfsFa6Jisy05SMuqDiFb8FoxFKRMu5Lhmppl+LQaCLUUSictiZBl8PCnzajoJlDLA==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-copilot-auth-0.1.3.tgz"
         }
       ]
     }
