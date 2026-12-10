@@ -1,0 +1,37 @@
+{
+  "name": "minimax",
+  "displayName": "MiniMax Code",
+  "version": "1.0.0",
+  "description": "使用 MiniMax Code 账号的积分与 M Plan（国内 minimax.cn / 国际 minimax.io），设备码登录，支持 Anthropic 与 OpenAI 兼容协议并可查额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/minimax",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/minimax",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.2.18",
+      "summary": {
+        "zh": "接入 MiniMax Code 国内版与国际版，设备码登录，可查额度与重置卡。",
+        "en": "Connect MiniMax Code China and international accounts with device-code sign-in, quota views, and reset cards."
+      },
+      "description": {
+        "zh": "一个插件提供两个供应商：MiniMax Code 国内版（minimax.cn / minimaxi.com）与 MiniMax Code 国际版（minimax.io），覆盖免费积分、每日签到与 M Plan。使用 MiniMax Code 自己的设备码登录（PKCE），在浏览器确认后自动完成。按账号动态发现模型，同时支持 Anthropic 与 OpenAI 兼容协议，并可查看积分额度、重置时间与重置卡。",
+        "en": "One plugin with two providers: MiniMax Code, China (minimax.cn / minimaxi.com), and MiniMax Code, international (minimax.io), covering free credits, the daily check-in, and the M Plan. Signs in with MiniMax Code's own device flow (PKCE) and finishes by itself once confirmed in the browser. Models are discovered per account over both Anthropic and OpenAI-compatible protocols, with credits, reset times, and reset cards."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 MiniMax 无关；积分仅供 MiniMax Code 使用，MiniMax 未许可在其他工具中使用。通过第三方宿主使用可能导致账号被限制、暂停或关闭，风险由你承担。上游自带的图片、视频、语音与联网搜索等工具钩子在 Hob 中不生效，仅聊天模型可用。",
+        "en": "Unofficial community-maintained plugin, not affiliated with MiniMax; the credits are given for MiniMax Code and MiniMax has not approved their use from other agents. Using them through a third-party host may lead the account to be limited, suspended, or closed, at your own risk. The upstream image, video, speech, and web search tool hooks do not run in Hob; only chat models are available."
+      },
+      "permissions": ["network", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-minimax-auth",
+          "version": "0.2.18",
+          "integrity": "sha512-JYRm5pnpD7QUp0mj+pPdlaYpI3x8GJWGQsCPL/gRNaB0OPXHJYJIvYCcmfVeG0Vh7YWmzWFFgFasdXCZ9zKVLA=="
+        }
+      ]
+    }
+  }
+}
