@@ -1,0 +1,29 @@
+{
+  "name": "neon",
+  "displayName": "Neon",
+  "version": "1.0.0",
+  "description": "管理 Neon Serverless Postgres：项目、分支、SQL 查询与连接串。使用 OAuth 登录 Neon，不用手动申请密钥。",
+  "homepage": "https://neon.com/docs/ai/neon-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Neon",
+      "sourceUrl": "https://github.com/neondatabase/mcp-server-neon",
+      "categories": [
+        "data",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Neon 项目、分支与 SQL 查询，OAuth 登录即可。",
+        "en": "Manage Neon projects, branches and SQL with OAuth sign-in."
+      },
+      "description": {
+        "zh": "列项目和分支、跑 SQL 查数据、建分支做隔离测试、取连接串，Serverless Postgres 的日常操作。\n用 OAuth 登录 Neon 账号，不用手动申请密钥。删分支、改数据这类操作不可回退，助手执行前会先确认。",
+        "en": "List projects and branches, run SQL, create an isolated branch for testing and grab connection strings.\nSigns in with OAuth against Neon, so no key has to be created by hand. Destructive steps such as dropping a branch are confirmed before they run."
+      }
+    }
+  }
+}

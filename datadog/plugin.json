@@ -1,0 +1,46 @@
+{
+  "name": "datadog",
+  "displayName": "Datadog",
+  "version": "1.0.0",
+  "description": "查询 Datadog 的日志、指标、APM 追踪、监控与仪表盘，定位告警原因。使用 OAuth 登录 Datadog，不用手动申请 API Key，站点可在插件页选择。",
+  "homepage": "https://docs.datadoghq.com/bits_ai/mcp_server/",
+  "userConfig": {
+    "DD_SITE": {
+      "type": "string",
+      "title": "Datadog 站点",
+      "description": "MCP 端点按站点区分，选你平时登录 Datadog 的那个站点。下拉里是 Datadog 目前提供这个服务的站点；GovCloud 等没列出的站点不提供 MCP。",
+      "default": "datadoghq.com",
+      "options": [
+        "datadoghq.com",
+        "datadoghq.eu",
+        "us3.datadoghq.com",
+        "us5.datadoghq.com",
+        "ap1.datadoghq.com",
+        "ap2.datadoghq.com"
+      ],
+      "required": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Datadog",
+      "sourceUrl": "https://docs.datadoghq.com/bits_ai/mcp_server/",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查日志、指标、APM 与监控，OAuth 登录 Datadog。",
+        "en": "Query logs, metrics, APM traces and monitors with Datadog OAuth sign-in."
+      },
+      "description": {
+        "zh": "按查询条件检索日志、指标和 APM 追踪，看监控与仪表盘状态，定位一条告警背后的原因。\n用 OAuth 登录 Datadog，权限跟着你的账号走，不用手动申请 API Key。端点按站点区分，第一次用先在插件页确认站点。",
+        "en": "Search logs, metrics and APM traces, read monitors and dashboards, and find what is behind an alert.\nSigns in with OAuth against Datadog, so no API key has to be created by hand. The endpoint depends on your Datadog site; pick it on the plugin page first."
+      }
+    }
+  }
+}

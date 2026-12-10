@@ -1,0 +1,28 @@
+{
+  "name": "vercel",
+  "displayName": "Vercel",
+  "version": "1.0.0",
+  "description": "查看和操作 Vercel 项目：部署状态、构建日志、环境变量、域名与回滚。使用 OAuth 登录 Vercel 账号，不用手动申请令牌。",
+  "homepage": "https://vercel.com/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Vercel",
+      "sourceUrl": "https://github.com/vercel/vercel-plugin",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查部署、构建日志与环境变量，OAuth 登录 Vercel。",
+        "en": "Inspect deployments, build logs and env vars with Vercel OAuth sign-in."
+      },
+      "description": {
+        "zh": "查看项目与部署列表、翻构建日志、读环境变量、管域名，排查一次失败的部署或把旧版本回滚。\n用 OAuth 登录 Vercel 账号，权限跟着你的账号走，不用手动申请令牌。涉及线上环境和回滚的操作影响较大，执行前助手会先确认。",
+        "en": "List projects and deployments, read build logs, inspect environment variables and domains, and roll back a bad release.\nSigns in with OAuth against your Vercel account, so no token has to be created by hand. Environment and rollback changes are high impact; the assistant confirms before running them."
+      }
+    }
+  }
+}

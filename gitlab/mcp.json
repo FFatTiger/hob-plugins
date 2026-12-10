@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gitlab": {
+      "url": "${user_config.GITLAB_URL}/api/v4/mcp",
+      "oauth": {}
+    }
+  }
+}

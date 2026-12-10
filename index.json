@@ -313,6 +313,150 @@
         "skills/opskat/SKILL.md",
         "test/launch.test.mjs"
       ]
+    },
+    {
+      "id": "clickhouse",
+      "path": "clickhouse",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "context7",
+      "path": "context7",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "datadog",
+      "path": "datadog",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "deepwiki",
+      "path": "deepwiki",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "exa",
+      "path": "exa",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "firecrawl",
+      "path": "firecrawl",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "gitlab",
+      "path": "gitlab",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "grafana",
+      "path": "grafana",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "neon",
+      "path": "neon",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "posthog",
+      "path": "posthog",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "prisma",
+      "path": "prisma",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "railway",
+      "path": "railway",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "sentry",
+      "path": "sentry",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "supabase",
+      "path": "supabase",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "tavily",
+      "path": "tavily",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "vercel",
+      "path": "vercel",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [

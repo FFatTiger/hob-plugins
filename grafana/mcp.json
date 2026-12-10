@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "grafana": {
+      "url": "https://mcp.grafana.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

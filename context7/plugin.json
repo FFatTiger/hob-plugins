@@ -1,0 +1,29 @@
+{
+  "name": "context7",
+  "displayName": "Context7",
+  "version": "1.0.0",
+  "description": "检索开源库的最新官方文档和代码示例：先按库名解析出 Context7 库 ID，再查具体用法。走 Context7 官方远程服务，无需登录或申请密钥，装好即用（匿名调用有速率限制）。",
+  "homepage": "https://context7.com",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Upstash",
+      "sourceUrl": "https://github.com/upstash/context7",
+      "categories": [
+        "development",
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "开源库文档与代码示例检索，免登录直接用。",
+        "en": "Search up-to-date library docs and code samples with no sign-in."
+      },
+      "description": {
+        "zh": "Context7 把开源库的文档和代码示例整理成可检索的接口。问助手「这个库某个功能怎么配」时，它会按当前版本去查文档，而不是凭记忆答。\n接的是 Context7 官方远程服务，不需要账号、不需要 API Key，装好就能用；匿名调用有速率限制。",
+        "en": "Context7 indexes current documentation and code samples for open source libraries, so the assistant can look up how a library actually works instead of guessing from memory.\nIt uses Context7's official remote server: no account, no API key, works right after install. Anonymous calls are rate limited."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "posthog",
+  "displayName": "PostHog",
+  "version": "1.0.0",
+  "description": "查询 PostHog 的产品分析数据：事件、漏斗、留存与会话回放，并管理 Feature Flag 和实验。使用 OAuth 登录 PostHog，不用手动申请密钥。",
+  "homepage": "https://posthog.com/docs/model-context-protocol",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "PostHog",
+      "sourceUrl": "https://github.com/PostHog/mcp",
+      "categories": [
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查事件、漏斗与留存，管 Feature Flag，OAuth 登录。",
+        "en": "Query events, funnels and retention and manage feature flags with OAuth sign-in."
+      },
+      "description": {
+        "zh": "按项目和事件查产品分析数据，跑漏斗、留存和趋势，看会话回放，也能读和改 Feature Flag 与实验。\n用 OAuth 登录 PostHog 账号，不用手动申请密钥。产品分析数据涉及用户行为，权限跟着你的账号走。",
+        "en": "Query product analytics by project and event, run funnels, retention and trends, review session replays, and read or change feature flags and experiments.\nSigns in with OAuth against PostHog, so no key has to be created by hand; access follows your own permissions."
+      }
+    }
+  }
+}

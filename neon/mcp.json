@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "neon": {
+      "url": "https://mcp.neon.tech/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

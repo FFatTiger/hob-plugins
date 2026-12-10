@@ -1,0 +1,29 @@
+{
+  "name": "supabase",
+  "displayName": "Supabase",
+  "version": "1.0.0",
+  "description": "管理 Supabase 项目：查看表结构与数据、执行 SQL、管理分支和边缘函数。使用 OAuth 登录 Supabase 账号，不用手动申请密钥。",
+  "homepage": "https://supabase.com/docs/guides/getting-started/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Supabase",
+      "sourceUrl": "https://github.com/supabase-community/supabase-plugin",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "管理 Supabase 项目、数据库与边缘函数，OAuth 登录即可。",
+        "en": "Manage Supabase projects, databases and edge functions with OAuth sign-in."
+      },
+      "description": {
+        "zh": "查看和操作 Supabase 上的项目：列出表与字段、读写数据、执行 SQL、管理分支和边缘函数，做数据库调试或迁移时不用来回切控制台。\n用 OAuth 登录 Supabase 账号，按你的权限授权，不用手动申请密钥。",
+        "en": "Read and work with Supabase projects: list tables and columns, read and write rows, run SQL, manage branches and edge functions without switching back to the dashboard.\nSigns in with OAuth against your Supabase account, so no key has to be created by hand."
+      }
+    }
+  }
+}

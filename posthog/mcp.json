@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "posthog": {
+      "url": "https://mcp.posthog.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}
