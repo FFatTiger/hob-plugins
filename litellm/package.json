@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-litellm",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "magpie-provider-litellm": "0.1.5"
+  }
+}
