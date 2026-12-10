@@ -1,9 +1,12 @@
 import { strict as assert } from "node:assert";
+import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { connect } from "node:net";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { createServeConnection } from "../launch.mjs";
 
 const bitwardenRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = join(bitwardenRoot, "test", "fixtures", "fake-bw.mjs");
@@ -51,32 +54,95 @@ function initialDatabase() {
   };
 }
 
+async function startFakeServeUnix(sockPath, env) {
+  const child = spawn(process.execPath, [fixture, "serve", "--hostname", `unix://${sockPath}`], {
+    env: { ...process.env, ...env },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  let stderr = "";
+  child.stderr.setEncoding("utf8");
+  child.stderr.on("data", (chunk) => { stderr += chunk; });
+  const deadline = Date.now() + 5000;
+  while (Date.now() < deadline) {
+    if (child.exitCode !== null) throw new Error(`假 serve 启动失败：${stderr}`);
+    if (existsSync(sockPath)) {
+      const ok = await new Promise((resolveConn) => {
+        const sock = connect(sockPath, () => { sock.destroy(); resolveConn(true); });
+        sock.once("error", () => { sock.destroy(); resolveConn(false); });
+      });
+      if (ok) return child;
+    }
+    await new Promise((r) => setTimeout(r, 20));
+  }
+  child.kill("SIGKILL");
+  throw new Error(`假 serve 超时未就绪：${stderr}`);
+}
+
 async function withClient(options, callback) {
   const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-plugin-test-"));
   const db = join(root, "vault.json");
   writeFileSync(db, `${JSON.stringify(initialDatabase(), null, 2)}\n`);
+  const baseEnv = {
+    ...process.env,
+    BW_CLI_PATH: fixture,
+    BW_FAKE_DB: db,
+    BW_MCP_SDK_ROOT: sdkRoot,
+    ...(options?.defaultUriMatch !== undefined ? { BW_DEFAULT_URI_MATCH: options.defaultUriMatch } : {}),
+    BW_SESSION: "fake-session",
+    // fail: true 或 "1" 一律拒绝保存；"echo" 拒绝时把请求里的登录信息回显到 stderr
+    ...(options?.fail ? { BW_FAKE_FAIL: options.fail === true ? "1" : String(options.fail) } : {}),
+    ...(options?.env || {}),
+  };
+
+  let sockDir;
+  let serveChild;
+  let serverEnv = baseEnv;
+  if (options?.launcher) {
+    serverEnv = {
+      ...baseEnv,
+      BW_DATA: root,
+      BW_FAKE_APPDATA: join(root, "bw"),
+      BW_CLIENTID: "fake-client",
+      BW_CLIENTSECRET: "fake-secret",
+      BW_PASSWORD: "fake-password",
+    };
+  } else {
+    sockDir = mkdtempSync("/tmp/bw-test-sock-");
+    chmodSync(sockDir, 0o700);
+    const sockPath = join(sockDir, "bw.sock");
+    serveChild = await startFakeServeUnix(sockPath, baseEnv);
+    assert.equal(statSync(sockDir).mode & 0o777, 0o700);
+    assert.equal(statSync(sockPath).mode & 0o777, 0o600);
+    serverEnv = { ...baseEnv, BW_SERVE_SOCKET: sockPath };
+  }
+
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [options?.launcher ? join(bitwardenRoot, "launch.mjs") : server],
-    env: {
-      ...process.env,
-      BW_CLI_PATH: fixture,
-      BW_FAKE_DB: db,
-      BW_MCP_SDK_ROOT: sdkRoot,
-      ...(options?.launcher ? { BW_DATA: root, BW_FAKE_APPDATA: join(root, "bw"), BW_CLIENTID: "fake-client", BW_CLIENTSECRET: "fake-secret", BW_PASSWORD: "fake-password" } : {}),
-      ...(options?.defaultUriMatch !== undefined ? { BW_DEFAULT_URI_MATCH: options.defaultUriMatch } : {}),
-      BW_SESSION: "fake-session",
-      // fail: true 或 "1" 一律拒绝保存；"echo" 拒绝时把请求里的登录信息回显到 stderr
-      ...(options?.fail ? { BW_FAKE_FAIL: options.fail === true ? "1" : String(options.fail) } : {}),
-    },
+    env: serverEnv,
     stderr: "pipe",
   });
   const client = new Client({ name: "bitwarden-plugin-test", version: "1.0.0" });
+  let childPid = null;
   try {
     await client.connect(transport);
-    await callback(client, db);
+    childPid = transport.pid;
+    await callback(client, db, root);
   } finally {
+    childPid = childPid ?? transport.pid;
     await client.close();
+    if (childPid && isAlive(childPid)) {
+      try { process.kill(childPid, "SIGKILL"); } catch {}
+      await waitForPidExit(childPid);
+    }
+    if (serveChild && serveChild.exitCode === null && serveChild.signalCode === null) {
+      serveChild.kill("SIGTERM");
+      await new Promise((resolveExit) => {
+        const timer = setTimeout(() => { try { serveChild.kill("SIGKILL"); } catch {} resolveExit(); }, 1000);
+        serveChild.once("exit", () => { clearTimeout(timer); resolveExit(); });
+      });
+    }
+    if (sockDir) rmSync(sockDir, { recursive: true, force: true });
     rmSync(root, { recursive: true, force: true });
   }
 }
@@ -420,4 +486,263 @@ test("默认匹配方式配置只作用于未单独设置 match 的网址，已�
       assert.deepEqual(photo.uris, [{ uri: "https://photo.example.org", match: expected }]);
     });
   }
+});
+
+function isAlive(pid) {
+  try { process.kill(pid, 0); return true; }
+  catch (err) { return err.code !== "ESRCH"; }
+}
+
+async function waitForPidExit(pid, timeoutMs = 3000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (!isAlive(pid)) return;
+    await new Promise((r) => setTimeout(r, 30));
+  }
+  assert.fail(`进程 ${pid} 在 ${timeoutMs}ms 后仍未退出`);
+}
+
+function launcherEnv(root, extra = {}) {
+  const db = join(root, "vault.json");
+  writeFileSync(db, `${JSON.stringify(initialDatabase(), null, 2)}\n`);
+  return {
+    ...process.env,
+    BW_CLI_PATH: fixture,
+    BW_FAKE_DB: db,
+    BW_MCP_SDK_ROOT: sdkRoot,
+    BW_DATA: root,
+    BW_FAKE_APPDATA: join(root, "bw"),
+    BW_CLIENTID: "fake-client",
+    BW_CLIENTSECRET: "fake-secret",
+    BW_PASSWORD: "fake-password",
+    ...extra,
+  };
+}
+
+async function spawnLauncherReady(root, extra = {}) {
+  const child = spawn(process.execPath, [join(bitwardenRoot, "launch.mjs")], {
+    env: launcherEnv(root, extra),
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+  let stderr = "";
+  child.stderr.setEncoding("utf8");
+  child.stderr.on("data", (chunk) => { stderr += chunk; });
+
+  // 发送 MCP initialize 确认 launch.mjs 已完成 bw serve 启动并进入 MCP 服务循环
+  let stdout = "";
+  child.stdout.setEncoding("utf8");
+  const initReply = new Promise((resolveReply, rejectReply) => {
+    child.stdout.on("data", (chunk) => {
+      stdout += chunk;
+      if (stdout.includes("\n")) resolveReply(stdout.split("\n")[0]);
+    });
+    child.once("exit", (code, signal) => rejectReply(new Error(`提前退出(${code}/${signal}): ${stderr}`)));
+  });
+  child.stdin.write(`${JSON.stringify({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "initialize",
+    params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "test", version: "1.0.0" } },
+  })}\n`);
+  await initReply;
+  return { child, getStderr: () => stderr };
+}
+
+test("serve 起不来时插件退出并把原因写到 stderr，不回退到命令行", async () => {
+  const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-fail-test-"));
+  let child;
+  try {
+    child = spawn(process.execPath, [join(bitwardenRoot, "launch.mjs")], {
+      env: launcherEnv(root, { BW_FAKE_SERVE_FAIL: "startup" }),
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    let stderr = "";
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk) => { stderr += chunk; });
+    const code = await new Promise((resolveExit) => child.once("exit", (c) => resolveExit(c)));
+    assert.notEqual(code, 0);
+    assert.match(stderr, /启动 Bitwarden serve 失败/);
+    assert.match(stderr, /假 Bitwarden serve 启动失败：模拟启动错误/);
+  } finally {
+    if (child?.pid && isAlive(child.pid)) {
+      try { process.kill(child.pid, "SIGKILL"); } catch {}
+    }
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("serve 中途崩溃时插件把原因写到 stderr 后退出", async () => {
+  const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-crash-test-"));
+  let child;
+  try {
+    let getStderr;
+    ({ child, getStderr } = await spawnLauncherReady(root, { BW_FAKE_SERVE_CRASH_ON: "/list/object/folders" }));
+    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })}\n`);
+    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "list_logins", arguments: {} } })}\n`);
+    const code = await new Promise((resolveExit) => child.once("exit", (c) => resolveExit(c)));
+    assert.notEqual(code, 0);
+    assert.match(getStderr(), /Bitwarden serve 意外退出/);
+    assert.match(getStderr(), /假 Bitwarden serve 中途崩溃/);
+  } finally {
+    if (child?.pid && isAlive(child.pid)) {
+      try { process.kill(child.pid, "SIGKILL"); } catch {}
+    }
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("插件进程正常关闭或被杀（SIGTERM / SIGKILL）后 serve 子进程不残留", async () => {
+  for (const mode of ["close", "SIGTERM", "SIGKILL"]) {
+    const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-kill-test-"));
+    const pidFile = join(root, "serve.pid");
+    let launchChild;
+    let servePid;
+    try {
+      if (mode === "close") {
+        await withClient({ launcher: true, env: { BW_FAKE_SERVE_PID_FILE: pidFile } }, async (client) => {
+          await client.callTool({ name: "list_logins", arguments: {} });
+          servePid = Number(readFileSync(pidFile, "utf8").trim());
+          assert.ok(servePid > 0 && isAlive(servePid));
+        });
+        await waitForPidExit(servePid);
+      } else {
+        ({ child: launchChild } = await spawnLauncherReady(root, { BW_FAKE_SERVE_PID_FILE: pidFile }));
+        servePid = Number(readFileSync(pidFile, "utf8").trim());
+        assert.ok(servePid > 0 && isAlive(servePid));
+        launchChild.kill(mode);
+        await new Promise((resolveExit) => launchChild.once("exit", resolveExit));
+        await waitForPidExit(servePid);
+      }
+    } finally {
+      if (launchChild?.pid && isAlive(launchChild.pid)) {
+        try { process.kill(launchChild.pid, "SIGKILL"); } catch {}
+      }
+      if (servePid && isAlive(servePid)) {
+        try { process.kill(servePid, "SIGKILL"); } catch {}
+      }
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
+test("父进程退出或标准输入关闭后，launch.mjs 和 serve 在几秒内都退出", async () => {
+  // 1) 标准输入关闭
+  {
+    const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-stdin-test-"));
+    const pidFile = join(root, "serve.pid");
+    let launchChild;
+    let servePid;
+    try {
+      ({ child: launchChild } = await spawnLauncherReady(root, { BW_FAKE_SERVE_PID_FILE: pidFile }));
+      servePid = Number(readFileSync(pidFile, "utf8").trim());
+      assert.ok(isAlive(launchChild.pid));
+      assert.ok(servePid > 0 && isAlive(servePid));
+      launchChild.stdin.end();
+      await waitForPidExit(launchChild.pid, 5000);
+      await waitForPidExit(servePid, 5000);
+    } finally {
+      if (launchChild?.pid && isAlive(launchChild.pid)) {
+        try { process.kill(launchChild.pid, "SIGKILL"); } catch {}
+      }
+      if (servePid && isAlive(servePid)) {
+        try { process.kill(servePid, "SIGKILL"); } catch {}
+      }
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+
+  // 2) 父进程（插件宿主）退出：即便 stdin 管道写端仍被别的进程拿着，launch.mjs 发现父进程消失也必须退出并收掉 serve
+  {
+    const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-parent-exit-test-"));
+    const pidFile = join(root, "serve.pid");
+    const launchPidFile = join(root, "launch.pid");
+    let hostChild;
+    let launchPid;
+    let servePid;
+    try {
+      const hostScript = `
+        import { spawn } from "node:child_process";
+        import { writeFileSync } from "node:fs";
+        const child = spawn(process.execPath, [${JSON.stringify(join(bitwardenRoot, "launch.mjs"))}], {
+          stdio: ["pipe", "pipe", "pipe"],
+        });
+        writeFileSync(${JSON.stringify(launchPidFile)}, String(child.pid));
+        let out = "";
+        child.stdout.setEncoding("utf8");
+        child.stdout.on("data", (chunk) => {
+          out += chunk;
+          if (out.includes("\\n")) process.stdout.write("READY\\n");
+        });
+        child.stdin.write(JSON.stringify({
+          jsonrpc: "2.0", id: 1, method: "initialize",
+          params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "host", version: "1.0.0" } },
+        }) + "\\n");
+        setInterval(() => {}, 10000);
+      `;
+      hostChild = spawn(process.execPath, ["--input-type=module", "-e", hostScript], {
+        env: launcherEnv(root, { BW_FAKE_SERVE_PID_FILE: pidFile }),
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      await new Promise((resolveReady, rejectReady) => {
+        hostChild.stdout.setEncoding("utf8");
+        hostChild.stdout.on("data", (chunk) => {
+          if (chunk.includes("READY")) resolveReady();
+        });
+        hostChild.once("exit", (c, s) => rejectReady(new Error(`host提前退出(${c}/${s})`)));
+      });
+      launchPid = Number(readFileSync(launchPidFile, "utf8").trim());
+      servePid = Number(readFileSync(pidFile, "utf8").trim());
+      assert.ok(launchPid > 0 && isAlive(launchPid));
+      assert.ok(servePid > 0 && isAlive(servePid));
+
+      hostChild.kill("SIGKILL");
+      await new Promise((resolveExit) => hostChild.once("exit", resolveExit));
+      await waitForPidExit(launchPid, 5000);
+      await waitForPidExit(servePid, 5000);
+    } finally {
+      if (hostChild?.pid && isAlive(hostChild.pid)) {
+        try { process.kill(hostChild.pid, "SIGKILL"); } catch {}
+      }
+      if (launchPid && isAlive(launchPid)) {
+        try { process.kill(launchPid, "SIGKILL"); } catch {}
+      }
+      if (servePid && isAlive(servePid)) {
+        try { process.kill(servePid, "SIGKILL"); } catch {}
+      }
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
+test("握手临时目录 0700、socket 文件 0600，握手后立即删除不残留", async () => {
+  let seenDir;
+  let seenSocket;
+  const { clientSocket, serverSocket } = await createServeConnection({
+    onListening: ({ dir, socketPath }) => {
+      seenDir = dir;
+      seenSocket = socketPath;
+      assert.equal(statSync(dir).mode & 0o777, 0o700);
+      assert.equal(statSync(socketPath).mode & 0o777, 0o600);
+    },
+  });
+  try {
+    assert.equal(existsSync(seenSocket), false);
+    assert.equal(existsSync(seenDir), false);
+  } finally {
+    clientSocket.destroy();
+    serverSocket.destroy();
+  }
+});
+
+test("常驻 serve 下连续 20 次 list_logins 正常完成", async (t) => {
+  await withClient({ launcher: true }, async (client) => {
+    await client.callTool({ name: "list_logins", arguments: {} });
+    const t0 = performance.now();
+    for (let i = 0; i < 20; i++) {
+      const result = await client.callTool({ name: "list_logins", arguments: {} });
+      assert.match(result.content[0].text, /共 3 条/);
+    }
+    const elapsedMs = performance.now() - t0;
+    t.diagnostic(`fake serve 20x list_logins: ${elapsedMs.toFixed(2)} ms`);
+  });
 });

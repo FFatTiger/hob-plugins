@@ -1,17 +1,8 @@
+import http from "node:http";
 import { createRequire } from "node:module";
-import { execFileSync } from "node:child_process";
-import { join } from "node:path";
-
-const sdkRoot = process.env.BW_MCP_SDK_ROOT || process.env.BW_NODE_ROOT;
-if (!sdkRoot) throw new Error("BW_MCP_SDK_ROOT 未配置");
-const requireFromSdk = createRequire(join(sdkRoot, "package.json"));
-const { McpServer } = requireFromSdk("@modelcontextprotocol/sdk/server/mcp.js");
-const { StdioServerTransport } = requireFromSdk("@modelcontextprotocol/sdk/server/stdio.js");
-const { z } = requireFromSdk("zod");
-
-const bwPath = process.env.BW_CLI_PATH;
-const session = process.env.BW_SESSION;
-if (!bwPath || !session) throw new Error("Bitwarden CLI 未配置");
+import { Socket } from "node:net";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 class BwError extends Error {
   constructor(message) {
@@ -26,56 +17,76 @@ function reasonFrom(error, hidden = []) {
     .split("\n")
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith("at ") && !line.startsWith("node:"));
-  let reason = lines.slice(-2).join(" ") || "Bitwarden 命令失败";
+  let reason = lines.slice(-2).join(" ") || "Bitwarden 请求失败";
   for (const value of hidden) {
     if (value) reason = reason.split(String(value)).join("[已隐藏]");
   }
   return reason;
 }
 
-function runBw(args, hidden = []) {
-  try {
-    const command = bwPath.endsWith(".mjs") ? process.execPath : bwPath;
-    const commandArgs = bwPath.endsWith(".mjs") ? [bwPath, ...args, "--session", session] : [...args, "--session", session];
-    return execFileSync(command, commandArgs, {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      maxBuffer: 4 * 1024 * 1024,
-    }).trim();
-  } catch (error) {
-    throw new BwError(reasonFrom(error, [session, ...hidden]));
+/**
+ * 创建面向常驻 `bw serve` 的 HTTP 客户端，仅通过已连接 socket fd 或受限 unix socket 通信。
+ */
+export function createServeClient({ clientSocket, socketPath, serveFd, secrets = [] } = {}) {
+  let agent;
+  let fixedSocket;
+  if (clientSocket || serveFd !== undefined) {
+    fixedSocket = clientSocket || new Socket({ fd: Number(serveFd), readable: true, writable: true });
+    fixedSocket.on("error", () => {});
+    agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
+    agent.createConnection = () => {
+      if (fixedSocket.destroyed) throw new BwError("Bitwarden serve 连接已断开");
+      return fixedSocket;
+    };
+  } else if (socketPath) {
+    agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
+  } else {
+    throw new Error("Bitwarden serve 连接未配置");
   }
-}
 
-function jsonFrom(value, what) {
-  try {
-    return JSON.parse(value || "null");
-  } catch {
-    throw new BwError(`Bitwarden 返回的${what}不是有效 JSON`);
+  function request(method, path, body, hidden = [], what = "响应") {
+    return new Promise((resolveReq, rejectReq) => {
+      const payload = body === undefined ? undefined : JSON.stringify(body);
+      const headers = { Host: "localhost:8087" };
+      if (payload !== undefined) {
+        headers["Content-Type"] = "application/json";
+        headers["Content-Length"] = Buffer.byteLength(payload);
+      }
+      const options = {
+        method,
+        path,
+        agent,
+        headers,
+        ...(socketPath && !fixedSocket ? { socketPath } : {}),
+      };
+      const req = http.request(options, (res) => {
+        const chunks = [];
+        res.on("data", (chunk) => chunks.push(chunk));
+        res.on("error", (err) => rejectReq(new BwError(reasonFrom(err, [...secrets, ...hidden]))));
+        res.on("end", () => {
+          const raw = Buffer.concat(chunks).toString("utf8").trim();
+          let parsed;
+          try {
+            parsed = JSON.parse(raw || "null");
+          } catch {
+            rejectReq(new BwError(reasonFrom(`Bitwarden 返回的${what}不是有效 JSON`, [...secrets, ...hidden])));
+            return;
+          }
+          if ((res.statusCode && res.statusCode >= 400) || parsed?.success === false) {
+            const message = parsed?.message || raw || `HTTP ${res.statusCode}`;
+            rejectReq(new BwError(reasonFrom(message, [...secrets, ...hidden])));
+            return;
+          }
+          resolveReq(parsed?.data);
+        });
+      });
+      req.on("error", (err) => rejectReq(new BwError(reasonFrom(err, [...secrets, ...hidden]))));
+      if (payload !== undefined) req.write(payload);
+      req.end();
+    });
   }
-}
 
-// bw create / bw edit 只认 base64 编码过的 JSON（bw encode 做的就是这一步），直接给 JSON 会报 Error parsing the encoded request data.
-function encoded(value) {
-  return Buffer.from(JSON.stringify(value), "utf8").toString("base64");
-}
-
-function listFolders() {
-  const value = jsonFrom(runBw(["list", "folders"]), "文件夹列表");
-  return Array.isArray(value) ? value : [];
-}
-
-function folderByName(name) {
-  return listFolders().find((folder) => folder && folder.name === name);
-}
-
-function ensureFolder(name) {
-  if (!name) return undefined;
-  const found = folderByName(name);
-  if (found?.id) return found;
-  const created = jsonFrom(runBw(["create", "folder", encoded({ name })], [name]), "新文件夹");
-  if (!created?.id) throw new BwError("Bitwarden 没有返回新文件夹的 id");
-  return created;
+  return { request, close: () => { if (fixedSocket) fixedSocket.destroy(); agent.destroy(); } };
 }
 
 const DEFAULT_MATCH_MODES = new Map([
@@ -110,13 +121,6 @@ function isLogin(item) {
   return item && (item.type === undefined || item.type === 1) && item.login && typeof item.login === "object";
 }
 
-function listItems(search) {
-  const args = ["list", "items"];
-  if (search) args.push("--search", search);
-  const value = jsonFrom(runBw(args), "登录列表");
-  return (Array.isArray(value) ? value : []).filter(isLogin);
-}
-
 function credentialLogin(item, folders) {
   const folder = folders.find((entry) => entry.id === item.folderId)?.name;
   const uris = itemUri(item);
@@ -129,15 +133,6 @@ function credentialLogin(item, folders) {
     hasPassword: typeof item.login?.password === "string" && item.login.password.length > 0,
     hasTotp: typeof item.login?.totp === "string" && item.login.totp.length > 0,
   };
-}
-
-function getLogins({ search, folder }) {
-  const folders = listFolders();
-  if (folder && !folders.some((entry) => entry.name === folder)) return [];
-  const folderId = folder ? folders.find((entry) => entry.name === folder).id : undefined;
-  return listItems(search)
-    .filter((item) => folderId === undefined || item.folderId === folderId)
-    .map((item) => credentialLogin(item, folders));
 }
 
 function loginLabel(login, separator = "、") {
@@ -164,6 +159,9 @@ function valueOf(values, name) {
   return value === undefined || value === null ? "" : String(value);
 }
 
+// 文件夹下拉里「不放进文件夹」那一项的 value：Hob 要求选项的 value 非空，回调时再换回空
+const NO_FOLDER = "__none__";
+
 /** 卡片里选的文件夹；选的是「不放进文件夹」就是空。 */
 function folderOf(values) {
   const folder = valueOf(values, "folder");
@@ -185,188 +183,240 @@ function savedCard(values, folder, status) {
   return { header: { title: "保存登录信息" }, body: { elements } };
 }
 
-// 文件夹下拉里「不放进文件夹」那一项的 value：Hob 要求选项的 value 非空，回调时再换回空
-const NO_FOLDER = "__none__";
+export async function startServer({ client, clientSocket, socketPath, serveFd, sdkRoot: explicitSdkRoot } = {}) {
+  const sdkRoot = explicitSdkRoot || process.env.BW_MCP_SDK_ROOT || process.env.BW_NODE_ROOT;
+  if (!sdkRoot) throw new Error("BW_MCP_SDK_ROOT 未配置");
+  const requireFromSdk = createRequire(join(sdkRoot, "package.json"));
+  const { McpServer } = requireFromSdk("@modelcontextprotocol/sdk/server/mcp.js");
+  const { StdioServerTransport } = requireFromSdk("@modelcontextprotocol/sdk/server/stdio.js");
+  const { z } = requireFromSdk("zod");
 
-function saveLoginCard({ name, url, username, folder, notes } = {}) {
-  const folders = listFolders();
-  const options = [
-    ...folders.filter((entry) => entry && typeof entry.name === "string").map((entry) => ({ text: entry.name, value: entry.name })),
-    { text: "不放进文件夹", value: NO_FOLDER },
-  ];
-  const folderInitial = folder && folders.some((entry) => entry.name === folder) ? { initial_option: folder } : {};
-  return {
-    config: { callback_tool: "save_login_submit" },
-    header: { title: "保存登录信息" },
-    body: {
-      elements: [{
-        tag: "form",
-        name: "login",
-        elements: [
-          { tag: "column_set", columns: [
-            { weight: 1, elements: [{ tag: "input", name: "name", label: "名称", default_value: name || "", required: true }] },
-            { weight: 1, elements: [{ tag: "select_static", name: "folder", label: "文件夹", options, placeholder: "不放进文件夹", display: "dropdown", ...folderInitial }] },
-          ] },
-          { tag: "input", name: "url", label: "网址", default_value: url || "", input_type: "text" },
-          { tag: "input", name: "username", label: "用户名", default_value: username || "", input_type: "text" },
-          { tag: "input", name: "password", label: "密码", required: true, input_type: "password", generate: true },
-          { tag: "input", name: "totp", label: "两步验证密钥", input_type: "password", placeholder: "选填" },
-          { tag: "input", name: "notes", label: "备注", default_value: notes || "", input_type: "multiline_text", placeholder: "选填" },
-          { tag: "button", name: "cancel", text: "取消", type: "default" },
-          { tag: "button", name: "save", text: "保存", type: "primary_filled", form_action_type: "submit" },
-        ],
-      }],
-    },
-  };
-}
+  const api = client || createServeClient({ clientSocket, socketPath, serveFd });
 
-function existingLogin(values) {
-  const name = valueOf(values, "name");
-  const username = valueOf(values, "username");
-  const url = valueOf(values, "url");
-  return getLogins({}).some((login) => login.name === name && login.username === username && login.uris.some((entry) => uriText(entry) === url));
-}
-
-function getItem(id) {
-  const item = jsonFrom(runBw(["get", "item", id], [id]), "登录");
-  if (!isLogin(item)) throw new BwError("Bitwarden 里没有这个登录");
-  return item;
-}
-
-function saveCredential({ id, name, uris, username, password, folder, totp, notes } = {}) {
-  const existing = id ? getItem(id) : undefined;
-  let folderId = existing?.folderId;
-  let folderName = folder;
-  if (folder !== undefined) {
-    const selected = folder ? ensureFolder(folder) : undefined;
-    folderId = selected?.id;
-    folderName = selected?.name || undefined;
-  } else if (existing?.folderId) {
-    const current = listFolders().find((entry) => entry.id === existing.folderId);
-    folderName = current?.name;
+  async function listFolders() {
+    const data = await api.request("GET", "/list/object/folders", undefined, [], "文件夹列表");
+    return Array.isArray(data?.data) ? data.data : [];
   }
-  const login = {
-    ...(existing?.login || {}),
-    username: username || "",
-    password,
-    uris: (Array.isArray(uris) ? uris : []).map((uri) => ({ uri })),
-  };
-  // 两步验证密钥没给（undefined）就沿用上面带过来的原值；给了非空值就覆盖，给了空字符串就删掉 login.totp
-  // （bw edit item 是整份替换，login 里没有 totp 就等于清空）
-  if (totp !== undefined) {
-    const value = String(totp);
-    if (value) login.totp = value;
-    else delete login.totp;
+
+  async function folderByName(name) {
+    return (await listFolders()).find((folder) => folder && folder.name === name);
   }
-  // 备注没给就保留原来的（改密码、改网址不该把备注冲掉）
-  const note = notes === undefined ? existing?.notes : notes || null;
-  const payload = existing
-    ? { ...existing, name, folderId, login, notes: note ?? null }
-    : { type: 1, name, ...(folderId ? { folderId } : {}), login, ...(note ? { notes: note } : {}) };
-  if (!folderId) delete payload.folderId;
-  const body = encoded(payload);
-  const command = existing ? ["edit", "item", id, body] : ["create", "item", body];
-  // bw 的报错里要是带出了请求内容，密码和两步验证密钥都要抹掉
-  const secrets = [password, totp];
-  const result = jsonFrom(runBw(command, [...secrets, name, username, body]), "保存结果");
-  if (!result?.id && !existing?.id) throw new BwError("Bitwarden 没有返回登录的 id");
-  runBw(["sync"], secrets);
-  return { id: String(result?.id || existing.id), ...(folderName ? { folder: folderName } : {}) };
-}
 
-// 和 Hob 内置密码库一致：totp 返回库里存的两步验证原始密钥（或 otpauth:// 地址），设置页编辑时原样读出来、再原样存回去。
-// 不用 bw get totp 算出来的当前 6 位验证码——那不是密钥，存回去会把真正的密钥冲掉。要当前验证码得另设字段。
-function getSecret(id) {
-  const item = getItem(id);
-  return {
-    username: String(item.login.username || ""),
-    password: String(item.login.password || ""),
-    ...(typeof item.login.totp === "string" && item.login.totp ? { totp: item.login.totp } : {}),
-    ...(item.notes ? { notes: String(item.notes) } : {}),
-  };
-}
-
-function deleteCredential(id) {
-  getItem(id);
-  runBw(["delete", "item", id, "--permanent"], [id]);
-  runBw(["sync"]);
-  return {};
-}
-
-const appOnly = (role) => ({ ui: { visibility: ["app"] }, "hob/credentials": role });
-const emptyObject = z.object({});
-const loginInput = z.object({ search: z.string().optional(), folder: z.string().optional() });
-const saveFormInput = z.object({ card_id: z.string(), action: z.any() });
-const secretInput = z.object({ id: z.string() });
-const generateInput = z.object({ length: z.number(), lowercase: z.boolean(), uppercase: z.boolean(), numbers: z.boolean(), symbols: z.boolean() });
-const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), totp: z.string().optional(), notes: z.string().optional() });
-
-const server = new McpServer({ name: "bitwarden", version: "2.3.3" }, { capabilities: { tools: {} } });
-
-server.registerTool("list_logins", {
-  description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。",
-  inputSchema: loginInput,
-}, async ({ search, folder }) => {
-  const logins = getLogins({ search, folder });
-  if (!logins.length) {
-    return textResult(search ? `Bitwarden 里没有匹配「${search}」的登录。` : "Bitwarden 里没有登录。");
+  async function ensureFolder(name) {
+    if (!name) return undefined;
+    const found = await folderByName(name);
+    if (found?.id) return found;
+    const created = await api.request("POST", "/object/folder", { name }, [name], "新文件夹");
+    if (!created?.id) throw new BwError("Bitwarden 没有返回新文件夹的 id");
+    return created;
   }
-  const shown = logins.slice(0, 50);
-  const lines = [`共 ${logins.length} 条`, ...shown.map((login) => `${login.name} · ${login.username} · ${uriText(login.uris[0])} · ${login.folder || "无文件夹"} · 存了：${loginLabel(login)}`)];
-  if (logins.length > 50) lines.push(`还有 ${logins.length - 50} 条，用 search 缩小范围`);
-  return textResult(lines.join("\n"));
-});
 
-server.registerTool("save_login", {
-  description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码、两步验证密钥和备注。密码和两步验证密钥只能由用户在卡片里填，直接交给 Bitwarden，不经过你，也不能由你预填；密码也可以点「生成」。参数都是预填到卡片上的值，可以不填：notes 写这个账号是做什么用的这类说明，用户可以在卡片上改。用户保存或取消后会告诉你结果，结果里只说两步验证填没填，不含密钥。",
-  inputSchema: z.object({ name: z.string().optional(), url: z.string().optional(), username: z.string().optional(), folder: z.string().optional(), notes: z.string().optional() }),
-}, async (values) => textResult("保存登录的卡片已显示给用户，用户填好保存后会告诉你结果。", { "hob/card": saveLoginCard(values) }));
-
-server.registerTool("save_login_submit", {
-  description: "保存登录卡片的回调。",
-  inputSchema: saveFormInput,
-  _meta: { ui: { visibility: ["app"] } },
-}, async ({ action }) => {
-  const values = formValue(action);
-  const button = action?.name || action?.value?.name || action?.value?.action;
-  if (button === "cancel") {
-    return textResult("用户取消了保存登录。", { "hob/card": savedCard(values, undefined, "已取消") });
+  async function listItems(search) {
+    const path = search ? `/list/object/items?search=${encodeURIComponent(search)}` : "/list/object/items";
+    const data = await api.request("GET", path, undefined, [], "登录列表");
+    return (Array.isArray(data?.data) ? data.data : []).filter(isLogin);
   }
-  const password = valueOf(values, "password");
-  const totp = valueOf(values, "totp");
-  try {
-    if (existingLogin(values)) {
-      return { content: [], _meta: { "hob/errors": { name: "Bitwarden 里已经有这一条了" } } };
+
+  async function getLogins({ search, folder }) {
+    const folders = await listFolders();
+    if (folder && !folders.some((entry) => entry.name === folder)) return [];
+    const folderId = folder ? folders.find((entry) => entry.name === folder).id : undefined;
+    return (await listItems(search))
+      .filter((item) => folderId === undefined || item.folderId === folderId)
+      .map((item) => credentialLogin(item, folders));
+  }
+
+  async function saveLoginCard({ name, url, username, folder, notes } = {}) {
+    const folders = await listFolders();
+    const options = [
+      ...folders.filter((entry) => entry && typeof entry.name === "string").map((entry) => ({ text: entry.name, value: entry.name })),
+      { text: "不放进文件夹", value: NO_FOLDER },
+    ];
+    const folderInitial = folder && folders.some((entry) => entry.name === folder) ? { initial_option: folder } : {};
+    return {
+      config: { callback_tool: "save_login_submit" },
+      header: { title: "保存登录信息" },
+      body: {
+        elements: [{
+          tag: "form",
+          name: "login",
+          elements: [
+            { tag: "column_set", columns: [
+              { weight: 1, elements: [{ tag: "input", name: "name", label: "名称", default_value: name || "", required: true }] },
+              { weight: 1, elements: [{ tag: "select_static", name: "folder", label: "文件夹", options, placeholder: "不放进文件夹", display: "dropdown", ...folderInitial }] },
+            ] },
+            { tag: "input", name: "url", label: "网址", default_value: url || "", input_type: "text" },
+            { tag: "input", name: "username", label: "用户名", default_value: username || "", input_type: "text" },
+            { tag: "input", name: "password", label: "密码", required: true, input_type: "password", generate: true },
+            { tag: "input", name: "totp", label: "两步验证密钥", input_type: "password", placeholder: "选填" },
+            { tag: "input", name: "notes", label: "备注", default_value: notes || "", input_type: "multiline_text", placeholder: "选填" },
+            { tag: "button", name: "cancel", text: "取消", type: "default" },
+            { tag: "button", name: "save", text: "保存", type: "primary_filled", form_action_type: "submit" },
+          ],
+        }],
+      },
+    };
+  }
+
+  async function existingLogin(values) {
+    const name = valueOf(values, "name");
+    const username = valueOf(values, "username");
+    const url = valueOf(values, "url");
+    return (await getLogins({})).some((login) => login.name === name && login.username === username && login.uris.some((entry) => uriText(entry) === url));
+  }
+
+  async function getItem(id) {
+    const item = await api.request("GET", `/object/item/${encodeURIComponent(id)}`, undefined, [id], "登录");
+    if (!isLogin(item)) throw new BwError("Bitwarden 里没有这个登录");
+    return item;
+  }
+
+  async function saveCredential({ id, name, uris, username, password, folder, totp, notes } = {}) {
+    const existing = id ? await getItem(id) : undefined;
+    let folderId = existing?.folderId;
+    let folderName = folder;
+    if (folder !== undefined) {
+      const selected = folder ? await ensureFolder(folder) : undefined;
+      folderId = selected?.id;
+      folderName = selected?.name || undefined;
+    } else if (existing?.folderId) {
+      const current = (await listFolders()).find((entry) => entry.id === existing.folderId);
+      folderName = current?.name;
     }
-    const result = saveCredential({
-      name: valueOf(values, "name"),
-      uris: valueOf(values, "url") ? [valueOf(values, "url")] : [],
-      username: valueOf(values, "username"),
+    const login = {
+      ...(existing?.login || {}),
+      username: username || "",
       password,
-      folder: folderOf(values),
-      // 没填就不传，和 Hob 内置密码库一致（这张卡只用来新建，不传和传空字符串效果一样）
-      ...(totp ? { totp } : {}),
-      notes: valueOf(values, "notes"),
-    });
-    const folderText = result.folder;
-    return textResult(`用户在 Bitwarden 存好了登录：${valueOf(values, "name")}（${valueOf(values, "username")}），文件夹「${folderText || ""}」。`, { "hob/card": savedCard(values, folderText) });
-  } catch (error) {
-    return { content: [], _meta: { "hob/toast": { type: "error", content: reasonFrom(error, [password, totp]) } } };
+      uris: (Array.isArray(uris) ? uris : []).map((uri) => ({ uri })),
+    };
+    // 两步验证密钥没给（undefined）就沿用上面带过来的原值；给了非空值就覆盖，给了空字符串就删掉 login.totp
+    // （PUT /object/item/:id 是整份替换，login 里没有 totp 就等于清空）
+    if (totp !== undefined) {
+      const value = String(totp);
+      if (value) login.totp = value;
+      else delete login.totp;
+    }
+    // 备注没给就保留原来的（改密码、改网址不该把备注冲掉）
+    const note = notes === undefined ? existing?.notes : notes || null;
+    const payload = existing
+      ? { ...existing, name, folderId, login, notes: note ?? null }
+      : { type: 1, name, ...(folderId ? { folderId } : {}), login, ...(note ? { notes: note } : {}) };
+    if (!folderId) delete payload.folderId;
+    // bw 的报错里要是带出了请求内容，密码和两步验证密钥都要抹掉
+    const secrets = [password, totp];
+    const hidden = [...secrets, name, username];
+    const result = existing
+      ? await api.request("PUT", `/object/item/${encodeURIComponent(id)}`, payload, hidden, "保存结果")
+      : await api.request("POST", "/object/item", payload, hidden, "保存结果");
+    if (!result?.id && !existing?.id) throw new BwError("Bitwarden 没有返回登录的 id");
+    await api.request("POST", "/sync", undefined, secrets, "同步结果");
+    return { id: String(result?.id || existing.id), ...(folderName ? { folder: folderName } : {}) };
   }
-});
 
-server.registerTool("credentials_list", { inputSchema: emptyObject, _meta: appOnly("list") }, async () => emptyResult({ logins: getLogins({}) }));
-server.registerTool("credentials_secret", { description: "返回一条登录的用户名、密码、备注和两步验证密钥。两步验证密钥是库里存的那串原始密钥（或 otpauth:// 地址），不是当前的 6 位验证码：设置页编辑时原样读出来、再原样存回去。只给 Hob 自己用（填充登录、设置页编辑），不进助手的对话。", inputSchema: secretInput, _meta: appOnly("secret") }, async ({ id }) => emptyResult(getSecret(id)));
-server.registerTool("credentials_generate", { inputSchema: generateInput, _meta: appOnly("generate") }, async ({ length, lowercase, uppercase, numbers, symbols }) => {
-  const args = ["generate", "--length", String(length)];
-  if (lowercase) args.push("--lowercase");
-  if (uppercase) args.push("--uppercase");
-  if (numbers) args.push("--number");
-  if (symbols) args.push("--special");
-  return emptyResult({ password: runBw(args) });
-});
-server.registerTool("credentials_save", { inputSchema: saveInput, _meta: appOnly("save") }, async (values) => emptyResult(saveCredential(values)));
-server.registerTool("credentials_delete", { inputSchema: secretInput, _meta: appOnly("delete") }, async ({ id }) => emptyResult(deleteCredential(id)));
+  // 和 Hob 内置密码库一致：totp 返回库里存的两步验证原始密钥（或 otpauth:// 地址），设置页编辑时原样读出来、再原样存回去。
+  // 不用当前 6 位验证码——那不是密钥，存回去会把真正的密钥冲掉。要当前验证码得另设字段。
+  async function getSecret(id) {
+    const item = await getItem(id);
+    return {
+      username: String(item.login.username || ""),
+      password: String(item.login.password || ""),
+      ...(typeof item.login.totp === "string" && item.login.totp ? { totp: item.login.totp } : {}),
+      ...(item.notes ? { notes: String(item.notes) } : {}),
+    };
+  }
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
+  async function deleteCredential(id) {
+    await getItem(id);
+    await api.request("DELETE", `/object/item/${encodeURIComponent(id)}?permanent=true`, undefined, [id], "删除结果");
+    await api.request("POST", "/sync", undefined, [], "同步结果");
+    return {};
+  }
+
+  const appOnly = (role) => ({ ui: { visibility: ["app"] }, "hob/credentials": role });
+  const emptyObject = z.object({});
+  const loginInput = z.object({ search: z.string().optional(), folder: z.string().optional() });
+  const saveFormInput = z.object({ card_id: z.string(), action: z.any() });
+  const secretInput = z.object({ id: z.string() });
+  const generateInput = z.object({ length: z.number(), lowercase: z.boolean(), uppercase: z.boolean(), numbers: z.boolean(), symbols: z.boolean() });
+  const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), totp: z.string().optional(), notes: z.string().optional() });
+
+  const server = new McpServer({ name: "bitwarden", version: "2.4.0" }, { capabilities: { tools: {} } });
+
+  server.registerTool("list_logins", {
+    description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。",
+    inputSchema: loginInput,
+  }, async ({ search, folder }) => {
+    const logins = await getLogins({ search, folder });
+    if (!logins.length) {
+      return textResult(search ? `Bitwarden 里没有匹配「${search}」的登录。` : "Bitwarden 里没有登录。");
+    }
+    const shown = logins.slice(0, 50);
+    const lines = [`共 ${logins.length} 条`, ...shown.map((login) => `${login.name} · ${login.username} · ${uriText(login.uris[0])} · ${login.folder || "无文件夹"} · 存了：${loginLabel(login)}`)];
+    if (logins.length > 50) lines.push(`还有 ${logins.length - 50} 条，用 search 缩小范围`);
+    return textResult(lines.join("\n"));
+  });
+
+  server.registerTool("save_login", {
+    description: "出一张卡片，让用户把一个登录存进 Bitwarden：名称、文件夹、网址、用户名、密码、两步验证密钥和备注。密码和两步验证密钥只能由用户在卡片里填，直接交给 Bitwarden，不经过你，也不能由你预填；密码也可以点「生成」。参数都是预填到卡片上的值，可以不填：notes 写这个账号是做什么用的这类说明，用户可以在卡片上改。用户保存或取消后会告诉你结果，结果里只说两步验证填没填，不含密钥。",
+    inputSchema: z.object({ name: z.string().optional(), url: z.string().optional(), username: z.string().optional(), folder: z.string().optional(), notes: z.string().optional() }),
+  }, async (values) => textResult("保存登录的卡片已显示给用户，用户填好保存后会告诉你结果。", { "hob/card": await saveLoginCard(values) }));
+
+  server.registerTool("save_login_submit", {
+    description: "保存登录卡片的回调。",
+    inputSchema: saveFormInput,
+    _meta: { ui: { visibility: ["app"] } },
+  }, async ({ action }) => {
+    const values = formValue(action);
+    const button = action?.name || action?.value?.name || action?.value?.action;
+    if (button === "cancel") {
+      return textResult("用户取消了保存登录。", { "hob/card": savedCard(values, undefined, "已取消") });
+    }
+    const password = valueOf(values, "password");
+    const totp = valueOf(values, "totp");
+    try {
+      if (await existingLogin(values)) {
+        return { content: [], _meta: { "hob/errors": { name: "Bitwarden 里已经有这一条了" } } };
+      }
+      const result = await saveCredential({
+        name: valueOf(values, "name"),
+        uris: valueOf(values, "url") ? [valueOf(values, "url")] : [],
+        username: valueOf(values, "username"),
+        password,
+        folder: folderOf(values),
+        // 没填就不传，和 Hob 内置密码库一致（这张卡只用来新建，不传和传空字符串效果一样）
+        ...(totp ? { totp } : {}),
+        notes: valueOf(values, "notes"),
+      });
+      const folderText = result.folder;
+      return textResult(`用户在 Bitwarden 存好了登录：${valueOf(values, "name")}（${valueOf(values, "username")}），文件夹「${folderText || ""}」。`, { "hob/card": savedCard(values, folderText) });
+    } catch (error) {
+      return { content: [], _meta: { "hob/toast": { type: "error", content: reasonFrom(error, [password, totp]) } } };
+    }
+  });
+
+  server.registerTool("credentials_list", { inputSchema: emptyObject, _meta: appOnly("list") }, async () => emptyResult({ logins: await getLogins({}) }));
+  server.registerTool("credentials_secret", { description: "返回一条登录的用户名、密码、备注和两步验证密钥。两步验证密钥是库里存的那串原始密钥（或 otpauth:// 地址），不是当前的 6 位验证码：设置页编辑时原样读出来、再原样存回去。只给 Hob 自己用（填充登录、设置页编辑），不进助手的对话。", inputSchema: secretInput, _meta: appOnly("secret") }, async ({ id }) => emptyResult(await getSecret(id)));
+  server.registerTool("credentials_generate", { inputSchema: generateInput, _meta: appOnly("generate") }, async ({ length, lowercase, uppercase, numbers, symbols }) => {
+    const params = new URLSearchParams({ length: String(length) });
+    if (lowercase) params.set("lowercase", "true");
+    if (uppercase) params.set("uppercase", "true");
+    if (numbers) params.set("number", "true");
+    if (symbols) params.set("special", "true");
+    const generated = await api.request("GET", `/generate?${params.toString()}`, undefined, [], "生成密码");
+    const password = typeof generated === "string" ? generated : String(generated?.data || "");
+    if (!password) throw new BwError("Bitwarden 没有返回生成的密码");
+    return emptyResult({ password });
+  });
+  server.registerTool("credentials_save", { inputSchema: saveInput, _meta: appOnly("save") }, async (values) => emptyResult(await saveCredential(values)));
+  server.registerTool("credentials_delete", { inputSchema: secretInput, _meta: appOnly("delete") }, async ({ id }) => emptyResult(await deleteCredential(id)));
+
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  await startServer({
+    socketPath: process.env.BW_SERVE_SOCKET,
+    serveFd: process.env.BW_SERVE_FD ? Number(process.env.BW_SERVE_FD) : undefined,
+  });
+}
