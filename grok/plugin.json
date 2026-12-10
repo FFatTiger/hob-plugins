@@ -1,0 +1,37 @@
+{
+  "name": "grok",
+  "displayName": "Grok (SuperGrok 订阅)",
+  "version": "1.0.0",
+  "description": "通过 xAI Grok Build CLI 的登录使用 SuperGrok / X Premium+ 订阅模型，支持设备码登录、复用 CLI 当前登录或导入 CLIProxyAPI 账号，可查额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/grok",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/grok",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.2.16",
+      "summary": {
+        "zh": "经本机 Grok Build CLI 的登录使用 SuperGrok 订阅模型，设备码登录，可查额度。",
+        "en": "Use SuperGrok subscription models through the local Grok Build CLI sign-in, with device-code sign-in and quota views."
+      },
+      "description": {
+        "zh": "通过 xAI 官方 Grok Build CLI 的登录使用 SuperGrok / X Premium+ 订阅，走 OpenAI Responses 协议（cli-chat-proxy.grok.com）。需要运行 Hob 的机器上已安装 Grok Build（x.ai/cli）。登录方式：设备码登录（运行 grok login --device-auth）、使用 Grok Build 当前的登录、或导入 CLIProxyAPI 的 xAI 账号 JSON。登录后按账号发现模型，令牌由 CLI 续期，并可查看额度与速率窗口。",
+        "en": "Use a SuperGrok or X Premium+ subscription through the sign-in of xAI's Grok Build CLI over the OpenAI Responses protocol (cli-chat-proxy.grok.com). Grok Build (x.ai/cli) must already be installed on the Hob host machine. Sign in with a device code (runs grok login --device-auth), use the CLI's current sign-in, or import a CLIProxyAPI xAI account JSON. Models are discovered per account, the CLI renews the token, and usage and rate windows are shown."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 xAI 无关。通过第三方宿主使用订阅可能违反厂商条款并导致账号受限或封禁。插件会读取运行 Hob 机器上 Grok Build CLI 的登录文件（~/.grok/auth.json），并启动 grok 子进程（登录、续期令牌、列出模型）；插件不会自动安装 Grok Build，请先在本机安装。",
+        "en": "Unofficial community-maintained plugin, not affiliated with xAI. Using a subscription through a third-party host may violate vendor terms and risk account restriction or suspension. The plugin reads the Grok Build CLI's sign-in file (~/.grok/auth.json) on the Hob host machine and runs the grok subprocess to sign in, renew the token, and list models; it does not install Grok Build, so install it on the host first."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-grok-auth",
+          "version": "0.2.16",
+          "integrity": "sha512-R5m6l3kdn0TTWiyA3Ri7eVeE4nOud8AZmpPXUtrVXCcU5GyJu9f65uzOZXpZ/3/ttSjQj5Zme+vl+R0+86Mi5Q=="
+        }
+      ]
+    }
+  }
+}
