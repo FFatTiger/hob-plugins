@@ -1,0 +1,37 @@
+{
+  "name": "bedrock-sso",
+  "displayName": "AWS Bedrock SSO",
+  "version": "1.0.0",
+  "description": "用本机 AWS CLI 的 SSO / IAM Identity Center Profile（SigV4 签名）调用 Amazon Bedrock 上的 Claude 与 OpenAI 模型，无需 API Key，可看预估花费。",
+  "homepage": "https://github.com/HaroldLeo/magpie-aws-bedrock-sso",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "HaroldLeo",
+      "sourceUrl": "https://github.com/HaroldLeo/magpie-aws-bedrock-sso",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.4.0",
+      "summary": {
+        "zh": "用本机 AWS SSO Profile 调用 Amazon Bedrock 的 Claude / GPT 模型，无需 API Key。",
+        "en": "Call Amazon Bedrock Claude and GPT models with your local AWS SSO profile instead of an API key."
+      },
+      "description": {
+        "zh": "通过 AWS CLI 的 SSO / IAM Identity Center Profile 取得临时凭据，以 SigV4 签名调用 Amazon Bedrock：Claude 系列走 Anthropic Messages 端点，OpenAI 系列经 Converse 以聊天补全方式提供。登录时列出本机 ~/.aws/config 与 ~/.aws/credentials 里的 Profile 供选择，并可填写 Bedrock 区域与可选的每周预算。登录后按角色权限发现模型，用量页显示基于 CloudWatch 的预估花费。",
+        "en": "Uses the AWS CLI's SSO / IAM Identity Center profile for short-lived credentials and signs Amazon Bedrock requests with SigV4: Claude models over the Anthropic Messages endpoint and OpenAI models over Converse as chat completions. Sign-in lists the profiles found in ~/.aws/config and ~/.aws/credentials on the host, with an optional Bedrock region and weekly budget. Models are discovered per role, and the usage view shows an estimated spend read from CloudWatch."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Amazon Web Services 无关。需要运行 Hob 的机器上安装 AWS CLI v2 并已配置 SSO Profile；插件会读取本机 AWS 配置与凭据文件，并启动 aws 子进程（导出凭据、刷新 SSO 登录、查询用量与费用）。SSO 会话过期时插件会运行 aws sso login，但验证码只显示在 AWS CLI 自己的输出里，远程部署时请先在本机终端执行 aws sso login --profile <名称>。Bedrock 按量计费，费用计入你的 AWS 账单。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Amazon Web Services. Requires AWS CLI v2 on the Hob host with an SSO profile configured; it reads the local AWS config and credentials files and runs aws subprocesses (export credentials, refresh the SSO sign-in, read usage and cost). When the SSO session has expired it runs aws sso login, but the verification code only appears in the CLI's own output, so on a remote host run aws sso login --profile <name> in a terminal first. Bedrock usage is billed to your AWS account."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "magpie-aws-bedrock-sso",
+          "version": "0.4.0",
+          "integrity": "sha512-9MxLTjdSo3qLvEt6EUFhK5oxkTgAO4Z0RbqKBnZcLQAOQuYXoQnDKdnpc7TdBeKCwotsS2IVI9PVTlGC9SjhAg=="
+        }
+      ]
+    }
+  }
+}
