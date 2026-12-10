@@ -1,0 +1,28 @@
+{
+  "name": "tavily",
+  "displayName": "Tavily",
+  "version": "1.0.0",
+  "description": "面向 Agent 的网页搜索、内容抽取与站点抓取。使用 OAuth 登录 Tavily 账号，不用手动填 API Key。",
+  "homepage": "https://docs.tavily.com/documentation/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Tavily",
+      "sourceUrl": "https://github.com/tavily-ai/tavily-mcp",
+      "categories": [
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "网页搜索、抽取与站点抓取，OAuth 登录 Tavily。",
+        "en": "Web search, extraction and crawling with Tavily OAuth sign-in."
+      },
+      "description": {
+        "zh": "搜网页并回整理好的摘要与来源、抽取指定页面的正文、按站点爬取一批链接，做资料收集和事实核对。\n用 OAuth 登录 Tavily 账号，额度算在你自己的账号上，不用手动填 API Key。",
+        "en": "Search the web and get trimmed results with sources, extract page content, and crawl a site for links; useful for gathering material and checking facts.\nSigns in with OAuth against Tavily, so usage counts on your own account and no API key has to be pasted."
+      }
+    }
+  }
+}

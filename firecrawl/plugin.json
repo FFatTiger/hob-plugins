@@ -1,0 +1,29 @@
+{
+  "name": "firecrawl",
+  "displayName": "Firecrawl",
+  "version": "1.0.0",
+  "description": "把网页转成干净的 Markdown、搜索网页、解析文档，适合读文档站和 JS 渲染页面。官方远程服务免登录即可用，匿名额度有限。",
+  "homepage": "https://docs.firecrawl.dev/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Firecrawl",
+      "sourceUrl": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "categories": [
+        "search",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "网页转 Markdown、搜索与解析，免登录直接用。",
+        "en": "Turn pages into clean Markdown, search and parse, no sign-in needed."
+      },
+      "description": {
+        "zh": "抓一个页面转成干净的 Markdown、按关键词搜网页、把上传的文档解析成文本，读文档站和 JS 渲染页面时比直接抓源码省事。\n接 Firecrawl 官方远程服务，不需要账号或 API Key，装好就能用；匿名额度有限，整站抓取会很快用光配额。",
+        "en": "Scrape a page into clean Markdown, search the web, and parse documents into text; handy for docs sites and JavaScript-rendered pages.\nUses Firecrawl's official remote server: no account or API key, works right after install. Anonymous quota is limited and site-wide crawls burn through it quickly."
+      }
+    }
+  }
+}

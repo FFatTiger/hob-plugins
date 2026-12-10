@@ -1,0 +1,28 @@
+{
+  "name": "exa",
+  "displayName": "Exa",
+  "version": "1.0.0",
+  "description": "面向 AI 的网页搜索与正文抓取：按语义找页面，再取回可读正文。官方远程服务免登录即可用，匿名额度有限。",
+  "homepage": "https://docs.exa.ai/reference/exa-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Exa",
+      "sourceUrl": "https://github.com/exa-labs/exa-mcp-server",
+      "categories": [
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "语义网页搜索与正文抓取，免登录直接用。",
+        "en": "Semantic web search and page fetching with no sign-in."
+      },
+      "description": {
+        "zh": "按语义而不是关键词找网页，回结果标题、链接和摘要，再抓具体页面的正文，适合做调研和补最新信息。\n接 Exa 官方远程服务，不需要账号或 API Key，装好就能用；匿名额度有限。",
+        "en": "Find pages by meaning rather than keywords, return titles, links and highlights, then fetch full page content for research or fresher facts.\nUses Exa's official remote server: no account or API key, works right after install. Anonymous use has a limited quota."
+      }
+    }
+  }
+}

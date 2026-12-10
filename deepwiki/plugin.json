@@ -1,0 +1,29 @@
+{
+  "name": "deepwiki",
+  "displayName": "DeepWiki",
+  "version": "1.0.0",
+  "description": "对任意公开 GitHub 仓库生成架构 Wiki 并回答问题，快速读懂陌生项目。官方服务免费、无需登录。",
+  "homepage": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Cognition",
+      "sourceUrl": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+      "categories": [
+        "search",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "公开 GitHub 仓库的架构 Wiki 与问答，免登录。",
+        "en": "Architecture wikis and Q&A for public GitHub repos, no sign-in."
+      },
+      "description": {
+        "zh": "针对公开 GitHub 仓库读架构 Wiki 目录和正文，或者直接提问，用来快速摸清一个陌生项目的分层、模块和关键流程。\n接 DeepWiki 官方服务，免费且不需要登录；只覆盖公开仓库，服务可用性由上游决定。",
+        "en": "Read the generated architecture wiki of a public GitHub repository, or just ask a question, to get oriented in an unfamiliar codebase.\nUses the official DeepWiki service: free, no sign-in, public repositories only, availability follows the upstream service."
+      }
+    }
+  }
+}
