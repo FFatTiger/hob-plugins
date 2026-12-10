@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-zen-free",
       "dependencies": {
-        "@magpie-community/opencode-zen-free-auth": "0.1.28",
+        "@magpie-community/opencode-zen-free-auth": "0.1.35",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-zen-free-auth": ["@magpie-community/opencode-zen-free-auth@0.1.28", "", {}, "sha512-ytUerkExVwP52+ZHAjgdDmvnxE0cBKBwiPtRxrEOOgiq00C8nrXSXzsdBH+Yowgxgvr6C0hB0t/8jhcGqa6X9A=="],
+    "@magpie-community/opencode-zen-free-auth": ["@magpie-community/opencode-zen-free-auth@0.1.35", "", {}, "sha512-rPVt6VZKSLBmGiu6s6SGiXxQxVRui/hDzjc/s1FDr0UK0/xpkp2WONrYK+WP+/V2nqVrpnp0m9TCJw0E4ddSGA=="],
   }
 }
