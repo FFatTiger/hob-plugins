@@ -1,0 +1,28 @@
+{
+  "name": "sentry",
+  "displayName": "Sentry",
+  "version": "1.0.0",
+  "description": "排查线上错误：按项目查看错误堆栈、事件和 issue，分析根因并创建告警。使用 OAuth 登录 Sentry，不用手动申请令牌。",
+  "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Sentry",
+      "sourceUrl": "https://github.com/getsentry/plugin-claude",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查错误堆栈、事件与 issue，OAuth 登录 Sentry。",
+        "en": "Investigate error stack traces, events and issues with Sentry OAuth sign-in."
+      },
+      "description": {
+        "zh": "按项目和 issue 查看线上错误的堆栈、事件、影响范围与用户信息，追根因，也能建告警。\n用 OAuth 登录 Sentry 账号，不用手动申请令牌。",
+        "en": "Look at stack traces, events, affected users and issue history for production errors, follow the root cause, and create alerts.\nSigns in with OAuth against Sentry, so no token has to be created by hand."
+      }
+    }
+  }
+}
