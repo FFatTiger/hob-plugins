@@ -1,0 +1,29 @@
+{
+  "name": "atlassian",
+  "displayName": "Atlassian Rovo（Jira 与 Confluence）",
+  "version": "1.0.0",
+  "description": "接入 Atlassian 官方 Rovo 远程 MCP 服务，让助手处理 Jira 工单、Confluence 页面、Jira Service Management 请求以及 Bitbucket、Compass、Loom 等云上内容。用浏览器登录 Atlassian 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Atlassian",
+      "sourceUrl": "https://github.com/atlassian/atlassian-mcp-server",
+      "categories": [
+        "productivity",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Atlassian Rovo 官方远程 MCP：Jira 工单、Confluence 页面与 JSM 请求的检索和写入，浏览器一键授权。",
+        "en": "Connect Atlassian's official Rovo remote MCP server for Jira issues, Confluence pages and JSM requests. Browser sign-in with OAuth, no API token."
+      },
+      "description": {
+        "zh": "走 Atlassian 官方 Rovo 远程 MCP（https://mcp.atlassian.com/v2/mcp，Streamable HTTP，v2 是官方推荐的版本），点登录在浏览器里授权即可，不需要自己签发 API Token。\n覆盖 Jira、Confluence、Jira Service Management，以及 Bitbucket、Compass、Loom、Projects/Goals/Teams 等 Teamwork Graph 内容。只支持 Atlassian Cloud 站点；自建的 Jira/Confluence Data Center 不在这个服务范围内。\n新建工单、改状态、写页面都属于真实改动，执行前请确认站点和对象。",
+        "en": "Runs against Atlassian's official Rovo remote MCP server (https://mcp.atlassian.com/v2/mcp, Streamable HTTP; v2 is the version Atlassian recommends). Sign in through the browser; no API token to issue.\nCovers Jira, Confluence, Jira Service Management plus Bitbucket, Compass, Loom and Teamwork Graph data such as Projects, Goals and Teams. Atlassian Cloud sites only; self-hosted Data Center is out of scope.\nCreating issues, transitioning status and writing pages are real changes, so confirm the site and the target first."
+      }
+    }
+  }
+}

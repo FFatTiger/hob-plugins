@@ -1,0 +1,29 @@
+{
+  "name": "airtable",
+  "displayName": "Airtable",
+  "version": "1.0.0",
+  "description": "接入 Airtable 官方托管的远程 MCP 服务，让助手查询多维表格数据、增改记录、调整表结构与管理自动化。用浏览器登录 Airtable 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://www.airtable.com/developers/agents/mcp/getting-started",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Airtable",
+      "sourceUrl": "https://www.airtable.com/developers/agents/mcp/getting-started",
+      "categories": [
+        "productivity",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Airtable 官方远程 MCP：查询 Base 数据、增改记录、调整表结构与自动化，浏览器一键授权。",
+        "en": "Connect Airtable's official remote MCP server to query bases, change records, adjust schema and manage automations. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Airtable 官方远程 MCP（https://mcp.airtable.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己建 API Key。\n授权时可以只勾选需要的 base、workspace 或界面（Interface），助手看到的数据不会超出这些范围，实际权限还跟着你在 Airtable 里的角色走。\n批量改记录、改表结构、删自动化都不可撤销，执行前请确认 base 和表。",
+        "en": "Runs against Airtable's official remote MCP server (https://mcp.airtable.com/mcp, Streamable HTTP). Sign in through the browser; no personal access token to create.\nDuring consent you can pick just the bases, workspaces or interfaces to expose, and the assistant stays within your own Airtable role permissions.\nBulk record edits, schema changes and deleting automations cannot be undone, so confirm the base and table first."
+      }
+    }
+  }
+}

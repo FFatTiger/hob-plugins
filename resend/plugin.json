@@ -1,0 +1,29 @@
+{
+  "name": "resend",
+  "displayName": "Resend",
+  "version": "1.0.0",
+  "description": "接入 Resend 官方托管的远程 MCP 服务，让助手用 Resend 发事务邮件、管理域名与 Audience 联系人、查看投递情况。用浏览器登录 Resend 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://resend.com/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Resend",
+      "sourceUrl": "https://github.com/resend/resend-mcp",
+      "categories": [
+        "communication",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Resend 官方远程 MCP：发送事务邮件、管理域名与 Audience 联系人、查看投递情况，浏览器一键授权。",
+        "en": "Connect Resend's official remote MCP server to send transactional email, manage domains and audience contacts, and inspect delivery. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Resend 官方远程 MCP（https://mcp.resend.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己复制 API Key。\n面向开发者的事务邮件：发信、管域名、管 Audience 联系人、查投递记录。发出去的邮件收不回来，助手只会先整理草稿和收件人，真正发送前请确认；正式投递建议先在测试域名或测试收件人上验证。",
+        "en": "Runs against Resend's official remote MCP server (https://mcp.resend.com/mcp, Streamable HTTP). Sign in through the browser; no API key to paste.\nTransactional email for developers: sending, domains, audience contacts and delivery records. Sent mail cannot be recalled, so let an assistant prepare the draft and recipients and confirm before the real send; use a test domain or test recipient during setup."
+      }
+    }
+  }
+}

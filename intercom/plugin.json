@@ -1,0 +1,28 @@
+{
+  "name": "intercom",
+  "displayName": "Intercom",
+  "version": "1.0.0",
+  "description": "接入 Intercom 官方托管的远程 MCP 服务，让助手检索客户与公司资料、查客服会话与工单、分析对话内容。用浏览器登录 Intercom 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://developers.intercom.com/docs/guides/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Intercom",
+      "sourceUrl": "https://developers.intercom.com/docs/guides/mcp",
+      "categories": [
+        "communication"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Intercom 官方远程 MCP：查客户与公司资料、检索客服会话与工单、分析对话内容，浏览器一键授权。",
+        "en": "Connect Intercom's official remote MCP server to look up customers and companies, search conversations and tickets, and analyse support threads. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Intercom 官方远程 MCP（https://mcp.intercom.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己建 App 拿 API Token。\n能查联系人、公司、会话与工单，也能整理客户资料和回复。会话里通常带着真实用户信息（PII），按最小必要查询；代表客服对外回复属于外发动作，发送前必须确认收件人和内容。",
+        "en": "Runs against Intercom's official remote MCP server (https://mcp.intercom.com/mcp, Streamable HTTP). Sign in through the browser; no Intercom app or API token to set up.\nReads contacts, companies, conversations and tickets, and can update customer records or reply. Conversations carry real customer data (PII), so query the minimum needed; replying to a customer is outbound messaging and must be confirmed before it is sent."
+      }
+    }
+  }
+}

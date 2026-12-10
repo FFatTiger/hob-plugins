@@ -1,0 +1,28 @@
+{
+  "name": "paypal",
+  "displayName": "PayPal",
+  "version": "1.0.0",
+  "description": "接入 PayPal 官方生产环境的远程 MCP 服务，让助手查交易、订单、发票与订阅，也能创建和管理发票、订单与支付链接。用浏览器登录 PayPal 完成授权（OAuth 动态注册客户端），不需要 API 凭据。",
+  "homepage": "https://developer.paypal.com/ai-tools/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "PayPal",
+      "sourceUrl": "https://github.com/paypal/paypal-mcp-server",
+      "categories": [
+        "finance"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 PayPal 官方生产远程 MCP：查交易、订单、发票与订阅，创建发票和支付链接，浏览器一键授权，无需 API 凭据。",
+        "en": "Connect PayPal's official production remote MCP server for transactions, orders, invoices and subscriptions, plus creating invoices and payment links. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 PayPal 官方生产环境远程 MCP（https://mcp.paypal.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要 Client ID/Secret。\n这里连的是生产环境，看到和改动的是真实商户数据：交易、订单、发票、订阅都能查，发票、订单和支付链接也能建。金钱相关的动作不可撤销，执行前请确认金额、币种和收款方，测试请先走 PayPal 沙箱环境而不是在这里试。",
+        "en": "Runs against PayPal's official production remote MCP server (https://mcp.paypal.com/mcp, Streamable HTTP). Sign in through the browser; no client ID or secret needed.\nThis is production: real merchant data. Transactions, orders, invoices and subscriptions can be read, and invoices, orders and payment links can be created. Money-related actions cannot be undone, so confirm amount, currency and payee first, and trial new flows in PayPal's sandbox rather than here."
+      }
+    }
+  }
+}

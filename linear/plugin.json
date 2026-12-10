@@ -1,0 +1,29 @@
+{
+  "name": "linear",
+  "displayName": "Linear",
+  "version": "1.0.0",
+  "description": "接入 Linear 官方托管的远程 MCP 服务，让助手查询和整理 issue、项目、周期（Cycle）与团队工作。用浏览器登录 Linear 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://linear.app/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Linear",
+      "sourceUrl": "https://linear.app/docs/mcp",
+      "categories": [
+        "productivity",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Linear 官方远程 MCP：查询、创建和更新 issue、项目与周期，浏览器一键授权，无需 API Key。",
+        "en": "Connect Linear's official remote MCP server to search, create and update issues, projects and cycles. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Linear 官方远程 MCP（https://mcp.linear.app/mcp，Streamable HTTP），点登录在浏览器里授权即可使用，不需要 API Key。\n授权按工作区生效，助手能看到的团队和 issue 与你账号的权限一致。创建、改状态、写评论这类改动会直接落到团队看板上，执行前请确认目标 issue。",
+        "en": "Runs against Linear's official remote MCP server (https://mcp.linear.app/mcp, Streamable HTTP). Sign in through the browser; no API key needed.\nAccess is scoped to your workspace and follows your own permissions. Creating issues, changing status and commenting all land on the team board, so check the target issue first."
+      }
+    }
+  }
+}

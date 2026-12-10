@@ -1,0 +1,28 @@
+{
+  "name": "monday",
+  "displayName": "monday.com",
+  "version": "1.0.0",
+  "description": "接入 monday.com 官方托管的远程 MCP 服务，让助手查看和整理看板、条目、子项、列值与 CRM 数据。用浏览器登录 monday.com 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://github.com/mondaycom/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "monday.com",
+      "sourceUrl": "https://github.com/mondaycom/mcp",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 monday.com 官方远程 MCP：查询与更新看板、条目、子项和 CRM 数据，浏览器一键授权，无需 API Token。",
+        "en": "Connect monday.com's official remote MCP server to read and update boards, items, subitems and CRM data. Browser sign-in with OAuth, no API token."
+      },
+      "description": {
+        "zh": "走 monday.com 官方远程 MCP（https://mcp.monday.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己生成 API Token。\n授权按账号生效，助手能看到的工作区、看板和条目与你本人的权限一致。新建或改动条目、批量改列值会直接写进团队看板，执行前请确认看板与条目。",
+        "en": "Runs against monday.com's official remote MCP server (https://mcp.monday.com/mcp, Streamable HTTP). Sign in through the browser; no API token to mint.\nAccess follows your own account permissions for workspaces, boards and items. Creating items or batch-updating column values writes straight into the team board, so confirm the board and item first."
+      }
+    }
+  }
+}

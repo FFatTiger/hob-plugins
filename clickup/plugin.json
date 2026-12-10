@@ -1,0 +1,28 @@
+{
+  "name": "clickup",
+  "displayName": "ClickUp",
+  "version": "1.0.0",
+  "description": "接入 ClickUp 官方托管的远程 MCP 服务，让助手查询和整理任务、文档、目标（OKR）与工作区结构。用浏览器登录 ClickUp 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://github.com/clickup/clickup-plugin",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "ClickUp",
+      "sourceUrl": "https://github.com/clickup/clickup-plugin",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 ClickUp 官方远程 MCP：任务、文档、目标与工作区结构的查询与更新，浏览器一键授权。",
+        "en": "Connect ClickUp's official remote MCP server to read and update tasks, docs, goals and workspace structure. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 ClickUp 官方远程 MCP（https://mcp.clickup.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己申请 API Token。\n权限跟随你在 ClickUp 里的角色和空间访问权。改任务状态、加评论、动文档都会通知到团队，执行前请确认任务和空间。",
+        "en": "Runs against ClickUp's official remote MCP server (https://mcp.clickup.com/mcp, Streamable HTTP). Sign in through the browser; no API token to create.\nPermissions follow your ClickUp role and space access. Changing task status, commenting and editing docs all reach the team, so confirm the task and space first."
+      }
+    }
+  }
+}

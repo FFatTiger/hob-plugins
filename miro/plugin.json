@@ -1,0 +1,29 @@
+{
+  "name": "miro",
+  "displayName": "Miro",
+  "version": "1.0.0",
+  "description": "接入 Miro 官方托管的远程 MCP 服务，让助手读取和梳理白板内容、生成流程图与架构草图、处理评论。用浏览器登录 Miro 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://developers.miro.com/docs/miro-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Miro",
+      "sourceUrl": "https://github.com/miroapp/miro-ai",
+      "categories": [
+        "design",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Miro 官方远程 MCP：读白板、生成流程图和架构草图、处理评论，浏览器一键授权，无需 API Token。",
+        "en": "Connect Miro's official remote MCP server to read boards, generate diagrams and architecture sketches, and work on comments. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Miro 官方远程 MCP（https://mcp.miro.com，Streamable HTTP），点登录在浏览器里授权即可，不需要自己申请 API Token，免费团队也能用。\n适合总结白板、按描述铺流程图/思维导图/架构草图、回复评论。往已有白板批量放图形会改变原排版，执行前请确认是哪块白板。",
+        "en": "Runs against Miro's official remote MCP server (https://mcp.miro.com, Streamable HTTP). Sign in through the browser; no API token to create, and free teams work too.\nGood for summarizing boards, laying out flowcharts, mind maps and architecture sketches from a description, and replying to comments. Dumping shapes onto an existing board changes its layout, so confirm which board first."
+      }
+    }
+  }
+}
