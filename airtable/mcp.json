@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "airtable": {
+      "url": "https://mcp.airtable.com/mcp",
+      "oauth": {}
+    }
+  }
+}

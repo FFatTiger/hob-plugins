@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "paypal": {
+      "url": "https://mcp.paypal.com/mcp",
+      "oauth": {}
+    }
+  }
+}

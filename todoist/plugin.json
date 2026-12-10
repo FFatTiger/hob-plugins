@@ -1,0 +1,28 @@
+{
+  "name": "todoist",
+  "displayName": "Todoist",
+  "version": "1.0.0",
+  "description": "接入 Todoist 官方托管的远程 MCP 服务，让助手管理项目、任务、标签与评论。用浏览器登录 Todoist 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://github.com/Doist/todoist-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Doist",
+      "sourceUrl": "https://github.com/Doist/todoist-mcp",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Todoist 官方远程 MCP：项目、任务、标签与评论的查询和增改，浏览器一键授权，无需 API Token。",
+        "en": "Connect Todoist's official remote MCP server to read and change projects, tasks, labels and comments. Browser sign-in with OAuth, no API token."
+      },
+      "description": {
+        "zh": "走 Todoist 官方远程 MCP（https://ai.todoist.net/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己复制 API Token。\n默认授权是可读写（data:read_write），助手可以新建、改期、完成和删除任务。删除和批量改期不好撤销，执行前请确认具体任务。",
+        "en": "Runs against Todoist's official remote MCP server (https://ai.todoist.net/mcp, Streamable HTTP). Sign in through the browser; no API token to copy.\nThe default grant is read-write (data:read_write), so assistants can add, reschedule, complete and delete tasks. Deletions and bulk reschedules are hard to undo, so confirm the exact tasks first."
+      }
+    }
+  }
+}

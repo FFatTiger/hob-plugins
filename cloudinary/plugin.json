@@ -1,0 +1,28 @@
+{
+  "name": "cloudinary",
+  "displayName": "Cloudinary 媒体套件",
+  "version": "1.0.0",
+  "description": "接入 Cloudinary 官方托管的一组远程 MCP 服务（资产管理、环境配置、结构化元数据、内容分析、视频），让助手上传和管理图片视频、生成变换链接、配置产品环境。各服务都用浏览器登录 Cloudinary 授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://cloudinary.com/documentation/cloudinary_llm_mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Cloudinary",
+      "sourceUrl": "https://github.com/cloudinary-devs/cloudinary-plugin",
+      "categories": [
+        "media"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Cloudinary 官方远程 MCP：媒体上传与管理、变换链接、环境配置、结构化元数据、内容分析与视频，浏览器逐个授权。",
+        "en": "Connect Cloudinary's official remote MCP servers for asset upload and management, transformations, environment config, structured metadata, content analysis and video. Browser sign-in per server with OAuth."
+      },
+      "description": {
+        "zh": "Cloudinary 官方把一套能力拆成了多个托管服务，这里按官网的 Streamable HTTP 端点分别接入：asset-mgmt（上传、管理、生成和变换链接）、env-config（上传预设、命名变换、Webhook 等环境配置）、smd（结构化元数据）、analysis（打标、审核、目标检测）、video（直播与视频生成）。全部走官方 /mcp 端点。\n每个服务是独立的授权对象，登录时会分别弹出一次浏览器授权，按需要登录哪几个即可，没登录的服务不会向助手暴露工具。官方另有 MediaFlows 服务，只能用 API Key 配置，不在这个插件里。\n删除和覆盖媒体资源不可逆，执行前请确认资源和云环境。",
+        "en": "Cloudinary splits its capabilities across several hosted servers, wired here with the Streamable HTTP endpoints from the official docs: asset-mgmt (upload, manage, generate and transformation URLs), env-config (upload presets, named transformations, webhooks), smd (structured metadata), analysis (tagging, moderation, object detection) and video (live streams and video generation). All use the official /mcp endpoints.\nEach server authorizes separately, so the browser opens once per server; sign in to the ones you need and the rest simply expose no tools. Cloudinary's MediaFlows server only supports API key headers and is not included here.\nDeleting or overwriting assets cannot be undone, so confirm the asset and cloud first."
+      }
+    }
+  }
+}

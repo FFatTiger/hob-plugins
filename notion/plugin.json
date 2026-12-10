@@ -1,0 +1,28 @@
+{
+  "name": "notion",
+  "displayName": "Notion",
+  "version": "1.0.0",
+  "description": "接入 Notion 官方托管的远程 MCP 服务，让助手在工作区里搜索、读取、新建和更新页面与数据库记录。用浏览器登录 Notion 完成授权（OAuth 动态注册客户端），不需要 API Key，也不用在本机安装任何东西。",
+  "homepage": "https://developers.notion.com/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Notion",
+      "sourceUrl": "https://github.com/makenotion/claude-code-notion-plugin",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Notion 官方远程 MCP：搜索、读取、新建和更新页面与数据库记录，浏览器一键授权，无需 API Key。",
+        "en": "Connect Notion's official remote MCP server to search, read, create and update pages and databases. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Notion 官方远程 MCP（https://mcp.notion.com/mcp，Streamable HTTP），装好后点登录在浏览器里授权即可，不需要自己申请 API Key 或在本机跑服务。\n授权范围以你在 Notion 授权页勾选的工作区和页面为准，只能碰到你允许的那部分内容。写入会直接改动工作区里的页面和数据库记录，助手改之前会先把目标页面说明白，请确认后再执行。",
+        "en": "Runs against Notion's official remote MCP server (https://mcp.notion.com/mcp, Streamable HTTP). Install it and sign in through the browser; no API key to create and nothing to run locally.\nAccess follows the workspace and pages you tick on Notion's consent screen. Writes change real pages and database rows, so review the target page before letting an assistant apply them."
+      }
+    }
+  }
+}

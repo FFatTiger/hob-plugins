@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "cloudinary-asset-mgmt": {
+      "url": "https://asset-management.mcp.cloudinary.com/mcp",
+      "oauth": {},
+      "timeout": 60,
+      "description": "上传、管理、生成素材，以及生成变换链接（官方 asset-management 服务）"
+    },
+    "cloudinary-env-config": {
+      "url": "https://environment-config.mcp.cloudinary.com/mcp",
+      "oauth": {},
+      "timeout": 60,
+      "description": "上传预设、上传映射、命名变换、Webhook、流配置等产品环境设置（官方 environment-config 服务）"
+    },
+    "cloudinary-smd": {
+      "url": "https://structured-metadata.mcp.cloudinary.com/mcp",
+      "oauth": {},
+      "description": "结构化元数据字段、取值与条件规则（官方 structured-metadata 服务）"
+    },
+    "cloudinary-analysis": {
+      "url": "https://analysis.mcp.cloudinary.com/mcp",
+      "oauth": {},
+      "timeout": 60,
+      "description": "AI 打标、内容审核、目标检测等媒体分析（官方 analysis 服务）"
+    },
+    "cloudinary-video": {
+      "url": "https://video.mcp.cloudinary.com/mcp",
+      "oauth": {},
+      "timeout": 60,
+      "description": "直播与输出管理、图生视频、视频分析与 Video Canvas（官方 video 服务）"
+    }
+  }
+}

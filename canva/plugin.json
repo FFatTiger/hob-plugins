@@ -1,0 +1,29 @@
+{
+  "name": "canva",
+  "displayName": "Canva",
+  "version": "1.0.0",
+  "description": "接入 Canva 官方托管的远程 MCP 服务，让助手检索设计、生成和编辑图片、套用品牌模板与素材。用浏览器登录 Canva 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://www.canva.dev/docs/connect/mcp-server/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Canva",
+      "sourceUrl": "https://www.canva.dev/docs/connect/mcp-server/",
+      "categories": [
+        "design",
+        "media"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Canva 官方远程 MCP：检索与生成设计、套用品牌模板和素材，浏览器一键授权，无需 API Key。",
+        "en": "Connect Canva's official remote MCP server to search and generate designs, apply brand templates and assets. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Canva 官方远程 MCP（https://mcp.canva.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己建 Connect 应用拿 API Key。\n能读设计和素材、按品牌模板批量生成内容，也能改已有设计的文字与图片。生成和覆盖写会改到你账号里的真实设计，执行前请确认目标设计和文件夹。",
+        "en": "Runs against Canva's official remote MCP server (https://mcp.canva.com/mcp, Streamable HTTP). Sign in through the browser; no Connect app or API key to create.\nReads designs and assets, generates content from brand templates, and edits text and images in existing designs. Generations and overwrites change real designs in your account, so confirm the target design and folder first."
+      }
+    }
+  }
+}

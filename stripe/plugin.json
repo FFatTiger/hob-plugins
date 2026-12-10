@@ -1,0 +1,29 @@
+{
+  "name": "stripe",
+  "displayName": "Stripe",
+  "version": "1.0.0",
+  "description": "接入 Stripe 官方托管的远程 MCP 服务，让助手查客户、订阅、发票、支付与余额，按文档写集成代码，也可创建退款和支付链接。用浏览器登录 Stripe 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.stripe.com/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Stripe",
+      "sourceUrl": "https://github.com/stripe/agent-toolkit",
+      "categories": [
+        "finance",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Stripe 官方远程 MCP：查客户、订阅、发票与支付，创建退款和支付链接，附 Stripe 文档检索，浏览器一键授权。",
+        "en": "Connect Stripe's official remote MCP server for customers, subscriptions, invoices, payments, refunds and payment links, plus Stripe docs search. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Stripe 官方远程 MCP（https://mcp.stripe.com，Streamable HTTP），点登录在浏览器里授权即可，不需要自己复制密钥。\n既能查客户、订阅、发票、支付和余额，也能按官方文档给出集成代码；还能建价格、开支付链接、发起退款。\n这部分操作直接动真钱，退款、建价格、开支付链接都不可撤销。建议先拿测试模式账套跑通，确认账号处于测试模式再让助手做写操作，真实收款相关动作一律先问清楚。",
+        "en": "Runs against Stripe's official remote MCP server (https://mcp.stripe.com, Streamable HTTP). Sign in through the browser; no secret key to paste.\nReads customers, subscriptions, invoices, payments and balances, answers from Stripe's docs with code, and can create prices, payment links and refunds.\nThose writes move real money and cannot be undone. Exercise them against a test-mode account first, keep production writes behind an explicit confirmation, and never let an assistant guess amounts or currencies."
+      }
+    }
+  }
+}

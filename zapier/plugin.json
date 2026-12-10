@@ -1,0 +1,29 @@
+{
+  "name": "zapier",
+  "displayName": "Zapier",
+  "version": "1.0.0",
+  "description": "接入 Zapier 官方托管的远程 MCP 服务，把 Zapier 里已授权的数千个 SaaS 动作当成工具交给助手，一次接入覆盖大量还没出独立 MCP 的服务。用浏览器登录 Zapier 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://zapier.com/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Zapier",
+      "sourceUrl": "https://github.com/zapier/zapier-mcp",
+      "categories": [
+        "other",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Zapier 官方远程 MCP：把 Zapier 里已授权的各类 SaaS 动作交给助手，一个插件覆盖大量没有独立 MCP 的服务。",
+        "en": "Connect Zapier's official remote MCP server so assistants can run the SaaS actions you enable in Zapier. One plugin covers many services without their own MCP server."
+      },
+      "description": {
+        "zh": "走 Zapier 官方远程 MCP（https://mcp.zapier.com/api/v1/connect，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n能用到哪些动作，取决于你在 Zapier 后台为这个连接勾选的 Action；没勾的服务这里看不到，也不会被调用。调用会消耗你 Zapier 套餐里的任务额度。\n通过它发邮件、发消息、写第三方系统都属于外发或改动真实数据，执行前请确认目标服务、对象和内容。",
+        "en": "Runs against Zapier's official remote MCP server (https://mcp.zapier.com/api/v1/connect, Streamable HTTP). Sign in through the browser; no API key.\nWhich actions exist depends on the ones you tick for this connection in Zapier; anything not enabled is neither visible nor callable, and each call consumes tasks from your Zapier plan.\nSending mail or messages and writing into third-party systems are outbound or destructive actions, so confirm the target service, record and content first."
+      }
+    }
+  }
+}
