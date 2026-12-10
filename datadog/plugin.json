@@ -8,7 +8,7 @@
     "DD_SITE": {
       "type": "string",
       "title": "Datadog 站点",
-      "description": "MCP 端点按站点区分：美国站是 datadoghq.com，欧洲站是 datadoghq.eu，其他站点按你平时登录的地址选。GovCloud 不提供这个服务。",
+      "description": "MCP 端点按站点区分，选你平时登录 Datadog 的那个站点。下拉里是 Datadog 目前提供这个服务的站点；GovCloud 等没列出的站点不提供 MCP。",
       "default": "datadoghq.com",
       "options": [
         "datadoghq.com",
@@ -17,7 +17,8 @@
         "us5.datadoghq.com",
         "ap1.datadoghq.com",
         "ap2.datadoghq.com"
-      ]
+      ],
+      "required": true
     }
   },
   "extensions": {

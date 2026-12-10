@@ -9,7 +9,8 @@
       "type": "string",
       "title": "GitLab 地址",
       "description": "默认连 gitlab.com。用自建实例就填实例地址，不要以 / 结尾，例如 https://gitlab.example.com（自建需要 GitLab 18.6 以上并允许 MCP 服务）。",
-      "default": "https://gitlab.com"
+      "default": "https://gitlab.com",
+      "required": true
     }
   },
   "extensions": {

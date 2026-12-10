@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "firecrawl": {
-      "url": "https://mcp.firecrawl.dev/v2/mcp"
+      "url": "https://mcp.firecrawl.dev/v2/mcp",
+      "timeout": 60
     }
   }
 }
