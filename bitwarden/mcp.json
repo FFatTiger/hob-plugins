@@ -3,6 +3,7 @@
     "bitwarden": {
       "command": "node",
       "args": ["${hob.plugin_root}/launch.mjs"],
+      "timeout": 60,
       "env": {
         "BW_DATA": "${hob.plugin_data}",
         "BW_SERVER": "${user_config.BW_SERVER}",
