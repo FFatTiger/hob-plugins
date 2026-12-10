@@ -47,7 +47,7 @@ export async function createServeConnection(options = {}) {
     const serverSocket = await accepted;
     return { clientSocket, serverSocket };
   } finally {
-    await new Promise((resolveClose) => server.close(() => resolveClose()));
+    server.close();
     rmSync(dir, { recursive: true, force: true });
   }
 }
@@ -129,6 +129,59 @@ async function waitForServeReady(child, client, stderrTail, secrets, timeoutMs =
 }
 
 async function main() {
+  const initialPpid = process.ppid;
+  let shuttingDown = false;
+  let child = null;
+  let clientSocket = null;
+  let parentWatchdog = null;
+
+  const shutdown = async (exitCode = 0) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    if (parentWatchdog) clearInterval(parentWatchdog);
+    if (clientSocket) clientSocket.destroy();
+    if (child && child.exitCode === null && child.signalCode === null) {
+      try { child.kill("SIGTERM"); } catch {}
+      await new Promise((resolveKill) => {
+        const timer = setTimeout(() => {
+          try { child.kill("SIGKILL"); } catch {}
+          resolveKill();
+        }, 500);
+        timer.unref();
+        child.once("exit", () => {
+          clearTimeout(timer);
+          resolveKill();
+        });
+      });
+    }
+    process.exit(exitCode);
+  };
+
+  const parentGone = () => {
+    if (process.ppid !== initialPpid) return true;
+    if (initialPpid > 1) {
+      try { process.kill(initialPpid, 0); }
+      catch (error) { if (error?.code === "ESRCH") return true; }
+    }
+    return false;
+  };
+  parentWatchdog = setInterval(() => {
+    if (parentGone()) void shutdown(0);
+  }, 300);
+  parentWatchdog.unref();
+
+  process.on("SIGINT", () => { void shutdown(0); });
+  process.on("SIGTERM", () => { void shutdown(0); });
+  process.stdin.once("end", () => { void shutdown(0); });
+  process.stdin.once("close", () => { void shutdown(0); });
+  process.stdin.once("error", () => { void shutdown(0); });
+  process.on("exit", () => {
+    if (clientSocket) clientSocket.destroy();
+    if (child && child.exitCode === null && child.signalCode === null) {
+      try { child.kill("SIGTERM"); } catch {}
+    }
+  });
+
   const { BW_DATA, BW_SERVER, BW_CLIENTID, BW_CLIENTSECRET, BW_PASSWORD, BW_CLI_PATH: externalCli, BW_MCP_SDK_ROOT: externalSdk } = process.env;
   const prefix = join(BW_DATA, "node");
   const bin = (name) => join(prefix, "node_modules", ".bin", name);
@@ -176,11 +229,11 @@ async function main() {
   for (const key of ["BW_SERVER", "BW_CLIENTID", "BW_CLIENTSECRET", "BW_PASSWORD", "BW_DATA", "BW_CLI_PATH", "BW_MCP_SDK_ROOT", "BW_SESSION"]) delete process.env[key];
   process.env.BW_MCP_SDK_ROOT = sdkRoot;
 
-  const { clientSocket, serverSocket } = await createServeConnection();
+  let serverSocket;
+  ({ clientSocket, serverSocket } = await createServeConnection());
   clientSocket.on("error", () => {});
   const command = bwBin.endsWith(".mjs") ? process.execPath : bwBin;
   const commandArgs = [...(bwBin.endsWith(".mjs") ? [bwBin] : []), "serve", "--hostname", "fd+connected://3"];
-  let child;
   try {
     child = spawn(command, commandArgs, {
       env: { ...base, BW_SESSION: session },
@@ -208,28 +261,6 @@ async function main() {
     fail(error.message);
   }
 
-  let shuttingDown = false;
-  const shutdown = async (exitCode = 0) => {
-    if (shuttingDown) return;
-    shuttingDown = true;
-    clientSocket.destroy();
-    if (child.exitCode === null && child.signalCode === null) {
-      try { child.kill("SIGTERM"); } catch {}
-      await new Promise((resolveKill) => {
-        const timer = setTimeout(() => {
-          try { child.kill("SIGKILL"); } catch {}
-          resolveKill();
-        }, 500);
-        timer.unref();
-        child.once("exit", () => {
-          clearTimeout(timer);
-          resolveKill();
-        });
-      });
-    }
-    process.exit(exitCode);
-  };
-
   child.once("exit", async (code, signal) => {
     if (shuttingDown) return;
     shuttingDown = true;
@@ -252,17 +283,6 @@ async function main() {
       process.exit(1);
     }, 100);
     timer.unref();
-  });
-
-  process.on("SIGINT", () => { void shutdown(0); });
-  process.on("SIGTERM", () => { void shutdown(0); });
-  process.stdin.once("end", () => { void shutdown(0); });
-  process.stdin.once("close", () => { void shutdown(0); });
-  process.on("exit", () => {
-    clientSocket.destroy();
-    if (child.exitCode === null && child.signalCode === null) {
-      try { child.kill("SIGTERM"); } catch {}
-    }
   });
 
   try {
