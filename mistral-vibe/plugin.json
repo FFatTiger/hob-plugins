@@ -1,0 +1,58 @@
+{
+  "name": "mistral-vibe",
+  "displayName": "Mistral Vibe",
+  "version": "1.0.0",
+  "description": "通过 Mistral 官方 vibe-acp（ACP 协议）使用 Le Chat 套餐（Pro / Team / Student）的 Vibe 额度，浏览器登录或 Vibe API Key，可查月度额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/mistral-vibe",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/mistral-vibe",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.12",
+      "summary": {
+        "zh": "经 Mistral 官方 vibe-acp 使用 Le Chat 套餐的 Vibe 额度，浏览器登录或密钥。",
+        "en": "Use a Le Chat plan's Vibe allowance through Mistral's own vibe-acp over ACP, with browser sign-in or a Vibe key."
+      },
+      "description": {
+        "zh": "通过 Mistral 官方开源的 Vibe 命令行（vibe-acp，ACP 协议）使用 Le Chat Pro / Team / Student 套餐的 Vibe 额度；Mistral 明示允许第三方工具经 ACP 调用。登录方式：「使用 Mistral 登录」（在浏览器选择工作区）或填写 console.mistral.ai 创建的 Vibe API Key。未安装 vibe-acp 时，登录前会从 Mistral 的 GitHub Releases 下载官方构建（校验 SHA-256）到插件自己的目录。模型来自账号的 Vibe 模型目录，并显示套餐的月度额度。",
+        "en": "Use a Le Chat Pro, Team, or Student plan's Vibe allowance through Mistral's own open-source Vibe harness (vibe-acp over the Agent Client Protocol); Mistral accepts third-party tools driving its harness over ACP. Sign in with Mistral in the browser (pick the workspace) or paste a Vibe API key made on console.mistral.ai. When vibe-acp is missing, the plugin downloads Mistral's official release build from GitHub Releases (SHA-256 checked) into its own folder before sign-in. Models come from the account's Vibe catalog, and the plan's monthly allowance is shown."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Mistral 无关。通过第三方宿主使用 Vibe 额度可能违反厂商条款并导致账号受限或封禁。插件会在运行 Hob 的机器上启动 vibe-acp 子进程（每个对话一个），首次使用会从 github.com/mistralai/mistral-vibe 下载官方二进制；不读取也不修改你的 ~/.vibe 与系统钥匙串。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Mistral. Using the Vibe allowance through a third-party host may violate vendor terms and risk account restriction or suspension. It spawns vibe-acp subprocesses on the Hob host machine (one per conversation) and downloads the official binary from github.com/mistralai/mistral-vibe on first use; your ~/.vibe and the system keyring are neither read nor changed."
+      },
+      "permissions": ["network", "subprocess", "bun_runtime"],
+      "providerConfig": {
+        "mistral-vibe": {
+          "name": "Mistral Vibe",
+          "npm": "@ai-sdk/anthropic",
+          "models": {
+            "mistral-medium-3.5": {
+              "name": "Mistral Medium 3.5",
+              "limit": { "context": 262144, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "variants": { "none": {}, "high": {} }
+            },
+            "mistral-large-4-0": {
+              "name": "Mistral Large 4",
+              "limit": { "context": 1048576, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "variants": { "low": {}, "medium": {}, "high": {} }
+            }
+          }
+        }
+      },
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-mistral-vibe-auth",
+          "version": "0.1.12",
+          "integrity": "sha512-c5VZO9r4T/oHNI5jAJbS0KK0+pm+IV8OUH94crdtLJwtI9sRBQupvdpVtxdn3tydEWCdsOr8/vKDCZuZk1AyLA==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.12.tgz"
+        }
+      ]
+    }
+  }
+}
