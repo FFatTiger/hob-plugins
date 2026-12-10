@@ -1,0 +1,29 @@
+{
+  "name": "prisma",
+  "displayName": "Prisma",
+  "version": "1.0.0",
+  "description": "创建和管理 Prisma Postgres 数据库：建库、取连接串、管理 Schema 与迁移。使用 OAuth 登录 Prisma，不用手动申请密钥。",
+  "homepage": "https://www.prisma.io/docs/ai/tools/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Prisma",
+      "sourceUrl": "https://www.prisma.io/docs/ai/tools/mcp-server",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "建 Prisma Postgres 库、取连接串、管 Schema。",
+        "en": "Create Prisma Postgres databases, fetch connection strings and manage schemas."
+      },
+      "description": {
+        "zh": "新建 Prisma Postgres 数据库、取连接串、看和改 Schema、跑迁移，从零起一个库或接着改现有的都行。\n用 OAuth 登录 Prisma 账号，不用手动申请密钥。",
+        "en": "Create a Prisma Postgres database, grab its connection string, inspect and change the schema, and run migrations.\nSigns in with OAuth against Prisma, so no key has to be created by hand."
+      }
+    }
+  }
+}

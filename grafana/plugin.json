@@ -1,0 +1,29 @@
+{
+  "name": "grafana",
+  "displayName": "Grafana",
+  "version": "1.0.0",
+  "description": "查询 Grafana Cloud 里的 Prometheus 指标、Loki 日志、仪表盘与告警，排查可观测性问题。使用 OAuth 登录 Grafana，不用手动申请服务账号令牌。",
+  "homepage": "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Grafana Labs",
+      "sourceUrl": "https://github.com/grafana/mcp-grafana",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查 Prometheus、Loki 与仪表盘，OAuth 登录 Grafana Cloud。",
+        "en": "Query Prometheus, Loki and dashboards with Grafana Cloud OAuth sign-in."
+      },
+      "description": {
+        "zh": "跑 PromQL 和 LogQL 查指标与日志，搜仪表盘、看面板查询、找数据源，排查一条曲线为什么掉了。\n接的是 Grafana 官方托管的 MCP 服务，用 OAuth 登录你的 Grafana Cloud 账号；授权时按提示填一次 stack 地址，之后不用再填，也不用手动申请服务账号令牌。\n这个服务只对 Grafana Cloud 开放，自建 Grafana 要自己在机器上跑 grafana/mcp-grafana，不走这个插件。",
+        "en": "Run PromQL and LogQL for metrics and logs, search dashboards, read panel queries and list datasources to find why a graph dropped.\nConnects to Grafana's hosted MCP service and signs in with OAuth against your Grafana Cloud account; enter your stack URL once on the consent page the first time, and no service account token is needed.\nThe hosted service is Grafana Cloud only: for self-managed Grafana run grafana/mcp-grafana yourself instead of this plugin."
+      }
+    }
+  }
+}

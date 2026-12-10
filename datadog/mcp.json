@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datadog": {
+      "url": "https://mcp.${user_config.DD_SITE}/api/unstable/mcp-server/mcp",
+      "oauth": {}
+    }
+  }
+}
