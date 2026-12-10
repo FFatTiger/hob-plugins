@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "antv-chart": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 240,
+      "env": {
+        "HOB_ANTV_CHART_VIS_REQUEST_SERVER": "${user_config.VIS_REQUEST_SERVER}",
+        "HOB_ANTV_CHART_DISABLED_TOOLS": "${user_config.DISABLED_TOOLS}"
+      }
+    }
+  }
+}

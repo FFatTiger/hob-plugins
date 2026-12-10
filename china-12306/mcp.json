@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "china-12306": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 240
+    }
+  }
+}

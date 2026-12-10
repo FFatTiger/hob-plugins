@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "akshare-one": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 420
+    }
+  }
+}

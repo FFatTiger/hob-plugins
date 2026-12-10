@@ -1,0 +1,47 @@
+{
+  "name": "yuque",
+  "displayName": "语雀",
+  "version": "1.0.0",
+  "description": "Yuque (语雀) knowledge bases through the official open-source yuque-mcp server, run locally with a personal access token: search, read and write documents and repos. Node.js 20 or newer is required; npx downloads the pinned version 1.2.0 on first start. Set YUQUE_HOST for a self-hosted Yuque.",
+  "homepage": "https://github.com/yuque/yuque-mcp-server",
+  "userConfig": {
+    "YUQUE_TOKEN": {
+      "type": "string",
+      "title": "个人访问令牌",
+      "description": "语雀「个人设置 → 令牌」里创建，只交给本机运行的上游服务。",
+      "required": true,
+      "sensitive": true
+    },
+    "YUQUE_HOST": {
+      "type": "string",
+      "title": "服务地址",
+      "description": "默认 https://www.yuque.com；用私有部署时填你自己的地址，必须是 https:// 开头。",
+      "default": "https://www.yuque.com"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Yuque",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "语雀官方开源 MCP 本机运行：搜索、读取和编写知识库文档。",
+        "en": "Yuque's official open-source MCP, run locally: search, read and edit knowledge-base documents."
+      },
+      "description": {
+        "zh": "通过语雀官方的开源项目 yuque-mcp 接入语雀知识库，用个人访问令牌调用开放接口，可以搜索文档、读取正文、创建和更新文档、查看知识库与用户信息。\n本插件在本机运行这个开源 stdio 服务：首次启动由 npx 下载固定版本 1.2.0，并禁用安装脚本；不执行上游的 install/setup 子命令，不会改动你的编辑器配置。\n默认地址是语雀公有云 https://www.yuque.com；用私有部署的话把 YUQUE_HOST 改成自己的地址（必须 https）。",
+        "en": "Connects Yuque through the official open-source yuque-mcp server and a personal access token: search documents, read their content, create and update documents, list repos and users.\nThis plugin runs that stdio server locally: npx downloads the pinned 1.2.0 release on first start with install scripts disabled. It never runs the upstream install/setup subcommands, so your editor configuration is untouched.\nThe default host is Yuque's public cloud at https://www.yuque.com; for a self-hosted deployment set YUQUE_HOST to your own address (https only)."
+      },
+      "risk": {
+        "zh": "本插件在运行 Hob 的机器上用 npx 启动 yuque-mcp@1.2.0（MIT，GitHub yuque/yuque-mcp-server），需要本机 Node.js ≥ 20，首次启动会从 npm 下载依赖。个人访问令牌以环境变量交给这个本机子进程，助手能用令牌的全部权限读写你的知识库：包括新建、修改和删除文档，改动会同步到团队空间。请用权限合适的令牌，只授予可信助手。\n为降低供应链风险，npx 被禁用安装脚本（该包没有需要编译的原生模块）。",
+        "en": "This plugin starts yuque-mcp@1.2.0 (MIT, github.com/yuque/yuque-mcp-server) through npx on the machine running Hob. It needs Node.js 20 or newer and downloads dependencies from npm on first start. The personal access token is passed to that local child process, and assistants get everything the token allows on your knowledge bases, including creating, editing and deleting documents that other people can see. Use a token with the right scope and grant the plugin only to a trusted assistant.\nInstall scripts are disabled for npx to reduce supply-chain risk (this package has no native modules)."
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "aliyun-ops",
+  "displayName": "阿里云运维",
+  "version": "1.0.0",
+  "description": "Alibaba Cloud operations through the official open-source alibaba-cloud-ops-mcp-server: ECS, VPC, RDS, OSS and CloudMonitor APIs plus OOS automation, run locally with uv (Python 3.10+). In its default mode the upstream server also registers local tools that list directories and run shell commands on this machine (LOCAL_RunShellScript, LOCAL_ListDirectory, LOCAL_AnalyzeDeployStack) — grant it only to a trusted assistant.",
+  "homepage": "https://github.com/aliyun/alibaba-cloud-ops-mcp-server",
+  "userConfig": {
+    "ALIBABA_CLOUD_ACCESS_KEY_ID": {
+      "type": "string",
+      "title": "AccessKey ID",
+      "description": "建议用权限受限的 RAM 用户 AccessKey，而不是主账号。",
+      "required": true,
+      "sensitive": true
+    },
+    "ALIBABA_CLOUD_ACCESS_KEY_SECRET": {
+      "type": "string",
+      "title": "AccessKey Secret",
+      "description": "同一 RAM 用户的 AccessKey Secret，只交给本机运行的上游服务。",
+      "required": true,
+      "sensitive": true
+    },
+    "SERVICES": {
+      "type": "string",
+      "title": "启用的云服务",
+      "description": "逗号分隔的服务列表，例如 ecs,oos,rds,vpc,oss,cms。留空则只用上游内置的 ECS/VPC/RDS 通用接口。"
+    },
+    "ENV": {
+      "type": "string",
+      "title": "站点",
+      "description": "domestic 是国内站（默认），international 是国际站。",
+      "options": [
+        "domestic",
+        "international"
+      ],
+      "default": "domestic"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Alibaba Cloud",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "阿里云官方运维 MCP 本机运行：ECS、VPC、RDS、OSS、CMS 与 OOS 自动化，含本机 shell 工具。",
+        "en": "Alibaba Cloud's official ops MCP, run locally: ECS, VPC, RDS, OSS, CloudMonitor and OOS — plus local shell tools."
+      },
+      "description": {
+        "zh": "通过阿里云官方的开源项目 alibaba-cloud-ops-mcp-server 接管云上运维：查询与操作 ECS、VPC、RDS、OSS、云监控，用 OOS 做批量命令与部署编排。\n本插件用 uvx 在本机运行固定版本 0.9.27（uv 自动准备独立的 Python 环境），不装进你的全局 Python。上游启动时会从 api.aliyun.com 拉取 OpenAPI 元数据，网络访问不到这个地址时服务起不来，所以启动时限放宽到 300 秒。\n特别注意：上游默认模式除了云端 API，还会注册本机运维工具 LOCAL_ListDirectory、LOCAL_RunShellScript、LOCAL_AnalyzeDeployStack —— 它们能在运行 Hob 的这台机器上列目录、执行任意 shell 命令。本插件按上游默认启动，没有关闭这些工具，请只授予可信助手。",
+        "en": "Connects Alibaba Cloud operations through the official open-source alibaba-cloud-ops-mcp-server: inspect and change ECS, VPC, RDS, OSS and CloudMonitor resources, and use OOS for batch commands and deployments.\nThis plugin runs the pinned 0.9.27 release with uvx on your machine, so uv keeps its own Python environment instead of touching your global one. On startup the upstream server downloads OpenAPI metadata from api.aliyun.com; if that host is unreachable the server cannot start, which is why the start timeout is set to 300 seconds.\nImportant: in its default mode the upstream server registers local tools besides the cloud APIs — LOCAL_ListDirectory, LOCAL_RunShellScript and LOCAL_AnalyzeDeployStack — which can list directories and run arbitrary shell commands on the machine running Hob. This plugin starts it in that default mode and does not disable them, so grant it only to a trusted assistant."
+      },
+      "risk": {
+        "zh": "本插件用 uvx 在本机运行阿里云官方 alibaba-cloud-ops-mcp-server==0.9.27（Apache-2.0），需要本机安装 uv 和 Python ≥ 3.10，首次启动会下载依赖，并且会访问 api.aliyun.com 拉取 OpenAPI 元数据（连不上就起不来，每次启动都要拉）。AccessKey 以环境变量交给这个本机子进程，助手在你的阿里云账号权限范围内可以查询和变更资源：ECS 启停与改配、RDS、OSS 对象读写、OOS 运维编排都可能真的执行。\n高风险提示：上游默认注册 LOCAL_ListDirectory、LOCAL_RunShellScript、LOCAL_AnalyzeDeployStack，可以在运行 Hob 的机器上列目录并执行 shell 命令；请只把本插件授予可信助手，并使用只授予必需权限的 RAM 子账号 AccessKey（不要用主账号）。",
+        "en": "This plugin runs the official alibaba-cloud-ops-mcp-server==0.9.27 (Apache-2.0) through uvx on your machine. It needs uv and Python 3.10 or newer, downloads dependencies on first start, and fetches OpenAPI metadata from api.aliyun.com on every start — if that host is unreachable the server will not come up. The AccessKey is passed to that local child process, and assistants can read and change resources inside your Alibaba Cloud account: starting or resizing ECS instances, RDS, OSS objects and OOS automation all really happen.\nHigh risk: the upstream default registers LOCAL_ListDirectory, LOCAL_RunShellScript and LOCAL_AnalyzeDeployStack, which can list directories and run shell commands on the machine running Hob. Grant this plugin only to a trusted assistant, and use a RAM sub-account AccessKey limited to the permissions it needs — never the primary account."
+      }
+    }
+  }
+}

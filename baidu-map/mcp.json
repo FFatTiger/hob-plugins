@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "baidu-map": {
+      "url": "https://mcp.map.baidu.com/mcp?ak=${user_config.BAIDU_MAP_API_KEY}"
+    }
+  }
+}

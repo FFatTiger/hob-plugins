@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "amap": {
+      "url": "https://mcp.amap.com/mcp?key=${user_config.AMAP_API_KEY}"
+    }
+  }
+}

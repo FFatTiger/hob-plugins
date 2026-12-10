@@ -1,0 +1,31 @@
+{
+  "name": "flomo",
+  "displayName": "flomo 浮墨笔记",
+  "version": "1.0.0",
+  "description": "flomo (浮墨笔记) through flomo's hosted MCP service: write memos, read your tags and notes. Sign in with your flomo account in the browser; no app registration or API key needed.",
+  "homepage": "https://flomoapp.com",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "flomo",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "用 flomo 账号网页授权登录，让助手写 memo、查标签和笔记。",
+        "en": "Sign in with your flomo account so assistants can write memos and read your tags and notes."
+      },
+      "description": {
+        "zh": "接入 flomo 官方托管的 MCP 服务（https://flomoapp.com/mcp），走网页 OAuth 授权，不需要自建应用、也不需要填任何密钥。\n装好并登录后，助手可以新建 memo、浏览标签、按标签检索笔记；能看到的范围就是你这个账号本身的权限。",
+        "en": "Connects to flomo's hosted MCP service (https://flomoapp.com/mcp) with browser OAuth sign-in — no app registration and no keys to paste.\nOnce signed in, assistants can create memos, list your tags and search notes, within the permissions of your own flomo account."
+      },
+      "risk": {
+        "zh": "登录用的是 flomo 官方 OAuth，助手在你授权的范围内读写你的 memo 和标签：它写入的内容会直接进入你的 flomo 账号，批量写入或覆盖前请先确认。",
+        "en": "Sign-in uses flomo's own OAuth, and assistants read and write memos and tags within the scope you approve. Anything it writes goes straight into your flomo account, so review bulk edits before they happen."
+      }
+    }
+  }
+}

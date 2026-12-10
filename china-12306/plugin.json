@@ -1,0 +1,35 @@
+{
+  "name": "china-12306",
+  "displayName": "12306 火车票",
+  "version": "1.0.0",
+  "description": "Query China Railway (12306) real-time tickets, train schedules and transfers. Read-only: it cannot book or pay. Community project 12306-mcp 0.3.10 (MIT), run locally with npx; Node.js 20 or newer is required.",
+  "homepage": "https://github.com/Joooook/12306-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Joooook",
+      "categories": [
+        "other"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "查 12306 实时余票、车次和中转方案，只读查询，不能下单。",
+        "en": "Check 12306 real-time tickets, train schedules and transfers. Read-only, no booking."
+      },
+      "description": {
+        "zh": "查询中国铁路 12306 的实时信息：按日期和车站查余票、车次时刻、经停站与中转方案。只能查，不能下单、不能支付，也不需要登录 12306 账号。\n由社区项目 12306-mcp 0.3.10 提供，在本机用 npx 运行（首次启动下载固定版本，禁用安装脚本），需要 Node.js ≥ 20。\n这是只读工具：所有查询结果来自 12306 公开接口，可能因为接口变动、风控或频率限制而失败。",
+        "en": "Looks up real-time China Railway (12306) information: remaining tickets by date and station, train timetables, stops and transfer options. Read-only — it cannot book or pay, and needs no 12306 account.\nProvided by the community project 12306-mcp 0.3.10 and run locally with npx (pinned version, install scripts disabled); Node.js 20 or newer is required.\nEvery answer comes from 12306's public endpoints, so queries can fail when those endpoints change or rate-limit you."
+      },
+      "risk": {
+        "zh": "非 12306 官方服务：由个人开发者维护的 12306-mcp 0.3.10（MIT，GitHub Joooook/12306-mcp）提供，我们审过这个版本，不随上游自动升级。插件只做实时余票、车次和中转的只读查询，不能下单或支付。它在本机通过 npx 下载并运行（需要 Node.js ≥ 20，禁用安装脚本），查询直接访问 12306 公开接口，可能因接口变更、风控或频率限制失败，甚至被临时限制访问；查询的车站和日期会发给 12306。",
+        "en": "Not an official 12306 service: provided by the community project 12306-mcp 0.3.10 (MIT, github.com/Joooook/12306-mcp). We reviewed this exact version and it does not auto-upgrade. The plugin only does read-only ticket, timetable and transfer lookups; it cannot book or pay. It runs locally through npx (Node.js 20 or newer, install scripts disabled) and queries 12306's public endpoints directly, so lookups can fail — or get your IP throttled — when those endpoints change or rate-limit you. The stations and dates you query are sent to 12306."
+      },
+      "unofficial": true,
+      "reviewedVersion": "0.3.10",
+      "sourceUrl": "https://github.com/Joooook/12306-mcp"
+    }
+  }
+}

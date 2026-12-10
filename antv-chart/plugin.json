@@ -1,0 +1,45 @@
+{
+  "name": "antv-chart",
+  "displayName": "AntV 图表",
+  "version": "1.0.0",
+  "description": "Generate charts as images from tabular data with AntV's official mcp-server-chart, run locally. By default the chart spec is sent to antv-studio.alipay.com for rendering, so set VIS_REQUEST_SERVER to your own GPT-Vis render service when the data is sensitive. Node.js 20 or newer is required; npx downloads the pinned version 0.9.10 on first start.",
+  "homepage": "https://github.com/antvis/mcp-server-chart",
+  "userConfig": {
+    "VIS_REQUEST_SERVER": {
+      "type": "string",
+      "title": "私有渲染服务地址",
+      "description": "可选。默认用 AntV 公共渲染服务；填自己的 GPT-Vis 服务地址（http:// 或 https://）可以让图表数据不出内网。"
+    },
+    "DISABLED_TOOLS": {
+      "type": "string",
+      "title": "禁用的工具",
+      "description": "可选。逗号分隔的工具名，例如 generate_line_chart,generate_bar_chart；留空则全部启用。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "AntV",
+      "categories": [
+        "design",
+        "data"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "AntV 官方图表 MCP 本机运行：把数据画成折线、柱状、饼图等图片。",
+        "en": "AntV's official chart MCP, run locally: turn data into line, bar, pie and other chart images."
+      },
+      "description": {
+        "zh": "通过蚂蚁 AntV 官方的开源项目 mcp-server-chart 用自然语言出图：折线、柱状、饼图、散点、地图等 20 多种图表，返回渲染好的图片链接。\n本插件在本机运行固定版本 0.9.10（首次启动由 npx 下载，禁用安装脚本），需要本机 Node.js ≥ 20。\n注意：默认的渲染服务是 antv-studio.alipay.com，图表结构和数据会被发到那里换回图片；处理敏感业务数据时请自建 GPT-Vis 渲染服务，并把地址填到 VIS_REQUEST_SERVER。",
+        "en": "Uses AntV's official open-source mcp-server-chart to draw charts from natural-language data: line, bar, pie, scatter, map and more than twenty other types, returned as rendered image links.\nThis plugin runs the pinned 0.9.10 release locally (npx downloads it on first start with install scripts disabled) and needs Node.js 20 or newer.\nNote: the default render service is antv-studio.alipay.com, which receives the chart spec and data to return an image. For sensitive business data, run your own GPT-Vis render service and put its URL in VIS_REQUEST_SERVER."
+      },
+      "risk": {
+        "zh": "本插件在运行 Hob 的机器上用 npx 启动 @antv/mcp-server-chart@0.9.10（MIT，GitHub antvis/mcp-server-chart），需要本机 Node.js ≥ 20。\n数据披露：默认会把图表结构数据（标题、坐标轴、你给的数值）发送到 AntV 的在线渲染服务 antv-studio.alipay.com 才能生成图片，返回的图片也托管在那边。处理敏感业务数据时请配置私有 VIS_REQUEST_SERVER，否则这些数据会离开本机。",
+        "en": "This plugin starts @antv/mcp-server-chart@0.9.10 (MIT, github.com/antvis/mcp-server-chart) through npx on the machine running Hob and needs Node.js 20 or newer.\nData disclosure: by default the chart spec (titles, axes and the numbers you provide) is sent to AntV's hosted render service antv-studio.alipay.com to produce the image, which is hosted there too. For sensitive business data, configure a private VIS_REQUEST_SERVER, otherwise that data leaves your machine."
+      }
+    }
+  }
+}

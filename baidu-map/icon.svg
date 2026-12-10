@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Baidu Maps">
+  <rect width="64" height="64" rx="14" fill="#2932e1"/>
+  <path d="M14 22.5 26 16l12 6.5L50 16v25.5L38 48l-12-6.5L14 48V22.5Z" fill="#fff"/>
+  <path d="M26 16v25.5M38 22.5V48" stroke="#2932e1" stroke-width="2.2" opacity="0.45"/>
+  <circle cx="32" cy="30" r="5.4" fill="#e8453c"/>
+  <circle cx="32" cy="30" r="2" fill="#fff"/>
+</svg>
