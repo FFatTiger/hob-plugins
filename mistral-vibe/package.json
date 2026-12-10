@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-mistral-vibe",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-mistral-vibe-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.12.tgz"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-litellm",
+      "dependencies": {
+        "magpie-provider-litellm": "0.1.5",
+      },
+    },
+  },
+  "packages": {
+    "magpie-provider-litellm": ["magpie-provider-litellm@0.1.5", "", { "dependencies": { "zod": "4.6.7" } }, "sha512-72er8bA1leoYtNTtskhVXSvTI1+N2OE1+Ac9y0qvXZp1o9vBngpLqDt5VeQ6YPx2rb5/Wm/AZ3w19Dq5780i8A=="],
+
+    "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+  }
+}

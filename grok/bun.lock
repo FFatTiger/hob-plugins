@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-grok",
+      "dependencies": {
+        "@magpie-community/opencode-grok-auth": "0.2.16",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-grok-auth": ["@magpie-community/opencode-grok-auth@0.2.16", "", {}, "sha512-R5m6l3kdn0TTWiyA3Ri7eVeE4nOud8AZmpPXUtrVXCcU5GyJu9f65uzOZXpZ/3/ttSjQj5Zme+vl+R0+86Mi5Q=="],
+  }
+}

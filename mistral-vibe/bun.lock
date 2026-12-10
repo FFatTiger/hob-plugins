@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-mistral-vibe",
+      "dependencies": {
+        "@magpie-community/opencode-mistral-vibe-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.12.tgz",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-mistral-vibe-auth": ["@magpie-community/opencode-mistral-vibe-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.12.tgz", {}, "sha512-c5VZO9r4T/oHNI5jAJbS0KK0+pm+IV8OUH94crdtLJwtI9sRBQupvdpVtxdn3tydEWCdsOr8/vKDCZuZk1AyLA=="],
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-bedrock-sso",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "magpie-aws-bedrock-sso": "0.4.0"
+  }
+}

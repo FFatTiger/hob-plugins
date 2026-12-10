@@ -1,0 +1,304 @@
+{
+  "name": "poe",
+  "displayName": "Poe",
+  "version": "1.0.0",
+  "description": "用 Poe 账号（浏览器 OAuth 或 API Key）在一个订阅里使用 Claude、GPT、Gemini、Grok、DeepSeek 等模型。",
+  "homepage": "https://github.com/poe-platform/poe-code/tree/main/packages/opencode-poe-auth",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "poe-platform",
+      "sourceUrl": "https://github.com/poe-platform/poe-code",
+      "categories": ["providers"],
+      "reviewedVersion": "0.0.4",
+      "summary": {
+        "zh": "Poe 官方 OAuth 登录插件：一个 Poe 账号使用 Claude、GPT、Gemini 等模型。",
+        "en": "Poe's official OAuth sign-in plugin: one Poe account for Claude, GPT, Gemini, and more."
+      },
+      "description": {
+        "zh": "由 Poe 官方仓库（poe-platform/poe-code）维护的 OpenCode 登录插件。两种登录方式：「Login with Poe (browser)」在浏览器完成 Poe OAuth（远程使用 Hob 时把浏览器最终停住的回调地址粘贴回来即可），或手动填写在 poe.com/api 创建的 API Key。模型清单由 Hob 按 Poe 公开模型目录预置，经 api.poe.com 的 OpenAI 兼容接口调用。",
+        "en": "The sign-in plugin maintained in Poe's official repository (poe-platform/poe-code). Sign in with the browser (Poe OAuth; paste the final loopback callback address when Hob runs on a remote host) or enter an API key created at poe.com/api. The model list is preset by Hob from Poe's public model catalog, and requests go to api.poe.com's OpenAI-compatible endpoint."
+      },
+      "risk": {
+        "zh": "上游包由 Poe 官方维护，但在 Hob 中由第三方宿主运行：OAuth 登录会在运行 Hob 的机器上短暂监听 127.0.0.1 随机端口，并调用系统命令尝试在本机打开浏览器；API Key 与令牌保存在 Hob 的本机凭据库。模型按 Poe 的计算点数计费，预置的模型清单可能随 Poe 目录变化而过期。",
+        "en": "The upstream package is maintained by Poe, but in Hob it runs inside a third-party host: the OAuth sign-in briefly listens on a random 127.0.0.1 port on the Hob host and calls the system command to open a browser there; API keys and tokens are stored in Hob's local secret store. Models are billed in Poe compute points, and the preset model list may go stale as Poe's catalog changes."
+      },
+      "permissions": ["network", "subprocess", "bun_runtime"],
+      "providerConfig": {
+        "poe": {
+          "name": "Poe",
+          "npm": "@ai-sdk/openai-compatible",
+          "api": "https://api.poe.com/v1",
+          "models": {
+            "assistant": {
+              "name": "Assistant (Poe 自动路由)",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 400000, "output": 128000 },
+              "modalities": { "input": ["text", "image", "video"], "output": ["text"] },
+              "reasoning": true,
+              "variants": {
+                "none": { "reasoningEffort": "none" },
+                "low": { "reasoningEffort": "low" },
+                "medium": { "reasoningEffort": "medium" },
+                "high": { "reasoningEffort": "high" },
+                "xhigh": { "reasoningEffort": "xhigh" },
+                "max": { "reasoningEffort": "max" }
+              }
+            },
+            "claude-opus-4.8": {
+              "name": "Claude Opus 4.8",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "claude-opus-4.7": {
+              "name": "Claude Opus 4.7",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "claude-opus-4.6": {
+              "name": "Claude Opus 4.6",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 983040, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "claude-sonnet-5.5": {
+              "name": "Claude Sonnet 5.5",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "claude-sonnet-4.6": {
+              "name": "Claude Sonnet 4.6",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 983040, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "claude-haiku-5.5": {
+              "name": "Claude Haiku 5.5",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "gpt-5.4": {
+              "name": "GPT-5.4",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1050000, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "gpt-5.4-pro": {
+              "name": "GPT-5.4 Pro",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1050000, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "gpt-5.4-mini": {
+              "name": "GPT-5.4 Mini",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 400000, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "gpt-5.4-nano": {
+              "name": "GPT-5.4 Nano",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 400000, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "gpt-5.3-codex": {
+              "name": "GPT-5.3 Codex",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 400000, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "gpt-5.2": {
+              "name": "GPT-5.2",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 400000, "output": 128000 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "gemini-3.1-pro": {
+              "name": "Gemini 3.1 Pro",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 65536 },
+              "modalities": { "input": ["text", "image", "video", "audio"], "output": ["text"] }
+            },
+            "gemini-3.5-flash": {
+              "name": "Gemini 3.5 Flash",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 65536 },
+              "modalities": { "input": ["text", "image", "video"], "output": ["text"] }
+            },
+            "gemini-3.5-flash-lite": {
+              "name": "Gemini 3.5 Flash Lite",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 32768 },
+              "modalities": { "input": ["text", "image", "video", "audio"], "output": ["text"] }
+            },
+            "gemini-3-flash": {
+              "name": "Gemini 3 Flash",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 65536 },
+              "modalities": { "input": ["text", "image", "video", "audio"], "output": ["text"] }
+            },
+            "gemini-3.8-flash": {
+              "name": "Gemini 3.8 Flash",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 32768 },
+              "modalities": { "input": ["text", "image", "video", "audio"], "output": ["text"] }
+            },
+            "grok-4.7": {
+              "name": "Grok 4.7",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 500000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "grok-4.6": {
+              "name": "Grok 4.6",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 500000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "grok-4.3": {
+              "name": "Grok 4.3",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "deepseek-v4-pro": {
+              "name": "DeepSeek V4 Pro",
+              "tool_call": true,
+              "attachment": false,
+              "limit": { "context": 1048576, "output": 32768 },
+              "modalities": { "input": ["text"], "output": ["text"] }
+            },
+            "deepseek-v4-flash": {
+              "name": "DeepSeek V4 Flash",
+              "tool_call": true,
+              "attachment": false,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text"], "output": ["text"] }
+            },
+            "glm-5.3": {
+              "name": "GLM-5.3",
+              "tool_call": true,
+              "attachment": false,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text"], "output": ["text"] }
+            },
+            "glm-5.3-fast": {
+              "name": "GLM-5.3 Fast",
+              "tool_call": true,
+              "attachment": false,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text"], "output": ["text"] }
+            },
+            "kimi-k3.1-pro": {
+              "name": "Kimi K3.1 Pro",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"} }
+            },
+            "kimi-k3": {
+              "name": "Kimi K3",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"} }
+            },
+            "minimax-m3": {
+              "name": "MiniMax M3",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 512000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "mistral-large-4": {
+              "name": "Mistral Large 4",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 524288, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "none": {"reasoningEffort": "none"}, "high": {"reasoningEffort": "high"} }
+            },
+            "qwen4-max": {
+              "name": "Qwen4 Max",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1000000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"} }
+            },
+            "qwen3.8-max-0902": {
+              "name": "Qwen3.8 Max",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 991000, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] }
+            },
+            "muse-spark-1-1": {
+              "name": "Muse Spark 1.1",
+              "tool_call": true,
+              "attachment": true,
+              "limit": { "context": 1048576, "output": 32768 },
+              "modalities": { "input": ["text", "image"], "output": ["text"] },
+              "reasoning": true,
+              "variants": { "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"} }
+            }
+          }
+        }
+      },
+      "providers": [
+        {
+          "package": "opencode-poe-auth",
+          "version": "0.0.4",
+          "integrity": "sha512-aQOX7l40MJ5nmCKgQR5On+zoif5uYbJc+apedoMblRowXNOrBX0tedOsm6Q/3LhB1/5RxRy7RVes2g+bzi8pwA=="
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "workbuddy",
+  "displayName": "WorkBuddy",
+  "version": "1.0.0",
+  "description": "接入腾讯 WorkBuddy 国内版与国际版的 CodeBuddy 套餐，支持浏览器登录、复用桌面端登录或 API Key，同时覆盖 OpenAI 兼容与 Anthropic 协议并可查看额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/workbuddy",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/workbuddy",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.2.65",
+      "summary": {
+        "zh": "接入腾讯 WorkBuddy 国内版与国际版套餐，浏览器登录或 API Key，可查额度。",
+        "en": "Connect Tencent WorkBuddy China and international plans with browser sign-in or an API key, with quota views."
+      },
+      "description": {
+        "zh": "一个插件提供两个供应商：WorkBuddy 国内版（copilot.tencent.com，CodeBuddy 套餐）与 WorkBuddy AI 国际版（workbuddy.ai）。登录方式：账号浏览器登录（服务端轮询，无需粘贴）、复用运行 Hob 机器上 WorkBuddy 桌面端的登录、或在 WorkBuddy 个人中心创建的 API Key。按套餐动态发现模型，同时支持 OpenAI 兼容与 Anthropic 协议，并显示积分额度与免费模型的每日窗口。",
+        "en": "One plugin with two providers: WorkBuddy, the China build (copilot.tencent.com, CodeBuddy plan), and WorkBuddy AI, the international build (workbuddy.ai). Sign in with the account in the browser (server polling, nothing to paste), reuse the WorkBuddy desktop app's sign-in on the Hob host machine, or use an API key from the WorkBuddy profile page. Models are discovered per plan over both OpenAI-compatible and Anthropic protocols, with credits and the free model's daily window."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与腾讯无关。通过第三方宿主使用套餐可能违反厂商条款并导致账号受限或封禁（上游 README 记录了从其他外部工具调用后被封号的案例）。选择「桌面端的登录」会读取运行 Hob 机器上 WorkBuddy 桌面端的登录文件（只读，不修改）。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Tencent. Using a plan through a third-party host may violate vendor terms and risk account restriction or suspension (the upstream README notes an account banned after use from an external harness). The desktop sign-in option reads the WorkBuddy desktop app's sign-in file on the Hob host machine (read-only, never changed)."
+      },
+      "permissions": ["network", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-workbuddy-auth",
+          "version": "0.2.65",
+          "integrity": "sha512-Y+d+Yje+IWls183Oq7Nz0wOrLf6El35twTZpdCRkYfoWOoXRzHT7KjaSdKMQFE5MpZog93wIGtxIe+AEZmCjew=="
+        }
+      ]
+    }
+  }
+}

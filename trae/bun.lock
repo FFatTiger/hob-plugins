@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-trae",
+      "dependencies": {
+        "@magpie-community/opencode-trae-auth": "0.2.68",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-trae-auth": ["@magpie-community/opencode-trae-auth@0.2.68", "", {}, "sha512-nMz4l23tEOpUHrnZ+7Dd8BhoLddMSnzwIb0xukjnlQ4BWMqqIr31bzkuWaZPQ0ZPFoQ3UxUCRLeZo0QsvadCpg=="],
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-cursor",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-cursor-auth": "0.2.81"
+  }
+}

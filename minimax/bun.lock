@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-minimax",
+      "dependencies": {
+        "@magpie-community/opencode-minimax-auth": "0.2.18",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-minimax-auth": ["@magpie-community/opencode-minimax-auth@0.2.18", "", {}, "sha512-JYRm5pnpD7QUp0mj+pPdlaYpI3x8GJWGQsCPL/gRNaB0OPXHJYJIvYCcmfVeG0Vh7YWmzWFFgFasdXCZ9zKVLA=="],
+  }
+}

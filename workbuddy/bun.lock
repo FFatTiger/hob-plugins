@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-workbuddy",
+      "dependencies": {
+        "@magpie-community/opencode-workbuddy-auth": "0.2.65",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-workbuddy-auth": ["@magpie-community/opencode-workbuddy-auth@0.2.65", "", {}, "sha512-Y+d+Yje+IWls183Oq7Nz0wOrLf6El35twTZpdCRkYfoWOoXRzHT7KjaSdKMQFE5MpZog93wIGtxIe+AEZmCjew=="],
+  }
+}

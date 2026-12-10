@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-qwen-cli-auth",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "opencode-qwen-cli-auth": "3.1.2"
+  }
+}

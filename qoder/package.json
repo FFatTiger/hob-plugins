@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-qoder",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-qoder-auth": "0.2.94"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "kiro",
+  "displayName": "Kiro",
+  "version": "1.0.0",
+  "description": "接入 AWS Kiro 订阅（Free / Pro / Pro+ / Power），支持浏览器登录（Google、GitHub、AWS Builder ID、IAM Identity Center）、复用 Kiro CLI / IDE 登录或 API Key，可查额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/kiro",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/kiro",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.55",
+      "summary": {
+        "zh": "接入 AWS Kiro 订阅，浏览器登录、复用 Kiro CLI / IDE 登录或 API Key，可查额度。",
+        "en": "Connect an AWS Kiro subscription with browser sign-in, Kiro CLI or IDE sign-in reuse, or an API key, with quota views."
+      },
+      "description": {
+        "zh": "通过 Kiro 的 Anthropic Messages 与 OpenAI 兼容接口使用 Kiro Free / Pro / Pro+ / Power 订阅模型。登录方式：浏览器登录（支持 Google、GitHub、AWS Builder ID 与 IAM Identity Center 企业 Start URL，远程使用 Hob 时 Builder ID 流程可粘贴回调地址）、复用运行 Hob 机器上 Kiro CLI 或 Kiro IDE 的现有登录、或填写 Kiro API Key（ksk_…）。登录后按账号发现模型，并显示额度与重置时间。",
+        "en": "Use Kiro Free, Pro, Pro+, and Power subscription models through Kiro's Anthropic Messages and OpenAI-compatible endpoints. Sign in with the browser (Google, GitHub, AWS Builder ID, or an IAM Identity Center Start URL; the Builder ID flow accepts a pasted callback when Hob runs remotely), reuse the existing Kiro CLI or Kiro IDE sign-in on the Hob host machine, or enter a Kiro API key (ksk_…). Models, usage, and reset times are read per account."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Amazon 无关。通过第三方宿主使用订阅可能违反厂商条款并导致账号受限或封禁。选择「Kiro CLI 或 IDE 的登录」会读取运行 Hob 机器上的本机凭据（kiro-cli 的 data.sqlite3 与 ~/.aws/sso/cache），并在续期时启动 kiro-cli 子进程；浏览器登录会在运行 Hob 的机器上短暂监听 127.0.0.1 随机端口接收回调。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Amazon. Using a subscription through a third-party host may violate vendor terms and risk account restriction or suspension. The Kiro CLI or IDE sign-in option reads local credentials on the Hob host machine (kiro-cli's data.sqlite3 and ~/.aws/sso/cache) and runs the kiro-cli subprocess to renew them; browser sign-in briefly listens on a random 127.0.0.1 port on the Hob host."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-kiro-auth",
+          "version": "0.1.55",
+          "integrity": "sha512-1MLthOoyLPUFLj14TUMkdvWKctRoxWAo8NhRmpq4Wz24D9vklgFnSrib3QKd0xyR3zSZnMnK8e9g0vMn52vbPg=="
+        }
+      ]
+    }
+  }
+}

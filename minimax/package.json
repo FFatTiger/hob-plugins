@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-minimax",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-minimax-auth": "0.2.18"
+  }
+}

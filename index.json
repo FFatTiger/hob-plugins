@@ -725,6 +725,126 @@
         "plugin.json",
         "test/launcher.test.mjs"
       ]
+    },
+    {
+      "id": "bedrock-sso",
+      "path": "bedrock-sso",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "cursor",
+      "path": "cursor",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "grok",
+      "path": "grok",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "kiro",
+      "path": "kiro",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "litellm",
+      "path": "litellm",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "minimax",
+      "path": "minimax",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "mistral-vibe",
+      "path": "mistral-vibe",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "poe",
+      "path": "poe",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "qoder",
+      "path": "qoder",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "qwen-cli-auth",
+      "path": "qwen-cli-auth",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "trae",
+      "path": "trae",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "workbuddy",
+      "path": "workbuddy",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [

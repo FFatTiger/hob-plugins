@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-poe",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "opencode-poe-auth": "0.0.4"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "litellm",
+  "displayName": "LiteLLM",
+  "version": "1.0.0",
+  "description": "接入自托管的 LiteLLM Proxy（Base URL + Virtual Key），按 Key 权限动态发现模型并按原协议（Anthropic / OpenAI / 兼容）转发，可看预算。",
+  "homepage": "https://github.com/et84121/magpie-provider-litellm",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "et84121",
+      "sourceUrl": "https://github.com/et84121/magpie-provider-litellm",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.5",
+      "summary": {
+        "zh": "接入自托管 LiteLLM Proxy，Virtual Key 登录，动态发现模型。",
+        "en": "Connect a self-hosted LiteLLM proxy with a virtual key and dynamic model discovery."
+      },
+      "description": {
+        "zh": "连接你自己部署的 LiteLLM Proxy：填写 Base URL（留空为本机 http://127.0.0.1:4000）与 Virtual Key。模型一律通过代理的 /model/info 与 /v1/models 按这把 Key 的权限动态发现，不预置固定模型；请求按每个模型原本的协议（Anthropic Messages、OpenAI Chat / Responses、OpenAI 兼容）转发。用量页读取代理的预算与剩余额度。",
+        "en": "Connect a LiteLLM proxy you host yourself: enter its base URL (blank means http://127.0.0.1:4000 on this machine) and a virtual key. Models are always discovered dynamically from the proxy's /model/info and /v1/models for that key's permissions, with no preset list; requests are forwarded over each model's own protocol (Anthropic Messages, OpenAI Chat or Responses, OpenAI-compatible). The usage view reads the proxy's budgets and remaining limits."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 LiteLLM（BerriAI）无关。请求会发往你填写的 LiteLLM 地址：非本机地址请使用 https，否则 API Key 会明文传输。不预置模型清单，可用模型以你的代理实际返回为准。",
+        "en": "Unofficial community-maintained plugin, not affiliated with LiteLLM (BerriAI). Requests go to the LiteLLM URL you enter: use https for anything other than localhost, or the API key is sent in plain text. No model list is preset; available models are whatever your proxy returns."
+      },
+      "permissions": ["network", "bun_runtime"],
+      "providers": [
+        {
+          "package": "magpie-provider-litellm",
+          "version": "0.1.5",
+          "integrity": "sha512-72er8bA1leoYtNTtskhVXSvTI1+N2OE1+Ac9y0qvXZp1o9vBngpLqDt5VeQ6YPx2rb5/Wm/AZ3w19Dq5780i8A=="
+        }
+      ]
+    }
+  }
+}

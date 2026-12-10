@@ -1,0 +1,37 @@
+{
+  "name": "trae",
+  "displayName": "Trae",
+  "version": "1.0.0",
+  "description": "接入字节跳动 Trae 国内版（trae.cn）与国际版（trae.ai）账号，浏览器登录后使用其模型（含免费层），支持企业账号并可查看额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/trae",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/trae",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.2.68",
+      "summary": {
+        "zh": "接入 Trae 国内版与国际版账号，浏览器登录，含免费层与企业账号。",
+        "en": "Sign in to Trae CN and Trae Global accounts in the browser, including the free tier and enterprise seats."
+      },
+      "description": {
+        "zh": "一个插件提供两个供应商：Trae CN（trae.cn）与 Trae Global（trae.ai），各自使用本站点的 Trae 账号登录，方式与 Trae IDE 相同；免费层同样可用，企业（SaaS / SSO）席位有单独的登录入口。浏览器完成授权后回调到本机端口，远程使用 Hob 时把浏览器最终停住的地址粘贴回来即可。登录后按账号动态发现模型并显示额度。",
+        "en": "One plugin with two providers: Trae CN (trae.cn) and Trae Global (trae.ai), each signing in with its own Trae account the way the IDE does; the free tier works and enterprise (SaaS / SSO) seats have their own sign-in. The browser calls back to a local port; when Hob runs on a remote host, paste the address the browser ends on. Models and usage are read per account."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与字节跳动无关；协议来自对开源中转项目的分析，上游标注为实验性。通过第三方宿主使用账号可能违反厂商条款并导致账号受限或封禁。登录时会在运行 Hob 的机器上监听一个 127.0.0.1 随机端口接收浏览器回调；每日签到会读取本机 Trae CN 客户端的登录信息以沿用其设备标识，不使用其令牌。",
+        "en": "Unofficial community-maintained plugin, not affiliated with ByteDance; its protocol was worked out from open-source relays and upstream labels it experimental. Using an account through a third-party host may violate vendor terms and risk account restriction or suspension. Sign-in listens on a random 127.0.0.1 port on the Hob host for the browser callback; the daily check-in reads the local Trae CN client's sign-in record to reuse its device id, never its token."
+      },
+      "permissions": ["network", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-trae-auth",
+          "version": "0.2.68",
+          "integrity": "sha512-nMz4l23tEOpUHrnZ+7Dd8BhoLddMSnzwIb0xukjnlQ4BWMqqIr31bzkuWaZPQ0ZPFoQ3UxUCRLeZo0QsvadCpg=="
+        }
+      ]
+    }
+  }
+}

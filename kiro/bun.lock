@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-kiro",
+      "dependencies": {
+        "@magpie-community/opencode-kiro-auth": "0.1.55",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-kiro-auth": ["@magpie-community/opencode-kiro-auth@0.1.55", "", {}, "sha512-1MLthOoyLPUFLj14TUMkdvWKctRoxWAo8NhRmpq4Wz24D9vklgFnSrib3QKd0xyR3zSZnMnK8e9g0vMn52vbPg=="],
+  }
+}
