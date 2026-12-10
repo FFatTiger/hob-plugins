@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@magpie-community/opencode-zcode-auth": "0.1.69"
+    "@magpie-community/opencode-zcode-auth": "0.1.80"
   }
 }

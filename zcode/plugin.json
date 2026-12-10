@@ -1,8 +1,8 @@
 {
   "name": "zcode",
   "displayName": "ZCode (GLM 编程套餐)",
-  "version": "1.0.1",
-  "description": "接入 Z.ai 与智谱（BigModel）GLM 编程套餐、团队席位及 ZCode Start Plan，支持网页登录、API 密钥和额度窗口。",
+  "version": "1.0.2",
+  "description": "接入 Z.ai（含国内站）、智谱（BigModel）GLM 编程套餐、团队席位及 ZCode Start Plan，支持网页登录、API 密钥和额度窗口。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/zcode",
   "extensions": {
     "com.hob.plugins": {
@@ -11,25 +11,25 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/zcode",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.69",
+      "reviewedVersion": "0.1.80",
       "summary": {
-        "zh": "接入 Z.ai / 智谱 GLM 编程套餐与团队席位，支持网页登录与额度查询。",
-        "en": "Connect Z.ai and BigModel GLM Coding Plan, team seats, and Start Plan with web sign-in and quota windows."
+        "zh": "接入 Z.ai（含国内站）/ 智谱 GLM 编程套餐与团队席位，支持网页登录与额度查询。",
+        "en": "Connect Z.ai (including Z.ai China), BigModel GLM Coding Plan, team seats, and Start Plan with web sign-in and quota windows."
       },
       "description": {
-        "zh": "接入 Z.ai 和智谱 BigModel 的 GLM Coding Plan、团队席位及免费 Start Plan。支持网页服务端轮询登录、本机 ZCode 客户端登录复用和 API 密钥登录，可查看额度窗口。",
-        "en": "Connect Z.ai and BigModel GLM Coding Plan, team seats, and free Start Plan. Supports web polling OAuth, local ZCode app sign-in reuse, API keys, and quota windows."
+        "zh": "接入 Z.ai、Z.ai 国内站和智谱 BigModel 的 GLM Coding Plan、团队席位及免费 Start Plan。支持网页服务端轮询登录、本机 ZCode 客户端登录复用和 API 密钥登录，可查看额度窗口。网站不给复制密钥时按 ZCode 4.0 的做法改用短期项目访问令牌。",
+        "en": "Connect Z.ai, Z.ai China and BigModel GLM Coding Plan, team seats, and free Start Plan. Supports web polling OAuth, local ZCode app sign-in reuse, API keys, and quota windows; when the site withholds a key secret, a short-lived project access token is used as ZCode 4.0 does."
       },
       "risk": {
-        "zh": "非官方社区维护插件。非官方接入可能导致账号被厂商限制或封禁；选择复用 ZCode 客户端登录时会读取运行 Hob 机器上的本机凭据文件。",
-        "en": "Unofficial community-maintained plugin. Unofficial access may lead to account limits or suspension; using the local ZCode app sign-in option reads local credentials on the Hob host machine."
+        "zh": "非官方社区维护插件。非官方接入可能导致账号被厂商限制或封禁；选择复用 ZCode 客户端登录时会读取运行 Hob 机器上的本机凭据文件，ZCode 3.18 起还会在添加该登录时读一次系统钥匙串里的凭据加密密钥。",
+        "en": "Unofficial community-maintained plugin. Unofficial access may lead to account limits or suspension; using the local ZCode app sign-in option reads local credentials on the Hob host machine, and from ZCode 3.18 it also reads the credential encryption key from the system keychain once when that sign-in is added."
       },
       "permissions": ["network", "local_credentials", "bun_runtime"],
       "providers": [
         {
           "package": "@magpie-community/opencode-zcode-auth",
-          "version": "0.1.69",
-          "integrity": "sha512-AkAhufoQVtjEp6YakIas1yf4MK0n6LK0/FyjYkMmE95hUYCME2NmkPGkI9LJ6Pksx9Y7BMQy+TDyBIBgO8zgpw=="
+          "version": "0.1.80",
+          "integrity": "sha512-g9mSQSmz0sF7QQM3CsSGFMweGEip2/sGj3igU/Eb0dV81lMzV5OMB+8F/vpgbodPhKNRQvcYTWSqcrC+BcN+iA=="
         }
       ]
     }
