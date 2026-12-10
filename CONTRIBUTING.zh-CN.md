@@ -36,6 +36,7 @@
   - `publisher`：发布者或维护者名称。
   - `sourceUrl`：上游源码仓库地址（社区/供应商插件必填）。
   - `categories`：从以下标准分类中选填一个或多个：`providers`、`communication`、`productivity`、`development`、`data`、`search`、`design`、`media`、`finance`、`home`、`other`。
+  - `keepAlive`：设为 `true` 表示这个插件不能休眠（比如它在进程内存里保存会话里给过的授权）。这类插件始终常驻，界面上不给用户「闲置休眠」的选项；没写的插件用户可以自己选。
   - `profiles`：可选 `{ "title": "…" }`，用于支持多账号/多套配置的插件（通过 `${hob.profiles}` 读取；不可与 OAuth 或单个 `${user_config.*}` 混用）。
   - `permissions`：如实声明插件所需权限：
     - `network` — 发起外网请求
@@ -73,6 +74,12 @@
 - `${hob.plugin_root}` — 已安装插件目录
 - `${hob.plugin_data}` — 插件持久数据目录
 - `${hob.profiles}` — 多套配置（声明 `profiles` 时使用）
+
+每个服务还可以写：
+- `timeout`：每次工具调用最多等几秒，默认 `15`。
+- `startTimeout`：本地服务启动到完成 MCP 握手最多等几秒，默认 `120`；不算在 `timeout` 里。启动时要登录、解锁或下载依赖的插件不用为此把 `timeout` 调大。
+
+本地插件默认常驻：Hob 启动、插件装好、改完配置时就把它拉起来。用户可以在插件详情页把它改成闲置时休眠。
 
 参考现有示例：[`github/`](github/)、[`cloudflare/`](cloudflare/)、[`email/`](email/)、[`bitwarden/`](bitwarden/)。
 

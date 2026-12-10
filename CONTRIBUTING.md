@@ -36,6 +36,7 @@ Required and commonly used fields:
   - `publisher`: Organization or maintainer name.
   - `sourceUrl`: Upstream source repository URL (required for community/provider plugins).
   - `categories`: One or more standard slugs from: `providers`, `communication`, `productivity`, `development`, `data`, `search`, `design`, `media`, `finance`, `home`, `other`.
+  - `keepAlive`: `true` means the plugin must not sleep (for example, it keeps grants from the session in process memory). Such plugins always stay running and users are not offered "Sleep when idle"; for other plugins users choose.
   - `profiles`: Optional `{ "title": "…" }` for plugins that support multiple accounts/profiles (referenced via `${hob.profiles}`; cannot be combined with OAuth or individual `${user_config.*}` references).
   - `permissions`: Declare capabilities used by the plugin from:
     - `network` — outbound network requests
@@ -73,6 +74,12 @@ Available template variables:
 - `${hob.plugin_root}` — installed plugin directory
 - `${hob.plugin_data}` — persistent data directory for this plugin
 - `${hob.profiles}` — multi-profile configuration (when `profiles` is declared)
+
+Each server can also set:
+- `timeout`: seconds to wait for each tool call, default `15`.
+- `startTimeout`: seconds to wait for a local server to start and finish the MCP handshake, default `120`; not counted against `timeout`. Plugins that log in, unlock or install dependencies on start do not need a larger `timeout` for that.
+
+Local plugins stay running by default: Hob starts them when it boots, when the plugin is installed and after its settings change. Users can switch a plugin to sleep when idle on its detail page.
 
 See [`github/`](github/), [`cloudflare/`](cloudflare/), [`email/`](email/), and [`bitwarden/`](bitwarden/) for working examples.
 
