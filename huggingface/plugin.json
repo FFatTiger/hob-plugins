@@ -1,0 +1,29 @@
+{
+  "name": "huggingface",
+  "displayName": "Hugging Face",
+  "version": "1.0.0",
+  "description": "查 Hugging Face Hub 上的模型、数据集与文档，也能看仓库文件。使用 OAuth 登录 Hugging Face 账号后解锁全部工具，不登录只有少量基础工具且可能被限速。",
+  "homepage": "https://github.com/huggingface/hf-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Hugging Face",
+      "sourceUrl": "https://github.com/huggingface/hf-mcp-server",
+      "categories": [
+        "development",
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Hugging Face 模型、数据集与文档检索，OAuth 登录。",
+        "en": "Search Hugging Face models, datasets and docs with OAuth sign-in."
+      },
+      "description": {
+        "zh": "找模型和数据集：搜 Hub 上的模型、数据集与 Spaces，看仓库详情、文件列表和 README，查 Hugging Face 官方文档。挑模型、比数据集或者确认某个库怎么用都能少翻几个网页。\n用 OAuth 登录 Hugging Face 账号后解锁全部工具；不登录只能用一小部分基础工具，而且会被限速。调用推理类工具可能消耗你自己的额度。",
+        "en": "Find models and datasets: search models, datasets and Spaces on the Hub, read repository details, file listings and READMEs, and look up Hugging Face documentation, so choosing a model or checking how a library works takes fewer tabs.\nSigning in with OAuth against Hugging Face unlocks the full toolset; without signing in only a few basic tools work and they are rate limited. Inference-style tools may spend your own quota."
+      }
+    }
+  }
+}

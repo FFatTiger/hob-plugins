@@ -1,0 +1,29 @@
+{
+  "name": "appwrite",
+  "displayName": "Appwrite",
+  "version": "1.0.0",
+  "description": "查询和操作 Appwrite 项目：用户与团队、数据库与文档、存储桶与文件、函数与站点。使用 OAuth 登录 Appwrite 账号，按项目授权，不用手动申请 API Key。",
+  "homepage": "https://appwrite.io/docs/tooling/ai/mcp-servers",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Appwrite",
+      "sourceUrl": "https://appwrite.io/docs/tooling/ai/mcp-servers",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Appwrite 项目的数据库、用户、存储与函数，OAuth 登录。",
+        "en": "Appwrite projects, databases, users, storage and functions with OAuth sign-in."
+      },
+      "description": {
+        "zh": "在对话里查和改 Appwrite 项目：列用户与团队、看数据库表与文档、读写存储里的文件、查函数与站点部署和执行日志。工具按需检索，服务先只暴露少量入口，用到哪个能力再去查，不占上下文。\n用 OAuth 登录 Appwrite 账号，权限跟着账号和你授权的项目走，不用手动申请 API Key。写操作改的是项目里的真实数据，删除类调用会先问过你。",
+        "en": "Read and change Appwrite projects from the chat: list users and teams, inspect database tables and documents, work with storage files, and check function and site deployments and their execution logs. Tools are looked up on demand, so the server exposes only a few entry points and pulls in the capability it needs without eating context.\nSigns in with OAuth against your Appwrite account, scoped to the projects you grant, so no API key has to be created by hand. Writes change real project data, and destructive calls are confirmed first."
+      }
+    }
+  }
+}

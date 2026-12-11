@@ -1,0 +1,29 @@
+{
+  "name": "honeycomb",
+  "displayName": "Honeycomb",
+  "version": "1.0.0",
+  "description": "查 Honeycomb 里的遥测数据：跑查询看聚合结果、拿单条 trace 的完整 span、看 SLO 与触发器、读 Board，定位一次线上抖动。使用 OAuth 登录 Honeycomb 账号。",
+  "homepage": "https://docs.honeycomb.io/integrations/mcp/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Honeycomb",
+      "sourceUrl": "https://docs.honeycomb.io/integrations/mcp/",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Honeycomb 查询、trace 与故障定位，OAuth 登录。",
+        "en": "Honeycomb queries, traces and production investigation with OAuth sign-in."
+      },
+      "description": {
+        "zh": "按服务、环境和属性去查 Honeycomb 的数据：跑查询看聚合、按条件取单条 trace 的全部 span、看 SLO 与触发器状态、读已有 Board 和查询历史，把一次延迟抖动追到具体调用。\n用 OAuth 登录 Honeycomb 账号，只能看到你有权限的数据集。多数工具只读；建 Board、触发器、SLO 需要对应权限，改动会影响别人的告警，助手执行前会先确认。",
+        "en": "Query Honeycomb by service, environment and attribute: run aggregations, fetch every span of a single trace, check SLOs and triggers, read existing boards and query history, and trace a latency spike to the call that caused it.\nSigns in with OAuth against Honeycomb, and only datasets you can read are visible. Most tools are read-only; creating boards, triggers or SLOs needs the matching scope and changes someone's alerting, so the assistant confirms first."
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "flyio": {
+      "url": "https://mcp.fly.io",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

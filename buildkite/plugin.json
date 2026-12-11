@@ -1,0 +1,28 @@
+{
+  "name": "buildkite",
+  "displayName": "Buildkite",
+  "version": "1.0.0",
+  "description": "看 Buildkite 流水线与构建、读作业日志和测试结果、定位失败原因；有写权限时还能重试作业、触发构建。使用 OAuth 登录 Buildkite 账号。",
+  "homepage": "https://buildkite.com/docs/apis/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Buildkite",
+      "sourceUrl": "https://github.com/buildkite/buildkite-mcp-server",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Buildkite 流水线、构建、日志与失败排查，OAuth 登录。",
+        "en": "Buildkite pipelines, builds, logs and failure triage with OAuth sign-in."
+      },
+      "description": {
+        "zh": "跟一条构建看下去：列流水线和最近的构建、读作业日志与注解、拿测试结果、把一次失败追到具体作业和命令，也能等一条还在跑的构建结束再汇总。\n用 OAuth 登录 Buildkite 账号。给写权限时能重试作业或触发构建，这些操作会真的跑流水线、可能带上部署，助手执行前会先确认。",
+        "en": "Follow a build: list pipelines and recent builds, read job logs and annotations, pull test results, trace a failure to the job and command that caused it, or wait for a running build and summarize it.\nSigns in with OAuth against Buildkite. With write access the assistant can retry jobs or start builds; those actually run pipelines and may deploy, so it confirms before doing so."
+      }
+    }
+  }
+}

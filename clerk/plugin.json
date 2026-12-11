@@ -1,0 +1,28 @@
+{
+  "name": "clerk",
+  "displayName": "Clerk",
+  "version": "1.0.0",
+  "description": "管理 Clerk 工作区：应用与实例配置、用户与会话、组织与成员、域名和日志，也能取 SDK 代码片段。使用 OAuth 登录 Clerk 账号，授权范围跟着你的角色走。",
+  "homepage": "https://clerk.com/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Clerk",
+      "sourceUrl": "https://github.com/clerk/cursor-plugin",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Clerk 应用、实例配置、用户与组织管理，OAuth 登录。",
+        "en": "Manage Clerk applications, instance config, users and organizations with OAuth."
+      },
+      "description": {
+        "zh": "把 Clerk 的后台搬进对话：看有哪些应用和实例、读改实例配置、查用户与会话、管组织与成员、检查域名 DNS 状态和日志，写登录注册代码时直接取 SDK 片段。\n用 OAuth 登录 Clerk 账号，能做什么跟着你的角色和授权范围走，不用手动建 Secret Key。改实例配置和用户数据会立刻作用于线上的登录体验。",
+        "en": "Work with the Clerk workspace from the chat: list applications and instances, read and change instance configuration, look up users and sessions, manage organizations and members, check domain DNS status and logs, and pull SDK snippets while writing auth code.\nSigns in with OAuth against Clerk; what the assistant can do follows your role and the granted scopes, so no secret key has to be created by hand. Config and user changes take effect on the live sign-in experience immediately."
+      }
+    }
+  }
+}

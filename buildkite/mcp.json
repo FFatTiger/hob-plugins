@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "buildkite": {
+      "url": "https://mcp.buildkite.com/mcp",
+      "oauth": {},
+      "timeout": 90
+    }
+  }
+}

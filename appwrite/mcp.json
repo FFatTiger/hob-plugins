@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "appwrite": {
+      "url": "https://mcp.appwrite.io",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

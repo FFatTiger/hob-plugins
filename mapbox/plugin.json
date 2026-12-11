@@ -1,0 +1,29 @@
+{
+  "name": "mapbox",
+  "displayName": "Mapbox",
+  "version": "1.0.0",
+  "description": "调 Mapbox 的地理能力：地址与 POI 搜索、反向地理编码、驾车与步行路线、等时圈、静态地图，也能读账号下的样式与 token。使用 OAuth 登录 Mapbox 账号。",
+  "homepage": "https://docs.mapbox.com/api/guides/mcp-server/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Mapbox",
+      "sourceUrl": "https://github.com/mapbox/mcp-server",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "地理编码、路线、等时圈与静态地图，OAuth 登录。",
+        "en": "Geocoding, directions, isochrones and static maps with OAuth sign-in."
+      },
+      "description": {
+        "zh": "做与位置有关的活：把地址转成坐标、按关键字搜地点、算两地之间的驾车或步行路线、画等时圈、生成静态地图图片，也能列出账号下的样式和 token。\n用 OAuth 登录 Mapbox 账号，不用手动贴 Access Token。调用算你账号的 Mapbox 用量，地图渲染多的时候留意配额。",
+        "en": "Work with location data: turn addresses into coordinates, search places by keyword, compute driving or walking directions, draw isochrones, render static map images, and list styles and tokens on the account.\nSigns in with OAuth against Mapbox, so no access token has to be pasted. Calls count against your Mapbox usage, so watch the quota when rendering many maps."
+      }
+    }
+  }
+}

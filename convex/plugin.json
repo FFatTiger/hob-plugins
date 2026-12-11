@@ -1,0 +1,28 @@
+{
+  "name": "convex",
+  "displayName": "Convex",
+  "version": "1.0.0",
+  "description": "用 Convex 搭后端时的官方指南：新建项目选哪个模板、已有项目怎么接、schema 与函数怎么设计、索引与实时查询怎么扩容。走 Convex 官方远程服务，免登录。",
+  "homepage": "https://docs.convex.dev/ai/convex-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Convex",
+      "sourceUrl": "https://github.com/get-convex/convex-agent-plugins",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Convex 项目脚手架、后端设计指南与扩容建议，免登录。",
+        "en": "Convex scaffolding, backend design guides and scaling advice with no sign-in."
+      },
+      "description": {
+        "zh": "开工前先拿 Convex 官方的做法：新项目用哪个模板和脚手架命令、往已有项目里加 Convex 时按框架走哪套步骤、schema 和函数怎么划、索引和实时查询上了量级怎么扩容，还有一份排查 runbook。\n连 Convex 官方远程服务，不用配置就能用。它给的是指南和命令，实际部署还是走你本机的 Convex CLI。",
+        "en": "Start from Convex's own recipes: which template and scaffold command a new app should use, how to add Convex to an existing project per framework, how to split schema and functions, how to scale indexes and reactive queries, plus a runbook for debugging.\nUses Convex's official remote server and needs no configuration. It returns guides and commands; real deploys still go through the Convex CLI on your machine."
+      }
+    }
+  }
+}

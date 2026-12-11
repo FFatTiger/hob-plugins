@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "huggingface": {
+      "url": "https://huggingface.co/mcp?login",
+      "oauth": {}
+    }
+  }
+}

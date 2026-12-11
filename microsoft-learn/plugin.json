@@ -1,0 +1,29 @@
+{
+  "name": "microsoft-learn",
+  "displayName": "Microsoft Learn",
+  "version": "1.0.0",
+  "description": "查 Microsoft Learn 上的官方文档与代码示例：Azure、.NET、TypeScript、Windows 等产品怎么配、怎么用。微软官方公开服务，免登录。",
+  "homepage": "https://learn.microsoft.com/en-us/training/support/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Microsoft",
+      "sourceUrl": "https://github.com/microsoftdocs/mcp",
+      "categories": [
+        "development",
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "微软官方文档与代码示例检索，免登录。",
+        "en": "Search official Microsoft documentation and code samples with no sign-in."
+      },
+      "description": {
+        "zh": "问微软技术栈的问题时查原文：搜 Azure、.NET、TypeScript、Windows、Power Platform 等产品的官方文档并取回正文，或者在文档和示例库里找可直接抄用的代码片段，结果都带原文链接。\n微软官方公开服务，不需要账号和密钥，装好就能用。只覆盖微软自家技术栈。",
+        "en": "For Microsoft stack questions, read the source: search official docs for Azure, .NET, TypeScript, Windows, Power Platform and more, fetch page content, or find code samples that can be pasted as-is; results link back to the original pages.\nMicrosoft's official public server: no account or key, works right after install. It only covers Microsoft's own technologies."
+      }
+    }
+  }
+}
