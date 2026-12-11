@@ -1,0 +1,38 @@
+{
+  "name": "warp",
+  "displayName": "Warp",
+  "version": "1.0.0",
+  "description": "用 Warp 终端 AI 的请求额度使用 Warp 的模型，复用 Warp 应用登录或填写 Refresh Token，登录后获取账号模型，可看额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/warp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/warp",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.2",
+      "summary": {
+        "zh": "用 Warp 终端 AI 的请求额度使用 Warp 的模型，复用 Warp 应用登录或填写 Refresh Token，可看额度。",
+        "en": "Use Warp's models on the Warp terminal's AI request allowance, via the Warp app's sign-in or a refresh token, with the allowance shown."
+      },
+      "description": {
+        "zh": "接入 Warp（warp.dev）的智能体模式，用的是 Warp 应用自己的登录。两种登录方式：「Use the Warp app's sign-in」读取运行 Hob 机器上 Warp 终端的登录：macOS 读钥匙串，Linux 读 Secret Service 或 Warp 的加密磁盘文件，Windows 读应用的 DPAPI 凭据文件，只读不改；「Warp refresh token」在输入框里粘贴 Warp 账号的 refresh_token，适合没装应用或读不到系统凭据库的机器。登录后模型清单来自账号（auto 路由与各模型家族的档位变体，约一百多个），拿不到时用内置的少量条目。请求通过 HTTP/2 发往 app.warp.dev，由插件在 Chat Completions 与 Warp 的智能体协议之间转换，支持流式、思考内容、工具调用和最后一条消息里的图片；每轮请求都是一轮新的 Warp 对话，历史作为文字记录随请求发送。账号卡片显示请求额度的使用情况与重置时间。",
+        "en": "Connect Warp's agent mode (warp.dev) through the Warp app's own sign-in. Two sign-ins: \"Use the Warp app's sign-in\" reads the Warp terminal's sign-in on the Hob host machine — the Keychain on macOS, Secret Service or Warp's encrypted disk file on Linux, the app's DPAPI credential file on Windows — read only; \"Warp refresh token\" takes a Warp account's refresh_token in a prompt, for machines without the app or without an accessible system credential store. After sign-in the model list comes from the account (the auto routers and every model family's effort variants, around a hundred or more) and falls back to a few bundled entries. Requests go to app.warp.dev over HTTP/2, converted by the plugin between Chat Completions and Warp's agent protocol, with streaming, reasoning, tool calls and images in the last user message; every request is a fresh Warp conversation with the history sent as a text transcript. The account card shows the request allowance used and when it resets."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Warp 无关。它使用 Warp 智能体模式的非公开协议，可能违反厂商条款并导致限流或封号。复用 Warp 应用登录会读取运行 Hob 机器上系统凭据库里 Warp 的登录：macOS 通过 /usr/bin/security 读钥匙串（系统可能弹窗要求允许访问），Linux 通过 secret-tool 命令或 Warp 的加密磁盘文件，Windows 通过 PowerShell 解密；只读不改。令牌通过 Google 的 securetoken 接口续期，刷新令牌轮换后新令牌保存到 Hob 的本机凭据库，不会写回 Warp。Warp 自己的终端工具（shell、文件编辑等）不会被调用，只调用 Hob 侧声明的工具。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Warp. It speaks Warp's agent-mode protocol, which is not a published API, and may violate vendor terms and risk throttling or suspension. Reusing the Warp app's sign-in reads Warp's credentials from the system credential store on the Hob host machine: the Keychain through /usr/bin/security on macOS (the system may ask to allow access), the secret-tool command or Warp's encrypted disk file on Linux, and PowerShell decryption on Windows; read only. Tokens are renewed through Google's securetoken endpoint, and a rotated refresh token is saved to Hob's local secret store, never written back to Warp. Warp's own terminal tools (shell, file edits and the rest) are never run; only the tools declared on the Hob side are called."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-warp-auth",
+          "version": "0.1.2",
+          "integrity": "sha512-gMRsLMI3jjHmoAa6+jbHVntPKAZhQt5hNEKJsmZBXyOW/MyWgGzrJWtI+pDq6WiWYabJMAKDCdBDW6QGQO6HHg==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-warp-auth-0.1.2.tgz"
+        }
+      ]
+    }
+  }
+}
