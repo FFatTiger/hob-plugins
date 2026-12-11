@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-gcp-ai",
+      "dependencies": {
+        "@magpie-community/opencode-gcp-ai-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-gcp-ai-auth-0.2.8.tgz",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-gcp-ai-auth": ["@magpie-community/opencode-gcp-ai-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-gcp-ai-auth-0.2.8.tgz", {}, "sha512-wdDvd73bv2k7O9o6foPlkOnJPTpe91bdkLWkAjeSlnLVLsAxuEq/U8r6Kk/RoXDvc7sVRnPx0Q9srVZB64QKeQ=="],
+  }
+}
