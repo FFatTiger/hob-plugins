@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-factory",
+      "dependencies": {
+        "@magpie-community/opencode-factory-auth": "0.1.67",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-factory-auth": ["@magpie-community/opencode-factory-auth@0.1.67", "", {}, "sha512-WDhKZfTdxrEDYS95/Neo0MpLK5HkN8C5hfqw8KqEXTSyztRHotwwznVvYTzLxG6VREnIR40JNXZhj73MvTZ00Q=="],
+  }
+}

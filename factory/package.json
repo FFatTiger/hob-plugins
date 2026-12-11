@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-factory",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-factory-auth": "0.1.67"
+  }
+}
