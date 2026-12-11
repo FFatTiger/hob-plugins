@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-aws-quick",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "magpie-aws-quick": "0.1.20"
+  }
+}

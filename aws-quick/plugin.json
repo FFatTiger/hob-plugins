@@ -1,0 +1,50 @@
+{
+  "name": "aws-quick",
+  "displayName": "Amazon Quick",
+  "version": "1.0.0",
+  "description": "用你自己的 Amazon Quick 账号使用 Quick 的 fast / balanced / smart / advanced 四档模型，浏览器 OAuth 登录或复用 Quick 桌面端登录态，可看额度。",
+  "homepage": "https://github.com/httpdone/magpie-aws-quick",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "httpdone",
+      "sourceUrl": "https://github.com/httpdone/magpie-aws-quick",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.20",
+      "summary": {
+        "zh": "通过 Amazon Quick 账号使用 Quick 的四档模型，浏览器 OAuth 登录或复用桌面端登录态。",
+        "en": "Use Amazon Quick's fast, balanced, smart and advanced tiers on your own account, with browser OAuth or the desktop app's sign-in."
+      },
+      "description": {
+        "zh": "接入你自己的 Amazon Quick（AWS Quick）账号。三种登录方式：「账号登录」在浏览器完成 Amazon 登录，回调地址是运行 Hob 的机器上的 127.0.0.1；「复制登录地址」把登录链接复制到别的浏览器，登录后把地址栏的完整地址粘贴回来，远程使用 Hob 时也能完成；「本地凭据」复用运行 Hob 机器上 Amazon Quick 桌面端的登录状态。模型是 Quick 的四档智能体模式 fast / balanced / smart / advanced，具体模型由 Quick 服务端决定；工具调用通过文本约定桥接，较大的图片会上传到账号的 Quick 云端会话空间。账号卡片显示套餐与智能体时长额度。",
+        "en": "Connect your own Amazon Quick (AWS Quick) account. Three sign-ins: \"Browser sign-in\" finishes an Amazon login in a browser, with the callback on 127.0.0.1 of the machine running Hob; \"Copy sign-in link\" takes the link to another browser and pastes back the final address, which also works when Hob runs remotely; \"Local credentials\" reuses the Amazon Quick desktop app's sign-in on the Hob host machine. Models are Quick's four agent tiers, fast, balanced, smart and advanced, with the concrete model chosen by Quick; tool calls ride on a text convention and larger images are uploaded to the account's Quick cloud session. The account card shows the plan and the agent-time allowance."
+      },
+      "risk": {
+        "zh": "第三方社区研究性插件，与 Amazon / AWS 无关。它使用 Quick 桌面客户端的同一条非公开协议，可能违反 AWS 条款并随时失效；请只用自己的账号，并遵守适用于你账号的 AWS 条款。「本地凭据」会读取运行 Hob 机器上 Quick 桌面端的登录状态（Windows 读系统凭据管理器，刷新令牌后会写回；macOS / Linux 会启动桌面端自带的 quickwork-agent 子进程），「账号登录」会把 OAuth 令牌和刷新令牌存到本机 ~/.config/magpie-aws-quick/oauth-sessions.json（权限 0600），对话线程标识（不含消息内容）存到同目录的 thread-sessions.json。每条消息帧上限 64 KB，过长的系统提示、工具定义和历史会被自动裁剪。",
+        "en": "Third-party community research plugin, not affiliated with Amazon or AWS. It speaks the Quick desktop client's unpublished protocol, which may breach AWS terms and can break at any time; use only your own account and follow the AWS terms that apply to it. \"Local credentials\" reads the Quick desktop app's sign-in on the Hob host machine (the system credential store on Windows, written back after a refresh; the app's bundled quickwork-agent is started as a subprocess on macOS and Linux), and \"Browser sign-in\" stores OAuth and refresh tokens in ~/.config/magpie-aws-quick/oauth-sessions.json (mode 0600), with thread identifiers (no message content) in thread-sessions.json in the same folder. Each message frame is capped at 64 KB, so long system prompts, tool definitions and history are trimmed automatically."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providerConfig": {
+        "aws-quick": {
+          "name": "AWS Quick",
+          "npm": "@ai-sdk/openai-compatible",
+          "api": "https://quick.aws.com/magpie-aws-quick/v1",
+          "models": {
+            "fast": { "name": "Quick Fast", "limit": { "context": 1000000, "output": 64000 }, "tool_call": true, "reasoning": true, "attachment": true },
+            "balanced": { "name": "Quick Balanced", "limit": { "context": 1000000, "output": 64000 }, "tool_call": true, "reasoning": true, "attachment": true },
+            "smart": { "name": "Quick Smart", "limit": { "context": 1000000, "output": 64000 }, "tool_call": true, "reasoning": true, "attachment": true },
+            "advanced": { "name": "Quick Advanced", "limit": { "context": 1000000, "output": 64000 }, "tool_call": true, "reasoning": true, "attachment": true }
+          }
+        }
+      },
+      "providers": [
+        {
+          "package": "magpie-aws-quick",
+          "version": "0.1.20",
+          "integrity": "sha512-yjToxwVMQydB5vjJYFO7cxR+Mt0TXh0l7hTVxDsPZfZvdHU1fPMkTprugKIAzScxW4ntcah/2maLCcRjepCzUA=="
+        }
+      ]
+    }
+  }
+}
