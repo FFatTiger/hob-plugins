@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "convex": {
+      "url": "https://mcp.convex.dev/mcp",
+      "oauth": {}
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "mintlify",
+  "displayName": "Mintlify",
+  "version": "1.0.0",
+  "description": "改 Mintlify 文档站：读页面内容、写 MDX、调导航与 docs.json、开 PR、发布，也能看部署与成员设置。使用 OAuth 登录 Mintlify 账号。",
+  "homepage": "https://www.mintlify.com/docs/ai/model-context-protocol",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Mintlify",
+      "sourceUrl": "https://www.mintlify.com/docs/ai/model-context-protocol",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Mintlify 文档站的页面、导航与发布，OAuth 登录。",
+        "en": "Edit, restructure and publish Mintlify docs sites with OAuth sign-in."
+      },
+      "description": {
+        "zh": "把文档站的活交给助手：读页面和文件、改 MDX 内容、调导航结构、动 docs.json 配置、开 PR 并发布，也能查部署状态和成员设置。一个连接可以切换到你名下的多个项目。\n用 OAuth 登录 Mintlify 账号。写操作落到真实项目：改默认分支是未发布变更，其他分支走拉取请求；项目设置类改动立即生效，助手执行前会先确认。",
+        "en": "Hand docs work to the assistant: read pages and files, edit MDX, restructure navigation, change docs.json, open pull requests and publish, plus check deployment status and member settings. One connection can switch between several projects you belong to.\nSigns in with OAuth against Mintlify. Writes hit the real project: edits on the default branch are unpublished changes, other branches go through pull requests, and project settings changes apply immediately, so the assistant confirms first."
+      }
+    }
+  }
+}

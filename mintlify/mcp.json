@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mintlify": {
+      "url": "https://mcp.mintlify.com",
+      "oauth": {},
+      "timeout": 30
+    }
+  }
+}

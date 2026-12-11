@@ -1,0 +1,28 @@
+{
+  "name": "expo",
+  "displayName": "Expo",
+  "version": "1.0.0",
+  "description": "做 React Native 应用时查 Expo SDK 文档、触发并跟踪 EAS 构建、看更新与崩溃数据、排查工作流失败。使用 OAuth 登录 Expo 账号。",
+  "homepage": "https://docs.expo.dev/eas/ai/mcp/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Expo",
+      "sourceUrl": "https://github.com/expo/skills",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Expo SDK 文档、EAS 构建与更新、崩溃排查，OAuth 登录。",
+        "en": "Expo SDK docs, EAS builds and updates, and crash triage with OAuth sign-in."
+      },
+      "description": {
+        "zh": "写 React Native 时把 Expo 官方资料拉进来：按当前 SDK 版本查 API 和配置、起 EAS 构建并跟进度、看更新与崩溃数据、排查工作流为什么失败，不用凭记忆猜版本差异。\n用 OAuth 登录 Expo 账号。构建和发布更新会花 EAS 额度，助手执行前会先确认；模拟器截图这类能力要在本机跑 Expo 开发服务器。",
+        "en": "Bring Expo's own material into React Native work: look up APIs and config for the SDK version in use, start EAS builds and follow them, read update and crash data, and diagnose failing workflows instead of guessing how versions differ.\nSigns in with OAuth against Expo. Builds and update publishing consume EAS quota, so the assistant confirms first; simulator screenshots need an Expo dev server running on the machine."
+      }
+    }
+  }
+}

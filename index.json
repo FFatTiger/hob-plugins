@@ -891,6 +891,150 @@
         "mcp.json",
         "plugin.json"
       ]
+    },
+    {
+      "id": "appwrite",
+      "path": "appwrite",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "atlassian-forge",
+      "path": "atlassian-forge",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "aws-knowledge",
+      "path": "aws-knowledge",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "buildkite",
+      "path": "buildkite",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "circleci",
+      "path": "circleci",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "clerk",
+      "path": "clerk",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "convex",
+      "path": "convex",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "digitalocean",
+      "path": "digitalocean",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "expo",
+      "path": "expo",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "flyio",
+      "path": "flyio",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "google-dev-knowledge",
+      "path": "google-dev-knowledge",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "honeycomb",
+      "path": "honeycomb",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "huggingface",
+      "path": "huggingface",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "mapbox",
+      "path": "mapbox",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "microsoft-learn",
+      "path": "microsoft-learn",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "mintlify",
+      "path": "mintlify",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [

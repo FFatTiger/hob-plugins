@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "expo": {
+      "url": "https://mcp.expo.dev/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

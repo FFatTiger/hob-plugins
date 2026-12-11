@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "honeycomb": {
+      "url": "https://mcp.honeycomb.io/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

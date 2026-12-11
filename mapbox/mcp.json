@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mapbox": {
+      "url": "https://mcp.mapbox.com/mcp",
+      "oauth": {},
+      "timeout": 30
+    }
+  }
+}

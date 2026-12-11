@@ -1,0 +1,29 @@
+{
+  "name": "aws-knowledge",
+  "displayName": "AWS Knowledge",
+  "version": "1.0.0",
+  "description": "查 AWS 官方文档、代码示例与区域可用性：某个功能在哪些区域能用、服务怎么配、最佳实践。走 AWS 官方公开服务，免登录，不碰你的云资源。",
+  "homepage": "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Amazon Web Services",
+      "sourceUrl": "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server",
+      "categories": [
+        "development",
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "AWS 文档、代码示例与区域可用性查询，免登录。",
+        "en": "Search AWS documentation, code samples and regional availability with no sign-in."
+      },
+      "description": {
+        "zh": "查 AWS 官方资料：服务怎么配、某个功能在哪些区域可用、最佳实践和限制，回答里带文档链接；也能按主题取回官方的技能说明，按里面的步骤做事。\n连 AWS 官方公开服务，不需要 AWS 账号、Access Key 或任何密钥，只用你自己的账号去调云资源这件事它不做。",
+        "en": "Look up official AWS material: how a service is configured, which regions support a feature, best practices and quotas, with links back to the docs; it can also return AWS's own task guidance for a topic.\nUses AWS's official public server: no AWS account, access key or any secret is needed, and it does not call AWS APIs on your account."
+      }
+    }
+  }
+}

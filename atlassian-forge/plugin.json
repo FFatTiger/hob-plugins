@@ -1,0 +1,28 @@
+{
+  "name": "atlassian-forge",
+  "displayName": "Atlassian Forge",
+  "version": "1.0.0",
+  "description": "写 Atlassian Forge 应用时的官方资料：manifest 写法、模块与扩展点、UI Kit 组件、REST API 需要的 scope、报错排查与设计 token。走 Atlassian 官方公开服务，免登录。",
+  "homepage": "https://developer.atlassian.com/platform/forge/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Atlassian",
+      "sourceUrl": "https://developer.atlassian.com/platform/forge/",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Forge 应用的 manifest、模块、UI Kit 组件与 API scope 查询，免登录。",
+        "en": "Look up Forge manifests, modules, UI Kit components and API scopes with no sign-in."
+      },
+      "description": {
+        "zh": "写 Atlassian Forge 应用要查的东西都在这：manifest.yml 每个段和属性怎么写、有哪些模块和扩展点、UI Kit 组件有哪些属性、调某个 REST API 要哪些 scope、拿到 4xx 时怎么定位，还有 Forge UI 的设计 token 和 API 的 OpenAPI 原文。\n连 Atlassian 官方公开服务，不需要账号、不需要密钥，装好就能查。它只给文档和规格，不会改你的 Jira 或 Confluence 数据。",
+        "en": "Everything needed while writing an Atlassian Forge app: how each manifest.yml section and property works, which modules and extension points exist, the props of UI Kit components, which scopes a REST call needs, how to diagnose a 4xx, plus Forge UI design tokens and raw OpenAPI specs.\nUses Atlassian's official public server: no account, no key, works right after install. It only returns documentation and specs and never touches your Jira or Confluence data."
+      }
+    }
+  }
+}

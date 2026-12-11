@@ -1,0 +1,38 @@
+{
+  "name": "google-dev-knowledge",
+  "displayName": "Google Developer Knowledge",
+  "version": "1.0.0",
+  "description": "检索 Google 官方开发文档：Firebase、Google Cloud、Android、Maps Platform 等，搜索片段、取整篇 Markdown 或直接要一份带引用的回答。需要在插件页填 Google Cloud API Key。",
+  "homepage": "https://developers.google.com/knowledge/mcp",
+  "userConfig": {
+    "GOOGLE_API_KEY": {
+      "type": "string",
+      "title": "Google API Key",
+      "description": "在 Google Cloud 项目里开启 Developer Knowledge API 后创建的 API Key，用在 X-Goog-Api-Key 请求头里。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Google",
+      "sourceUrl": "https://developers.google.com/knowledge/mcp",
+      "categories": [
+        "development",
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "Google 官方开发文档检索与问答，需要 API Key。",
+        "en": "Search and query official Google developer documentation; needs an API key."
+      },
+      "description": {
+        "zh": "问 Google 技术栈的问题时查官方文档而不是靠记忆：搜到相关文档和片段、按名字取整篇 Markdown 原文，或者直接要一份基于文档语料的结构化回答，带引用。\n需要自己准备 Google Cloud API Key：在项目里开启 Developer Knowledge API 后创建，填进插件页即可，Key 只存在本机、放在请求头里发出去。用量算在你自己的配额上。",
+        "en": "For Google stack questions, read the official docs instead of guessing: search for relevant documents and excerpts, fetch a whole document as Markdown by name, or ask for a structured answer grounded in the documentation corpus with references.\nYou bring a Google Cloud API key: enable the Developer Knowledge API in a project, create a key and paste it on the plugin page. The key stays on this machine and is sent in a request header, and usage counts against your own quota."
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "atlassian-forge": {
+      "url": "https://mcp.atlassian.com/v1/forge/mcp"
+    }
+  }
+}

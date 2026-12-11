@@ -1,0 +1,28 @@
+{
+  "name": "circleci",
+  "displayName": "CircleCI",
+  "version": "1.0.0",
+  "description": "看 CircleCI 的流水线运行、工作流与作业，读作业日志和测试结果、下载构建产物，也可以重跑或取消工作流。使用 OAuth 登录 CircleCI 账号。",
+  "homepage": "https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "CircleCI",
+      "sourceUrl": "https://github.com/CircleCI-Public/cursor-plugin",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "CircleCI 运行状态、作业日志、测试结果与重跑，OAuth 登录。",
+        "en": "CircleCI runs, job logs, test results and reruns with OAuth sign-in."
+      },
+      "description": {
+        "zh": "查 CircleCI 上发生了什么：列项目和流水线运行、看工作流与作业详情、读作业日志和每步退出码、取测试结果和构建产物，把一次回归追到某个提交。\n用 OAuth 登录 CircleCI 账号。重跑和取消工作流会改变流水线状态，重跑可能触发部署，助手执行前会先确认。",
+        "en": "See what happened on CircleCI: list projects and pipeline runs, inspect workflows and jobs, read job logs with per-step exit codes, fetch test results and artifacts, and trace a regression back to a commit.\nSigns in with OAuth against CircleCI. Rerunning or cancelling a workflow changes pipeline state and a rerun may deploy, so the assistant confirms first."
+      }
+    }
+  }
+}

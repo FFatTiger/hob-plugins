@@ -1,0 +1,28 @@
+{
+  "name": "digitalocean",
+  "displayName": "DigitalOcean",
+  "version": "1.0.0",
+  "description": "管 DigitalOcean 上的资源：Droplet、Kubernetes 集群、App Platform 应用、托管数据库与函数。使用 OAuth 登录 DigitalOcean 账号，不用手动申请 Personal Access Token。",
+  "homepage": "https://docs.digitalocean.com/reference/mcp/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "DigitalOcean",
+      "sourceUrl": "https://github.com/digitalocean/agent-plugins",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "DigitalOcean 的 Droplet、Kubernetes、App Platform 与数据库，OAuth 登录。",
+        "en": "DigitalOcean Droplets, Kubernetes, App Platform and databases with OAuth sign-in."
+      },
+      "description": {
+        "zh": "查和改 DigitalOcean 上的东西：列 Droplet 与 Kubernetes 集群、看 App Platform 应用和部署状态、管托管数据库、调函数与容器镜像仓库，日常运维和排障都能在对话里做。\n用 OAuth 登录 DigitalOcean 账号，权限跟着你的团队和角色走，不用手动申请 Personal Access Token。扩容、重建和删除会动到线上资源并产生费用，助手执行前会先确认。",
+        "en": "Read and change resources on DigitalOcean: list Droplets and Kubernetes clusters, check App Platform apps and deployments, manage managed databases, work with functions and the container registry for day-to-day operations and debugging.\nSigns in with OAuth against DigitalOcean, so permissions follow your team and role and no personal access token has to be created by hand. Resizing, rebuilding or deleting touches live resources and costs money, so the assistant confirms first."
+      }
+    }
+  }
+}

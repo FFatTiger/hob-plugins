@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "digitalocean": {
+      "url": "https://mcp.digitalocean.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}
