@@ -1,0 +1,42 @@
+{
+  "name": "factory",
+  "displayName": "Factory (Droid)",
+  "version": "1.0.0",
+  "description": "用 Factory Droid 订阅使用 Anthropic、OpenAI、xAI 与 Google 的模型，设备码登录或 API Key，可查看套餐额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/factory",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/factory",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.1.67",
+      "summary": {
+        "zh": "Factory Droid 订阅接入：设备码登录或 API Key，使用 Claude、GPT、Grok、Gemini 等 Factory 托管的模型，可看额度。",
+        "en": "Use a Factory Droid subscription for the Claude, GPT, Grok and Gemini models Factory hosts, with device-code sign-in or an API key, plus usage windows."
+      },
+      "description": {
+        "zh": "接入 Factory 的 Droid 订阅。两种登录方式：「Sign in with Factory (device code)」是 droid 命令行同款的 WorkOS 设备码登录，打开页面、确认屏幕上的码后自动完成；或填写 Factory API Key（fk-…）。模型表来自 droid 的模型选择器（Anthropic 走 Messages、OpenAI 走 Responses、xAI 等走 Chat Completions、Gemini 走 Factory 的 Gemini 接口），思考档位作为变体；登录后按账号读取可用模型与倍率，欧盟区域与私有化部署的机构会改走各自的接口地址。请求以 droid 客户端的身份与请求头格式发送，账号卡片显示 5 小时、7 天、30 天等套餐额度窗口。访问令牌约一小时过期，插件会提前续期并写回 Hob。",
+        "en": "Connect a Factory Droid subscription. Sign in with \"Sign in with Factory (device code)\", the same WorkOS device-code flow the droid CLI runs: open the page, confirm the code shown and it finishes by itself; or enter a Factory API key (fk-…). The model table is droid's own model picker (Anthropic over Messages, OpenAI over Responses, xAI and others over Chat Completions, Gemini over Factory's Gemini route) with thinking efforts as variants; after sign-in the account's models and rates are read live, and EU or on-prem organisations are routed to their own API hosts. Requests are shaped and identified as the droid client, and the account card shows the plan's 5-hour, 7-day and 30-day usage windows. Access tokens last about an hour; the plugin renews them ahead of time and saves them back to Hob."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Factory 无关。通过第三方宿主使用订阅可能违反厂商条款并导致限流或封号。插件向 api.workos.com（登录与续期）与 api.factory.ai（模型、用量与对话）发送请求，并以 droid 命令行客户端的身份标识发送；登录令牌与 API Key 保存在 Hob 的本机凭据库。需要 2026-12-10 之后的 Hob 版本（带 @ai-sdk/google 协议接线）才能调用 Gemini 模型，旧版 Hob 会把这些模型误当成 OpenAI 兼容接口而失败。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Factory. Using a subscription through a third-party host may violate vendor terms and risk throttling or suspension. It sends requests to api.workos.com (sign-in and renewal) and api.factory.ai (models, usage and chat), identified as the droid CLI; tokens and API keys are stored in Hob's local secret store.It needs a Hob release after 2026-12-10 (with the @ai-sdk/google protocol wiring) to call the Gemini models; older Hob builds treat them as an OpenAI-compatible endpoint and fail."
+      },
+      "permissions": [
+        "network",
+        "bun_runtime"
+      ],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-factory-auth",
+          "version": "0.1.67",
+          "integrity": "sha512-WDhKZfTdxrEDYS95/Neo0MpLK5HkN8C5hfqw8KqEXTSyztRHotwwznVvYTzLxG6VREnIR40JNXZhj73MvTZ00Q=="
+        }
+      ]
+    }
+  }
+}

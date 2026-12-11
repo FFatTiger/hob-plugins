@@ -1684,6 +1684,96 @@
         "package.json",
         "plugin.json"
       ]
+    },
+    {
+      "id": "agentrouter",
+      "path": "agentrouter",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "codearts",
+      "path": "codearts",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "factory",
+      "path": "factory",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "gcp-ai",
+      "path": "gcp-ai",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "gemini-cli-auth",
+      "path": "gemini-cli-auth",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "kilo-gateway",
+      "path": "kilo-gateway",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "kimi-work",
+      "path": "kimi-work",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "xfyun-maas",
+      "path": "xfyun-maas",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "zed",
+      "path": "zed",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [

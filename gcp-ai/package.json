@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-gcp-ai",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-gcp-ai-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-gcp-ai-auth-0.2.8.tgz"
+  }
+}

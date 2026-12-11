@@ -1,0 +1,657 @@
+{
+  "name": "kilo-gateway",
+  "displayName": "Kilo Gateway",
+  "version": "1.0.0",
+  "description": "用 Kilo 账号或 API Key 接入 Kilo Gateway 的 OpenRouter 兼容接口，设备码登录，含免费模型。",
+  "homepage": "https://github.com/JungHoonGhae/opencode-kilo-auth",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "JungHoonGhae",
+      "sourceUrl": "https://github.com/JungHoonGhae/opencode-kilo-auth",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "1.1.4",
+      "summary": {
+        "zh": "Kilo Gateway 接入：设备码登录用 Kilo 账号，或填 API Key，使用网关上的免费与付费模型。",
+        "en": "Kilo Gateway access: sign in with a Kilo account by device code, or use an API key, for the gateway's free and paid models."
+      },
+      "description": {
+        "zh": "接入 Kilo Gateway（api.kilo.ai，OpenRouter 兼容接口）。登录方式：「Kilo Gateway (Device Authorization)」打开 Kilo 的设备授权页（地址里已带验证码）确认后自动完成，令牌一年有效；Hob 卡片上显示的验证码取自上游的说明文字、可能被截断，不用手输，直接点「打开网页登录」即可；「Kilo Gateway (API Key)」填 Kilo 的 API Key（当前 Hob 的登录界面还不支持这一种，请用设备授权）。模型清单由 Hob 按 Kilo 网关的公开目录预置（含标注 free 的免费模型与 Claude、GPT、Gemini、GLM、DeepSeek、Qwen 等），请求发往网关的 OpenAI 兼容接口并带上 Kilo 的来源标识头。免费模型的可用性由 Kilo 决定，会随目录变化。",
+        "en": "Connect Kilo Gateway (api.kilo.ai, an OpenRouter-compatible API). Sign in with \"Kilo Gateway (Device Authorization)\": open Kilo's device page (the address already carries the code) and confirm it, and the sign-in finishes by itself; the token lasts a year. The code Hob shows on the card is taken from the upstream's instructions and may be cut short, so do not type it: just open the login page. Or use a Kilo API key (the current Hob sign-in UI does not support this one yet; use device authorization). The model list is preset by Hob from the gateway's public catalog (models marked free plus Claude, GPT, Gemini, GLM, DeepSeek, Qwen and more), and requests go to the gateway's OpenAI-compatible endpoint with Kilo's attribution headers. Which models are free is Kilo's decision and changes with its catalog."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Kilo 无关。插件向 api.kilo.ai 发送设备授权、模型列表与对话请求，并声明请求来自 Kilo Gateway；免费模型与价格由 Kilo 决定，预置的模型清单可能随网关目录变化而过期。设备授权时会调用系统命令在本机打开浏览器。包的依赖里带有 @openrouter/ai-sdk-provider、ai、zod 等库，但登录与对话链路只用到 open 与插件自身代码。令牌与 API Key 保存在 Hob 的本机凭据库。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Kilo. It sends device-authorization, model-list and chat requests to api.kilo.ai and labels them as coming from Kilo Gateway; free models and prices are Kilo's to change, and the preset model list may go stale as the catalog changes. Device authorization calls the system command to open a browser on the Hob host. The package depends on @openrouter/ai-sdk-provider, ai, zod and others, but the sign-in and chat paths only use open and the plugin's own code. Tokens and API keys are stored in Hob's local secret store."
+      },
+      "permissions": [
+        "network",
+        "subprocess",
+        "bun_runtime"
+      ],
+      "providerConfig": {
+        "kilo": {
+          "name": "Kilo Gateway",
+          "npm": "@ai-sdk/openai-compatible",
+          "api": "https://api.kilo.ai/api/openrouter",
+          "models": {
+            "nvidia/nemotron-3.5-lightning:free": {
+              "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+              "tool_call": true,
+              "attachment": false,
+              "limit": {
+                "context": 1000000,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              },
+              "free": true
+            },
+            "nvidia/nemotron-3-ultra-550b-a55b:free": {
+              "name": "NVIDIA: Nemotron 3 Ultra (free)",
+              "tool_call": true,
+              "attachment": false,
+              "limit": {
+                "context": 1000000,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              },
+              "free": true
+            },
+            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+              "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 256000,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "audio",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              },
+              "free": true
+            },
+            "google/gemma-4-31b-it:free": {
+              "name": "Google: Gemma 4 31B (free)",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 262144,
+                "output": 32768
+              },
+              "modalities": {
+                "input": [
+                  "image",
+                  "text",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              },
+              "free": true
+            },
+            "anthropic/claude-sonnet-5": {
+              "name": "Anthropic: Claude Sonnet 5",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1000000,
+                "output": 128000
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "anthropic/claude-opus-5.5-fast": {
+              "name": "Anthropic: Claude Opus 5.5 (Fast)",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1000000,
+                "output": 128000
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "openai/gpt-5.6-sol": {
+              "name": "OpenAI: GPT-5.6 Sol",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1050000,
+                "output": 128000
+              },
+              "modalities": {
+                "input": [
+                  "pdf",
+                  "image",
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "openai/gpt-5.5": {
+              "name": "OpenAI: GPT-5.5",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1050000,
+                "output": 128000
+              },
+              "modalities": {
+                "input": [
+                  "pdf",
+                  "image",
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "openai/gpt-5.4-mini": {
+              "name": "OpenAI: GPT-5.4 Mini",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 400000,
+                "output": 128000
+              },
+              "modalities": {
+                "input": [
+                  "pdf",
+                  "image",
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "google/gemini-4-neon": {
+              "name": "Google: Gemini 4 Neon",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1048576,
+                "output": 943718
+              },
+              "modalities": {
+                "input": [
+                  "audio",
+                  "pdf",
+                  "image",
+                  "text",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "google/gemini-3.8-flash": {
+              "name": "Google: Gemini 3.8 Flash",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1048576,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video",
+                  "pdf",
+                  "audio"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "deepseek/deepseek-v4-pro": {
+              "name": "DeepSeek: DeepSeek V4 Pro 0423",
+              "tool_call": true,
+              "attachment": false,
+              "limit": {
+                "context": 1048576,
+                "output": 393216
+              },
+              "modalities": {
+                "input": [
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "deepseek/deepseek-v4-flash": {
+              "name": "DeepSeek: DeepSeek V4 Flash 0423",
+              "tool_call": true,
+              "attachment": false,
+              "limit": {
+                "context": 1048576,
+                "output": 393216
+              },
+              "modalities": {
+                "input": [
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "z-ai/glm-5.3-flash": {
+              "name": "Z.ai: GLM 5.3 Flash",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1048576,
+                "output": 131072
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "qwen/qwen3.8-max": {
+              "name": "Qwen: Qwen 3.8 Max",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1000000,
+                "output": 128000
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "qwen/qwen3.8-flash": {
+              "name": "Qwen: Qwen3.8 Flash",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1000000,
+                "output": 131072
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "meta-llama/llama-4-scout": {
+              "name": "Meta: Llama 4 Scout",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1310720,
+                "output": 16384
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              }
+            },
+            "kilo-auto/frontier": {
+              "name": "Auto Frontier",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1000000,
+                "output": 128000
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "kilo-auto/balanced": {
+              "name": "Auto Balanced",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 1000000,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            },
+            "kilo-auto/small": {
+              "name": "Auto Small",
+              "tool_call": true,
+              "attachment": true,
+              "limit": {
+                "context": 262144,
+                "output": 32768
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "reasoning": true,
+              "variants": {
+                "low": {
+                  "reasoningEffort": "low"
+                },
+                "medium": {
+                  "reasoningEffort": "medium"
+                },
+                "high": {
+                  "reasoningEffort": "high"
+                }
+              }
+            }
+          }
+        }
+      },
+      "providers": [
+        {
+          "package": "opencode-kilo-auth",
+          "version": "1.1.4",
+          "integrity": "sha512-eXqBikHvyWOGOWk1qaXYnJCb+M0QfW91V6V1jGHGFvWTt1PIj1ZvbeZVcwxgHQVJcO8/IxiiELOrVVuOdlAbrQ=="
+        }
+      ]
+    }
+  }
+}

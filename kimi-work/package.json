@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-kimi-work",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-kimi-work-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-kimi-work-auth-0.1.20.tgz"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "zed",
+  "displayName": "Zed",
+  "version": "1.0.0",
+  "description": "用 Zed 订阅（Pro、试用、学生或商业版）使用 Zed 托管的 Claude、GPT、Gemini、Grok 模型，浏览器登录，可看套餐。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/zed",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/zed",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.1.21",
+      "summary": {
+        "zh": "Zed 订阅接入：浏览器登录后使用 Zed 托管的 Claude、GPT、Gemini 与 Grok 模型。",
+        "en": "Use the Claude, GPT, Gemini and Grok models Zed hosts on a Zed subscription, with browser sign-in."
+      },
+      "description": {
+        "zh": "接入 Zed 的订阅账号（Pro、试用、学生或商业版）。登录方式：「Sign in with Zed (browser)」是 Zed 编辑器同款的原生应用登录：插件在本机生成一对 RSA 密钥并监听 127.0.0.1 随机端口，浏览器打开 zed.dev 登录并授权后把访问令牌加密回调给本机。登录后从 cloud.zed.dev 读取账号可用的模型（Claude、GPT、Gemini、Grok 各自走自己厂商的协议，由插件转成 Zed 的 completions 接口），思考档位作为变体；请求以 Zed 编辑器的版本标识发送，令牌失效时自动换取新的短期模型令牌并写回 Hob。账号卡片显示套餐。",
+        "en": "Connect a Zed account (Pro, trial, student or business). Sign in with \"Sign in with Zed (browser)\", the Zed editor's own native-app sign-in: the plugin makes an RSA key pair, listens on a random 127.0.0.1 port, and the browser's zed.dev consent page calls back with an access token encrypted to that key. After sign-in the account's models are read from cloud.zed.dev (Claude, GPT, Gemini and Grok each speak their vendor's own protocol, reshaped by the plugin into Zed's completions API) with thinking efforts as variants; requests identify as the Zed editor, and a spent token is exchanged for a new short-lived model token and saved back to Hob. The account card shows the plan."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Zed Industries 无关。通过第三方宿主使用订阅可能违反厂商条款并导致限流或封号。浏览器登录会在运行 Hob 的机器上短暂监听 127.0.0.1 随机端口（Hob 与浏览器不在同一台机器时，这个登录方式无法粘贴回调，需在同一台机器上完成）；插件向 zed.dev 与 cloud.zed.dev 发送登录、模型列表、额度与对话请求，并以 Zed 编辑器的 User-Agent 发送。登录令牌保存在 Hob 的本机凭据库。需要 2026-12-10 之后的 Hob 版本（带 @ai-sdk/google 协议接线）才能调用 Gemini 模型，旧版 Hob 会把这些模型误当成 OpenAI 兼容接口而失败。令牌续期靠 client.auth.set 写回，需要 2026-12-10 之后的 Hob 版本才会把续期结果存盘，旧版重启后要重新登录。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Zed Industries. Using a subscription through a third-party host may violate vendor terms and risk throttling or suspension. The browser sign-in briefly listens on a random 127.0.0.1 port on the Hob host (when the browser is not on the same machine as Hob, this sign-in cannot take a pasted callback and has to be finished there); the plugin sends sign-in, model-list, usage and chat requests to zed.dev and cloud.zed.dev with the Zed editor's User-Agent. Tokens are stored in Hob's local secret store.It needs a Hob release after 2026-12-10 (with the @ai-sdk/google protocol wiring) to call the Gemini models; older Hob builds treat them as an OpenAI-compatible endpoint and fail.Renewed tokens are written back through client.auth.set and only persist on a Hob release after 2026-12-10; on older builds the account has to sign in again after a restart."
+      },
+      "permissions": [
+        "network",
+        "bun_runtime"
+      ],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-zed-auth",
+          "version": "0.1.21",
+          "integrity": "sha512-CwtuRs5dLGSr5cG98bbMoKnToAfnoRM2A3E9prVxM4LlzIGy6S4U5aji5ldroqoXXX7hCoE4GH+3cXNax7mkmA=="
+        }
+      ]
+    }
+  }
+}

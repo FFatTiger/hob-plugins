@@ -1,0 +1,42 @@
+{
+  "name": "agentrouter",
+  "displayName": "AgentRouter",
+  "version": "1.0.0",
+  "description": "接入 AgentRouter 中转站（国际站 agentrouter.org 或国内站 ps.air-outer.com），API Key、GitHub 授权或系统访问令牌登录，动态读取模型列表，支持多协议模型与余额、签到。",
+  "homepage": "https://github.com/ZhaoJun233/agentrouter-magpie-plugin",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "ZhaoJun233",
+      "sourceUrl": "https://github.com/ZhaoJun233/agentrouter-magpie-plugin",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.1.19",
+      "summary": {
+        "zh": "AgentRouter 中转站接入：国际 / 国内站点、API Key / GitHub / 访问令牌登录，GPT、Claude、Gemini 多协议模型与余额签到。",
+        "en": "AgentRouter relay access with the international or China site, API key / GitHub / access-token sign-in, GPT, Claude and Gemini models, balance and check-in."
+      },
+      "description": {
+        "zh": "接入 AgentRouter（agentrouter.org 国际站，或 ps.air-outer.com 国内站）。三种登录方式：「API Key（推荐）」填站点「令牌」页的模型 API Key，默认国际站；「GitHub（需系统访问令牌）」先填个人设置里的系统访问令牌，再在浏览器完成 GitHub 授权并把地址栏里完整的回调地址粘贴回来，插件只从账号已有的密钥里挑出唯一可用的那把；「系统访问令牌（读取已有 Key）」填系统访问令牌与用户 ID，读取账号已有的模型 Key，不会新建或轮换密钥。模型列表在登录后从站点读取，按上游声明的端点类型分别走 OpenAI Responses、Anthropic Messages 与 Gemini 原生协议；账号卡片可显示余额与累计消耗，签到在站点登录时完成。请求默认带上 Codex 客户端的标识头（站点只接受它认识的客户端）。",
+        "en": "Connect AgentRouter (agentrouter.org, or ps.air-outer.com inside China). Three sign-ins: API Key (recommended) takes a model API key from the site's Tokens page and defaults to the international site; GitHub (system access token needed) asks for the access token from Personal Settings, then opens GitHub's consent page and takes the full callback address pasted back, picking the account's single usable existing key; System access token (read an existing key) takes the access token and user ID and reads a model key the account already has, never creating or rotating one. The model list is read from the site after sign-in, and each model speaks the protocol its endpoint type declares: OpenAI Responses, Anthropic Messages or Gemini's native API. The account card can show the balance and spend; the daily check-in happens at site sign-in. Requests carry the Codex client's identification headers by default, because the site only accepts clients it recognises."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，AgentRouter 是第三方中转站，服务可用性与其背后上游的条款都不受控，账号可能被限流或停用。插件向 agentrouter.org 与 ps.air-outer.com 发送登录、模型列表、用量与对话请求，并以 Codex 命令行客户端的 User-Agent 与标识头发送请求，以通过站点的客户端校验；若站点收紧校验，模型可能无法调用。「系统访问令牌」与 GitHub 方式会把访问令牌存进 Hob 的本机凭据库。插件会在自己所在目录读取可选的 content-filter.local.json 词表用于发送前文字替换，不读取其他本机文件。Hob 不执行插件声明的并发上限（2 路）。",
+        "en": "Unofficial community-maintained plugin. AgentRouter is a third-party relay, so its availability and the terms of the upstreams behind it are outside your control, and accounts may be throttled or suspended. It sends sign-in, model-list, usage and chat requests to agentrouter.org and ps.air-outer.com, and identifies requests as the Codex CLI (User-Agent and client headers) to pass the site's client check; models may stop working if the site tightens that check. The access-token and GitHub sign-ins store the access token in Hob's local secret store. The plugin reads an optional content-filter.local.json word list next to its own files for pre-send text replacement and no other local files. Hob does not enforce the plugin's concurrency cap (2)."
+      },
+      "permissions": [
+        "network",
+        "bun_runtime"
+      ],
+      "providers": [
+        {
+          "package": "opencode-agentrouter-auth",
+          "version": "0.1.19",
+          "integrity": "sha512-C9l+2qNdmGY8hqd6L4w2F/O3bnc4VCEnCbYY6xP3Qe3JcVX6peLGlifjJ2ndSE8WS73uFzvy2vv8OUobPPmnmg=="
+        }
+      ]
+    }
+  }
+}

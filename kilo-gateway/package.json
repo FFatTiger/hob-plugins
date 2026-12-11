@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-kilo-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "opencode-kilo-auth": "1.1.4"
+  }
+}

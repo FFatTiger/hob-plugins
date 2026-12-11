@@ -1,0 +1,45 @@
+{
+  "name": "kimi-work",
+  "displayName": "Kimi Work",
+  "version": "1.0.0",
+  "description": "复用运行 Hob 机器上 Kimi 桌面版的 Work 登录，使用 K3.1 Pro 等 Work 模型与会员共享额度，可看本月额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/kimi-work",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/kimi-work",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.1.20",
+      "summary": {
+        "zh": "用本机 Kimi 桌面版的 Work 登录使用 K3.1 Pro 等 Work 模型，读取会员共享额度；仅限装有 Kimi 桌面端的机器。",
+        "en": "Use Kimi Work models such as K3.1 Pro through the local Kimi desktop app's Work sign-in, with the membership's shared usage; needs the Kimi desktop app."
+      },
+      "description": {
+        "zh": "接入 Kimi 桌面版的 Work 套餐（agent-gw.kimi.com），独立于 Kimi Code。三种登录方式：「使用本机 Kimi Work 登录」读取运行 Hob 机器上 Kimi 桌面版当前的 Work 登录（只读，不改桌面配置），先向 Work 网关验证一次再保存；「添加本机另一个 Kimi Work 账号」把桌面端密钥库里另一个已进过 Work 的账号加进来，它用自己的 Work 密钥对话，会员额度要等桌面端切到它才读得到；「在独立 Kimi 窗口添加账号」用独立资料目录启动 Kimi 桌面版，在新窗口扫码登录后自动读取。模型清单登录后从 Kimi 的 Work 菜单读取（含 K3.1 Pro），请求走 OpenAI 兼容接口并带上桌面端的设备头，账号卡片显示本月共享额度与 Code 占比。套餐同时只允许 1 路对话。",
+        "en": "Connect the Kimi desktop app's Work plan (agent-gw.kimi.com), separate from Kimi Code. Three sign-ins: use the Kimi Work sign-in currently on the Hob host machine, read only (the desktop's files are never changed) and checked once with the Work gateway before saving; add another Kimi Work account from the desktop's key store, which chats with its own Work key and only shows membership usage once the desktop is signed in to it; or open an isolated Kimi window with its own profile directory, scan the QR code there and have it read automatically. The model list comes from Kimi's Work menu after sign-in (K3.1 Pro included), requests use the OpenAI-compatible API with the desktop's device headers, and the account card shows the month's shared usage and the Code share. The plan allows one conversation at a time."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与月之暗面无关。通过第三方宿主使用 Work 额度可能违反厂商条款并导致限流或封号。插件读取运行 Hob 机器上 Kimi 桌面版的登录文件（Linux 在 ~/.config/kimi-desktop/daimon-share/ 下，macOS 在 ~/Library/Application Support/kimi-desktop/ 下，Windows 在 %APPDATA%\\kimi-desktop\\ 下），含 Work 密钥、网页登录令牌与设备 ID，只读不改；「在独立 Kimi 窗口添加账号」会启动 Kimi 桌面版子进程，并在 ~/.config/magpie/kimi-work/profiles/ 下新建资料目录、登录结束后删除。无桌面环境的服务器只能用前两种方式。Hob 不执行插件声明的并发上限（1 路），高并发容易被 Kimi 以 429 拒绝。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Moonshot. Using the Work allowance through a third-party host may violate vendor terms and risk throttling or suspension. It reads the Kimi desktop app's sign-in files on the Hob host machine (~/.config/kimi-desktop/daimon-share/ on Linux, ~/Library/Application Support/kimi-desktop/ on macOS, %APPDATA%\\kimi-desktop\\ on Windows), including the Work key, web token and device ID, read only; the isolated-window sign-in starts the Kimi desktop app as a subprocess and creates a profile directory under ~/.config/magpie/kimi-work/profiles/ that is removed when the sign-in ends. On a server without a desktop only the first two sign-ins apply. Hob does not enforce the plugin's concurrency cap (1), so parallel use tends to be refused by Kimi with 429."
+      },
+      "permissions": [
+        "network",
+        "subprocess",
+        "local_credentials",
+        "bun_runtime"
+      ],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-kimi-work-auth",
+          "version": "0.1.20",
+          "integrity": "sha512-CBUZRGXd8gXABlDDPeZxg81wOuTVUmrb9TETXwDUifQfwkZPgqh0BZ6SPM5zomvqA1Xx8eI7SKk5XJYlKgvNTQ==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-kimi-work-auth-0.1.20.tgz"
+        }
+      ]
+    }
+  }
+}
