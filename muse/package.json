@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-muse",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "magpie-muse-auth": "0.1.14"
+  }
+}
