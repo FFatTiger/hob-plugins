@@ -1,0 +1,38 @@
+{
+  "name": "sap-aicore",
+  "displayName": "SAP AI Core",
+  "version": "1.0.0",
+  "description": "用 SAP AI Core 的服务密钥连接你已有的模型部署（GPT 走 OpenAI Responses，Claude 走 Anthropic Messages）。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/sap-aicore",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/sap-aicore",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.3.3",
+      "summary": {
+        "zh": "用 SAP AI Core 服务密钥连接已有的 GPT 与 Claude 部署，登录时填本机凭据文件的路径。",
+        "en": "Reach your existing GPT and Claude deployments on SAP AI Core with a service key, given as the path of a local credential file."
+      },
+      "description": {
+        "zh": "连接 SAP AI Core（extended 套餐）里已经在运行的模型部署。登录时填写一个本机凭据文件的绝对路径：JSON 格式，含 authUrl、baseUrl、clientId、clientSecret、resourceGroup，值取自 client-secret 类型的服务密钥。登录会用它向 SAP 换一次令牌确认可用；Hob 只保存文件路径引用，客户端密钥和 SAP 令牌不进 Hob 的凭据库，文件需要一直留在原路径。登录后从所选资源组发现部署：主版本 6 及以上的 GPT 走 OpenAI Responses，满足 SAP Bedrock Messages 约定的 Claude 走 Anthropic Messages，两者在同一个供应商和账号下。支持文本、工具调用与图片；不创建、不修改、不删除部署。插件不向 Hob 报告 SAP 额度。",
+        "en": "Connect model deployments that already run on SAP AI Core (extended service plan). Sign-in asks for the absolute path of a local credential file: JSON with authUrl, baseUrl, clientId, clientSecret and resourceGroup, taken from a client-secret service key. Sign-in exchanges it for a SAP token once to confirm it works; Hob stores only the file reference, the client secret and SAP tokens never enter Hob's secret store, and the file has to stay where it is. After sign-in the deployments of the chosen resource group are discovered: GPT models of major version 6 or later speak OpenAI Responses, and Claude deployments that satisfy SAP's documented Bedrock Messages contract speak Anthropic Messages, both under the same provider and account. Text, agent-run tools and images are supported; deployments are never created, changed or deleted. The plugin reports no SAP quota to Hob."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 SAP 无关，也未获 SAP 背书。登录时读取你指定的本机凭据文件，里面有 SAP 的客户端密钥；请把文件放在仓库之外并设为仅本人可读（0600）。插件在登录时读取这个文件并在内存里缓存，用它换取的 SAP 令牌只留在内存、到期前自动续期；更换密钥后需要重新登录。模型是否可用取决于资源组里的部署状态与 SAP 的租户级限流（429）；列入列表不代表已经通过实测。MIT 许可不等于 SAP 的生产使用许可。本插件采用带提问框的免密钥 API 登录（在输入框里填凭据文件的绝对路径），需搭配 2026-12-11 之后的新版 Hob（含 keyless + prompts 登录界面支持，commit 0adbaac0 及以后）才能在界面完成登录；更早的版本只有「立即启用」按钮、不会询问文件路径，登录会提示「invalid credential file path」。",
+        "en": "Unofficial community-maintained plugin, not affiliated with or endorsed by SAP. Sign-in reads the local credential file you name, which holds the SAP client secret; keep it outside any repository and readable only by you (0600). The plugin reads that file once at sign-in and keeps it in memory; the SAP token it exchanges for stays in memory and is renewed before it expires. Sign in again after rotating the key. Which models work depends on the deployments' state in the resource group and on SAP's tenant-wide rate limits (429); being listed does not mean a model passed a live test. The MIT license is not SAP's approval for productive use. Sign-in is a keyless API sign-in with a prompt (the absolute path of the credential file goes in the prompt), so it needs a Hob release newer than 2026-12-11 with keyless + prompts sign-in screen support (commit 0adbaac0 or later) to complete sign-in in the interface; older versions only offer an enable button, never ask for the path, and sign-in fails with \"invalid credential file path\"."
+      },
+      "permissions": ["network", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-sap-aicore-auth",
+          "version": "0.3.3",
+          "integrity": "sha512-ozebXFn4HUIjLNClDySU+tj51nXPHSvZfONQiTTodSU2XtFWpdP/AgBF7nvOIi0YIyuO2aP83Ms8dCF0EPrX/w==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-sap-aicore-auth-0.3.3.tgz"
+        }
+      ]
+    }
+  }
+}
