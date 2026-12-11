@@ -1,0 +1,77 @@
+{
+  "name": "redis",
+  "displayName": "Redis",
+  "version": "1.0.0",
+  "description": "Inspect and operate a Redis or Redis-compatible database: keys and hashes, JSON documents, lists, sets, sorted sets, streams, pub/sub, vector search and server stats. Runs Redis' official redis-mcp-server 0.5.1 locally with uv (uv must be installed; it fetches Python 3.12 itself). There is no read-only switch upstream, so connect with a restricted ACL user if the assistant should not delete keys.",
+  "homepage": "https://github.com/redis/mcp-redis",
+  "userConfig": {
+    "HOST": {
+      "type": "string",
+      "title": "主机",
+      "description": "留空则用 127.0.0.1。也可以填 Redis Cloud 的接入域名。",
+      "required": false
+    },
+    "PORT": {
+      "type": "number",
+      "title": "端口",
+      "description": "默认 6379。Redis Cloud 的端口在控制台数据库详情里。",
+      "default": 6379,
+      "min": 1,
+      "max": 65535
+    },
+    "DB": {
+      "type": "number",
+      "title": "数据库编号",
+      "description": "默认 0。Cluster 模式忽略这一项。",
+      "default": 0,
+      "min": 0,
+      "max": 1024
+    },
+    "USERNAME": {
+      "type": "string",
+      "title": "用户名（可选）",
+      "description": "Redis 6 起的 ACL 用户名；只填密码的老实例可以留空。",
+      "required": false
+    },
+    "PASSWORD": {
+      "type": "string",
+      "title": "密码（可选）",
+      "description": "建议为助手单独建一个受限 ACL 用户，只给它需要的命令。",
+      "required": false,
+      "sensitive": true
+    },
+    "SSL": {
+      "type": "boolean",
+      "title": "使用 TLS",
+      "description": "Redis Cloud 和多数托管实例要打开；本地 127.0.0.1 一般不用。",
+      "default": false
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Redis",
+      "sourceUrl": "https://github.com/redis/mcp-redis",
+      "categories": [
+        "data"
+      ],
+      "reviewedVersion": "0.5.1",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "用 Redis 官方 MCP 查看和操作 Redis：键、JSON、列表集合、Stream、向量检索和服务器状态。",
+        "en": "Inspect and operate Redis through Redis' official MCP server: keys, JSON, collections, streams, vector search and server stats."
+      },
+      "description": {
+        "zh": "通过 Redis 官方的 redis-mcp-server 0.5.1（MIT）操作 Redis / Redis Cloud：列键、读哈希、读写 JSON 文档、跑列表/集合/有序集合/Stream 命令、pub/sub、向量检索（Redis Query Engine）、看服务器状态。\n用 uvx 在本机跑固定版本，需要本机安装 uv；uv 会自己准备 Python 3.12 环境，缓存和 Python 都装在插件数据目录里。\n注意上游没有只读开关：hdel、json_del、del、flush 这类删除和清库命令都在工具列表里，助手调用就会真的执行。想限制范围，请在 Redis 侧建一个 ACL 用户，只给它需要的命令和键前缀（例如 -@dangerous），再把这个用户的密码填进插件。密码和用户名只走环境变量，不进命令行。",
+        "en": "Drive Redis and Redis Cloud through Redis' official redis-mcp-server 0.5.1 (MIT): list keys, read hashes, read and write JSON documents, run list/set/sorted-set/stream commands, pub/sub, vector search through the Redis Query Engine, and read server stats.\nIt runs the pinned release locally through uvx, so uv must be installed; uv prepares its own Python 3.12, and both the uv cache and that Python live in the plugin data folder.\nThere is no read-only switch upstream: hdel, json_del, del and flush-style commands are all in the tool list, and when the assistant calls one it really runs. To limit the blast radius, create an ACL user on the Redis side that only allows what you need (for example -@dangerous) and give the plugin that user's password. Username and password travel as environment variables only, never on a command line."
+      },
+      "risk": {
+        "zh": "Redis 官方实现，但仍是本机跑的第三方代码：插件用 uvx 启动固定版本（需要 uv，首次会下载 Python 依赖），并用你填的地址和密码从本机连到 Redis。上游没有只读模式，删键、删文档、flush 这类命令都能被调用，删掉的数据通常找不回来。所以请务必用受限的 ACL 用户，别把管理员密码交给这个插件；密码以环境变量交给子进程，本机同用户的进程仍可能读到。连云端实例时，键和值会经网络进出本机。",
+        "en": "Redis' own implementation, but it is still third-party code on this machine: the plugin starts the pinned release with uvx (uv required, Python dependencies download on first start) and connects from this machine with the address and password you give it. There is no read-only mode upstream — deleting keys or documents and flushing databases are all callable, and deleted data usually cannot be recovered. So use a restricted ACL user and never hand this plugin an administrator password; the password is passed to the child process as an environment variable, which other processes of the same user could still read. With a hosted instance, keys and values cross the network."
+      }
+    }
+  }
+}

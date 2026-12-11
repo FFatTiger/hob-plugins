@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "mailgun": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "env": {
+        "HOB_MAILGUN_API_KEY": "${user_config.MAILGUN_API_KEY}",
+        "HOB_MAILGUN_REGION": "${user_config.REGION}",
+        "HOB_MAILGUN_TOOLSETS": "${user_config.TOOLSETS}"
+      }
+    }
+  }
+}

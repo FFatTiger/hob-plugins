@@ -1,0 +1,76 @@
+{
+  "name": "qdrant",
+  "displayName": "Qdrant",
+  "version": "1.0.0",
+  "description": "Keep and look up memories in a Qdrant collection: store text, find it by meaning, and filter on payload fields. Runs Qdrant's official mcp-server-qdrant 0.8.1 locally with uv (uv must be installed; it fetches Python 3.12 itself), read-only by default. The default embedding model downloads once from Hugging Face on first use.",
+  "homepage": "https://github.com/qdrant/mcp-server-qdrant",
+  "userConfig": {
+    "COLLECTION_NAME": {
+      "type": "string",
+      "title": "集合名",
+      "description": "助手读写的就是这个集合（Qdrant 里相当于一张表）。不存在时会按需创建。只能用字母、数字、下划线、连字符。",
+      "required": true
+    },
+    "QDRANT_URL": {
+      "type": "string",
+      "title": "Qdrant 地址（与本地目录二选一）",
+      "description": "远程或自建实例，例如 https://xxxx.cloud.qdrant.io:6333。留空并且不填本地目录时插件会报错。",
+      "required": false
+    },
+    "QDRANT_LOCAL_PATH": {
+      "type": "string",
+      "title": "本地数据目录（与地址二选一）",
+      "description": "填了就改用内嵌的本地模式，数据存在这个目录里（相对路径按插件数据目录展开）。适合没有 Qdrant 服务时试用。",
+      "required": false
+    },
+    "QDRANT_API_KEY": {
+      "type": "string",
+      "title": "Qdrant API Key",
+      "description": "Qdrant Cloud 的 API Key，或者自建实例开了鉴权时的密钥。本地模式不需要。",
+      "required": false,
+      "sensitive": true
+    },
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认开启：只暴露检索工具，不写入也不删除。关掉后助手可以把内容写进集合。",
+      "default": true
+    },
+    "SEARCH_LIMIT": {
+      "type": "number",
+      "title": "每次检索返回的条数",
+      "description": "默认 10 条，最多 100。",
+      "default": 10,
+      "min": 1,
+      "max": 100
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Qdrant",
+      "sourceUrl": "https://github.com/qdrant/mcp-server-qdrant",
+      "categories": [
+        "data",
+        "search"
+      ],
+      "reviewedVersion": "0.8.1",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "用 Qdrant 官方 MCP 存取和检索向量记忆：写一段、按语义找回来，默认只读。",
+        "en": "Store and retrieve vector memories through Qdrant's official MCP server. Read-only by default."
+      },
+      "description": {
+        "zh": "把 Qdrant 当一个可以反复查的长期记忆库：助手把内容写进指定集合，之后按语义检索回来，还能按 payload 字段过滤。底层是 Qdrant 官方的 mcp-server-qdrant 0.8.1（Apache-2.0）。\n用 uvx 在本机跑固定版本，需要本机安装 uv；uv 会自己准备 Python 3.12 环境，缓存和 Python 都装在插件数据目录里。默认的向量模型（fastembed，sentence-transformers/all-MiniLM-L6-v2，约 90MB）第一次用时会从 Hugging Face 下载一次，之后缓存在插件数据目录。\n连接方式二选一：填 Qdrant 地址（云端或自建）加 API Key，或者填一个本地数据目录用内嵌模式。默认只读，只暴露检索工具；关掉只读后助手才能写入集合。每次检索默认最多 10 条。",
+        "en": "Use Qdrant as a long-term memory you can query again and again: the assistant writes text into a collection, later finds it by meaning, and can filter on payload fields. It wraps Qdrant's official mcp-server-qdrant 0.8.1 (Apache-2.0).\nIt runs the pinned release locally through uvx, so uv must be installed; uv prepares its own Python 3.12, and both the uv cache and that Python live in the plugin data folder. The default embedding model (fastembed, sentence-transformers/all-MiniLM-L6-v2, about 90MB) downloads once from Hugging Face on first use and is then cached in the plugin data folder.\nPick one connection: a Qdrant URL (Cloud or self-hosted) with an API key, or a local data folder for the embedded mode. Read-only is the default and exposes retrieval only; with it off the assistant can write to the collection. A search returns at most 10 hits by default."
+      },
+      "risk": {
+        "zh": "Qdrant 官方实现，但仍是本机跑的第三方代码：插件用 uvx 启动固定版本（需要 uv，首次会下载 Python 依赖），并把检索用的文本片段发到配置的 Qdrant 实例（云端实例＝数据出本机）。fastembed 首次会从 Hugging Face 下载模型权重。关掉只读后助手可以往集合里写内容，写进去的东西会一直留着，除非你自己删；Qdrant API Key 以环境变量交给子进程，本机同用户的进程仍可能读到。",
+        "en": "Qdrant's own implementation, but it is still third-party code running on this machine: the plugin starts the pinned release with uvx (uv required, Python dependencies download on first start) and sends the text it searches for to the configured Qdrant instance — a Cloud instance means that text leaves this machine. fastembed downloads model weights from Hugging Face on first use. With read-only off the assistant can write into the collection, and what it writes stays there until you delete it; the Qdrant API key is passed to the child process as an environment variable, which other processes of the same user could still read."
+      }
+    }
+  }
+}

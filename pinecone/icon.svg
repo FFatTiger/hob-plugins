@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pinecone">
+  <rect width="64" height="64" rx="14" fill="#0E1116"/>
+  <g fill="#fff">
+    <path d="M32 10 44 22h-6.4L32 16.4 26.4 22H20Z"/>
+    <path d="M32 21 45.6 34.6h-6.8L32 27.8 25.2 34.6H18.4Z" fill="#7ADFA0"/>
+    <path d="M32 33 46 47h-6.8L32 39.8 24.8 47H18Z" fill="#3FCE7F"/>
+    <rect x="30" y="46" width="4" height="9" rx="2"/>
+  </g>
+</svg>

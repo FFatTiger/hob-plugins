@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pinecone": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "env": {
+        "HOB_PINECONE_API_KEY": "${user_config.API_KEY}"
+      }
+    }
+  }
+}

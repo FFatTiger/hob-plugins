@@ -891,6 +891,107 @@
         "mcp.json",
         "plugin.json"
       ]
+    },
+    {
+      "id": "aliyun-dms-rds-tablestore",
+      "path": "aliyun-dms-rds-tablestore",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "aws",
+      "path": "aws",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "dbhub",
+      "path": "dbhub",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "pinned/package-lock.json",
+        "pinned/package.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "discord",
+      "path": "discord",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "mailgun",
+      "path": "mailgun",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "ms-365",
+      "path": "ms-365",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "pinecone",
+      "path": "pinecone",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "qdrant",
+      "path": "qdrant",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "redis",
+      "path": "redis",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
     }
   ],
   "apps": [

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "dbhub": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 360,
+      "timeout": 120,
+      "env": {
+        "HOB_DBHUB_DATA": "${hob.plugin_data}",
+        "HOB_DBHUB_DSN": "${user_config.DATABASE_DSN}",
+        "HOB_DBHUB_ACCESS_MODE": "${user_config.ACCESS_MODE}",
+        "HOB_DBHUB_MAX_ROWS": "${user_config.MAX_ROWS}"
+      }
+    }
+  }
+}

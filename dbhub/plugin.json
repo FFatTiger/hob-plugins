@@ -1,0 +1,63 @@
+{
+  "name": "dbhub",
+  "displayName": "DBHub 多数据库",
+  "version": "1.0.0",
+  "description": "Query PostgreSQL, MySQL, MariaDB, SQL Server and SQLite through one local connection: list schemas, tables and indexes, explain plans and run SQL. Read-only by default with a row cap. Node.js 22.5 or newer is required, because SQLite goes through the built-in node:sqlite. The plugin installs the pinned npm tree (@bytebase/dbhub@2.2.0 plus the four database drivers) into its data folder on first start and keeps the connection string out of files and command lines.",
+  "homepage": "https://github.com/bytebase/dbhub",
+  "userConfig": {
+    "DATABASE_DSN": {
+      "type": "string",
+      "title": "数据库连接串",
+      "description": "协议决定数据库类型：postgres://用户:密码@主机:5432/库、mysql://用户:密码@主机:3306/库、mariadb://…、sqlserver://用户:密码@主机:1433/库、sqlite:///绝对路径/app.db。密码里的特殊字符要按 URL 规则转义（@ 写 %40，: 写 %3A）。建议单独建一个只读数据库账号。",
+      "required": true,
+      "sensitive": true
+    },
+    "ACCESS_MODE": {
+      "type": "string",
+      "title": "访问模式",
+      "description": "restricted（默认）只允许只读查询；unrestricted 允许写入、改表和删除数据，风险由你承担。",
+      "options": [
+        "restricted",
+        "unrestricted"
+      ],
+      "default": "restricted",
+      "required": true
+    },
+    "MAX_ROWS": {
+      "type": "number",
+      "title": "每次查询最多返回的行数",
+      "description": "超过这个行数的结果会被截断，避免一次把大表全拉出来。",
+      "default": 1000,
+      "min": 1,
+      "max": 10000
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Bytebase",
+      "sourceUrl": "https://github.com/bytebase/dbhub",
+      "categories": [
+        "data"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "2.2.0",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "一个插件连 MySQL / MariaDB / SQL Server / SQLite / PostgreSQL：库表结构、执行计划、SQL 查询，默认只读。",
+        "en": "One plugin for MySQL, MariaDB, SQL Server, SQLite and PostgreSQL: schemas, plans and SQL queries, read-only by default."
+      },
+      "description": {
+        "zh": "连上你的关系型数据库：列出 schema、表、字段和索引，看执行计划，跑 SQL 查询并拿回结果。底层是开源 MIT 项目 Bytebase DBHub 的固定版本，支持的库由连接串协议决定（postgres、mysql、mariadb、sqlserver、sqlite）；只要一个库就够用时，用专门的 PostgreSQL 或 MongoDB 插件更直接。\n首次启动时用 Node 自带的 npm 按锁文件把 @bytebase/dbhub@2.2.0 和 PostgreSQL、MySQL、MariaDB、SQL Server 四个驱动装进插件数据目录（约 110MB），之后直接复用，不会自动升级。SQLite 用 Node 自带的 node:sqlite，不需要额外驱动，但需要 Node.js ≥ 22.5。\n默认 restricted 只读模式：DBHub 拒绝写语句，包括可写 CTE、临时表和改配置；同时限定每次查询返回的行数和查询超时，避免一条大查询把数据库拖住。连接串只放在进程环境变量里，启动时生成的临时配置文件只引用变量名，不写入密码，也不出现在命令行参数里。改成 unrestricted 会打开写入和删除，请只在明确需要时切换。",
+        "en": "Connect to your relational database: list schemas, tables, columns and indexes, read query plans, and run SQL. It runs the fixed version of the open-source MIT project Bytebase DBHub; the flavour is taken from the connection string scheme (postgres, mysql, mariadb, sqlserver, sqlite). If one PostgreSQL or MongoDB database is all you need, the dedicated plugins are a more direct fit.\nOn first start it uses the npm bundled with Node to install @bytebase/dbhub@2.2.0 plus the PostgreSQL, MySQL, MariaDB and SQL Server drivers from the pinned lockfile into the plugin data folder (about 110MB), then reuses them without auto-updates. SQLite needs no driver — it uses the built-in node:sqlite, which requires Node.js 22.5 or newer.\nThe default restricted mode rejects writes, including writable CTEs, temporary tables and setting changes, and caps rows per query plus a query timeout so one large statement cannot tie up the database. The connection string stays in the process environment; the config file generated at start-up only references the variable name, so the password is never written to disk or put on a command line. Switching to unrestricted enables writes and deletes; only do that when you really need it."
+      },
+      "risk": {
+        "zh": "非官方 Hob 插件，由开源 MIT 项目 Bytebase DBHub 驱动。它会在本机用 Node 自带的 npm 联网下载固定版本的依赖（首次约 110MB，之后不再下载），并用你填的连接串从本机连到数据库；数据库的账号权限、网络可达性和审计都由你负责。默认只读，但切换到 unrestricted 后助手可以修改和删除数据，这些操作通常无法撤回。连接串以敏感配置保存，只注入子进程环境，不写进配置文件、日志和命令行，但本机同用户的进程仍可能读到环境变量。SQLite 的相对路径按插件数据目录展开，填绝对路径最稳妥。",
+        "en": "Unofficial Hob plugin powered by the open-source MIT project Bytebase DBHub. On first start it uses the npm bundled with Node to download the pinned dependency tree (about 110MB, once), then connects from this machine to your database with the connection string you provide; account permissions, network reachability and auditing are your responsibility. It is read-only by default, but in unrestricted mode the assistant can modify and delete data, and those changes usually cannot be undone. The connection string is stored as a sensitive setting and only injected into the child process environment — never written to the config file, logs or a command line — though processes of the same user on this machine could still read it. A relative SQLite path resolves against the plugin data folder, so an absolute path is safest."
+      }
+    }
+  }
+}

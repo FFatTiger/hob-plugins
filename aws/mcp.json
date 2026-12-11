@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "aws": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 480,
+      "timeout": 180,
+      "env": {
+        "HOB_AWS_DATA": "${hob.plugin_data}",
+        "HOB_AWS_ENDPOINT": "${user_config.ENDPOINT}",
+        "HOB_AWS_REGION": "${user_config.REGION}",
+        "HOB_AWS_PROFILE": "${user_config.PROFILE}",
+        "HOB_AWS_ACCESS_KEY_ID": "${user_config.ACCESS_KEY_ID}",
+        "HOB_AWS_SECRET_ACCESS_KEY": "${user_config.SECRET_ACCESS_KEY}",
+        "HOB_AWS_SESSION_TOKEN": "${user_config.SESSION_TOKEN}",
+        "HOB_AWS_READ_ONLY": "${user_config.READ_ONLY}"
+      }
+    }
+  }
+}

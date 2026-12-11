@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "discord": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "env": {
+        "HOB_DISCORD_DATA": "${hob.plugin_data}",
+        "HOB_DISCORD_TOKEN": "${user_config.TOKEN}",
+        "HOB_DISCORD_READ_ONLY": "${user_config.READ_ONLY}",
+        "HOB_DISCORD_ALLOWED_GUILDS": "${user_config.ALLOWED_GUILDS}",
+        "HOB_DISCORD_TOOLSETS": "${user_config.TOOLSETS}"
+      }
+    }
+  }
+}

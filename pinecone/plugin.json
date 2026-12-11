@@ -1,0 +1,44 @@
+{
+  "name": "pinecone",
+  "displayName": "Pinecone",
+  "version": "1.0.0",
+  "description": "Work with your Pinecone indexes through Pinecone's official MCP server: list and describe indexes, search documents and records, rerank results and read the docs. Some tools create indexes and upsert data, and there is no read-only switch upstream. Node.js 22 or newer is required; npx downloads the pinned 0.4.0 release on first start with install scripts disabled, and the API key stays in the child process environment.",
+  "homepage": "https://github.com/pinecone-io/pinecone-mcp",
+  "userConfig": {
+    "API_KEY": {
+      "type": "string",
+      "title": "Pinecone API Key",
+      "description": "Pinecone 控制台 → API keys 里创建，形如 pcsk_ 开头。建议为助手单独建一个 key，只给它需要的项目。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Pinecone",
+      "sourceUrl": "https://github.com/pinecone-io/pinecone-mcp",
+      "categories": [
+        "data",
+        "search"
+      ],
+      "reviewedVersion": "0.4.0",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "Pinecone 官方 MCP：看索引、搜文档与记录、重排结果，也能建索引和写数据。",
+        "en": "Pinecone's official MCP server: list indexes, search documents and records, rerank, and also create indexes or upsert data."
+      },
+      "description": {
+        "zh": "通过 Pinecone 官方的 pinecone-mcp 接入你的账号：列索引、看索引结构和统计、搜文档与记录、级联检索、重排结果，也能查 Pinecone 文档。\n首次启动时由 npx 下载固定版本 @pinecone-database/mcp@0.4.0 并禁用安装脚本，之后复用本机缓存，不会自动升级。需要本机 Node.js ≥ 22。\n它在本机用你填的 API Key 调用 Pinecone API。上游没有只读开关：create-index-for-model、upsert-documents、upsert-records 这些工具会真的建索引、写向量并产生费用。只想查和搜的时候，请在提示里说清「只读」，别让它调写工具；索引和数据一旦写入或删除，通常无法撤回。API Key 只以环境变量交给这个本机子进程，不进命令行、不写进任何文件。",
+        "en": "Connects your Pinecone account through Pinecone's official pinecone-mcp: list indexes, inspect their shape and stats, search documents and records, run cascading search, rerank results, and look up Pinecone documentation.\nOn first start npx downloads the pinned @pinecone-database/mcp@0.4.0 with install scripts disabled, then reuses the local cache without auto-updating. Node.js 22 or newer is required on this machine.\nIt calls the Pinecone API from this machine with the API key you provide. There is no read-only switch upstream: create-index-for-model, upsert-documents and upsert-records really create indexes and write vectors, which costs money. When you only want to look things up, say so explicitly so the assistant skips the write tools; index and data changes usually cannot be undone. The API key is handed to that local child process as an environment variable only — never on a command line and never written to a file."
+      },
+      "risk": {
+        "zh": "Pinecone 官方实现，但仍是在本机以子进程运行的第三方代码：首次启动会用 npx 从 npm 下载依赖，需要 Node.js ≥ 22，API Key 以环境变量交给这个子进程，本机同用户的其它进程仍可能读到它。上游没有只读模式，助手可以建索引、写向量、删数据，这些操作通常不可撤回，也可能产生费用。建议用单独的项目级 API Key，并只在该项目里留必要的数据。",
+        "en": "Pinecone's own implementation, but it still runs as a third-party child process on this machine: the first start downloads dependencies from npm through npx, Node.js 22 or newer is required, and the API key is passed to that child process as an environment variable, which other processes of the same user could still read. There is no read-only mode upstream, so the assistant can create indexes, write vectors and delete data; those changes usually cannot be undone and may cost money. Prefer a project-scoped API key and keep only the data you need in that project."
+      }
+    }
+  }
+}

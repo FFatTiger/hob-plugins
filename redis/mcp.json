@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "redis": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 420,
+      "timeout": 120,
+      "env": {
+        "HOB_REDIS_DATA": "${hob.plugin_data}",
+        "HOB_REDIS_HOST": "${user_config.HOST}",
+        "HOB_REDIS_PORT": "${user_config.PORT}",
+        "HOB_REDIS_DB": "${user_config.DB}",
+        "HOB_REDIS_USERNAME": "${user_config.USERNAME}",
+        "HOB_REDIS_PASSWORD": "${user_config.PASSWORD}",
+        "HOB_REDIS_SSL": "${user_config.SSL}"
+      }
+    }
+  }
+}
