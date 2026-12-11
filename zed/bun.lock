@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-zed",
+      "dependencies": {
+        "@magpie-community/opencode-zed-auth": "0.1.21",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-zed-auth": ["@magpie-community/opencode-zed-auth@0.1.21", "", {}, "sha512-CwtuRs5dLGSr5cG98bbMoKnToAfnoRM2A3E9prVxM4LlzIGy6S4U5aji5ldroqoXXX7hCoE4GH+3cXNax7mkmA=="],
+  }
+}

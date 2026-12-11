@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-zed",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-zed-auth": "0.1.21"
+  }
+}
