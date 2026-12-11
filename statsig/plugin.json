@@ -1,0 +1,29 @@
+{
+  "name": "statsig",
+  "displayName": "Statsig",
+  "version": "1.0.0",
+  "description": "接入 Statsig 官方托管的远程 MCP 服务，让助手管理 Feature Gate、实验和动态配置，查指标与实验结果。用浏览器登录 Statsig 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.statsig.com/integrations/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Statsig",
+      "sourceUrl": "https://docs.statsig.com/integrations/mcp",
+      "categories": [
+        "data",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "管理 Statsig 的 Feature Gate、实验与动态配置，查指标和实验结果。",
+        "en": "Manage Statsig feature gates, experiments and dynamic configs; read metrics and experiment results."
+      },
+      "description": {
+        "zh": "走 Statsig 官方远程 MCP（https://api.statsig.com/v3/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己申请 Console API Key。\n可以查项目和指标定义、看实验结果和置信区间，也能改 Gate 放量比例、实验分组和动态配置。\nGate 和实验的流量分配一改，线上用户看到的东西立刻跟着变，跑量实验改分组还会污染已有数据；授权时可选择只读的 personal_read_only 权限，确认前先把要改的配置和比例说清楚。",
+        "en": "Runs against Statsig's official remote MCP server (https://api.statsig.com/v3/mcp, Streamable HTTP). Sign in through the browser; no Console API key to create.\nRead projects and metric definitions, inspect experiment results and confidence intervals, and edit gate rollouts, experiment allocations and dynamic configs.\nChanging gate or experiment allocation switches what production users see right away, and re-allocating a running experiment contaminates its data; the read-only personal_read_only scope is available at consent time, so confirm the config and percentage before applying."
+      }
+    }
+  }
+}

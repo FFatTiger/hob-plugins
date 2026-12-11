@@ -1,0 +1,29 @@
+{
+  "name": "customer-io",
+  "displayName": "Customer.io",
+  "version": "1.0.0",
+  "description": "接入 Customer.io 官方托管的远程 MCP 服务，让助手查客户与事件、整理分群（segment）、搭营销活动和旅程（journey），也能发事务消息。用浏览器登录 Customer.io 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.customer.io/ai/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Customer.io",
+      "sourceUrl": "https://github.com/customerio/cursor-plugin",
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "管理 Customer.io 客户、分群、营销活动与旅程，浏览器一键授权。",
+        "en": "Manage Customer.io customers, segments, campaigns and journeys with browser sign-in."
+      },
+      "description": {
+        "zh": "走 Customer.io 官方远程 MCP（https://mcp.customer.io/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建 App API Key。\n可以查客户资料与事件、按条件建分群、看营销活动和旅程的配置与数据，也能发事务性消息和邮件。\n发出去的消息和邮件无法撤回，改旅程会改变真实用户的触达路径；授权范围里 read、write 和 write:live 是分开的，先用只读或测试工作区验证，再放真实发送的权限。",
+        "en": "Runs against Customer.io's official remote MCP server (https://mcp.customer.io/mcp, Streamable HTTP). Sign in through the browser; no App API key to create.\nLook up customer profiles and events, build segments by condition, inspect campaigns and journeys, and send transactional messages and email.\nSent messages cannot be recalled and journey edits change what real users receive; the read, write and write:live scopes are separate, so validate with read-only or a test workspace before granting live sending."
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "gusto",
+  "displayName": "Gusto",
+  "version": "1.0.0",
+  "description": "接入 Gusto 官方托管的远程 MCP 服务（72 个工具），让助手查公司信息、员工与合同工档案、薪资发放记录、报税与福利配置，也能按授权范围准备和提交工资单。用浏览器登录 Gusto 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.gusto.com/app-integrations/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Gusto",
+      "sourceUrl": "https://docs.gusto.com/app-integrations/docs/mcp",
+      "categories": [
+        "finance",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查 Gusto 的公司、员工档案、薪资与福利，按授权范围操作工资单。",
+        "en": "Read Gusto companies, employees, payroll and benefits; act on payroll within granted scopes."
+      },
+      "description": {
+        "zh": "走 Gusto 官方远程 MCP（https://mcp.api.gusto.com/，Streamable HTTP），点登录在浏览器里授权即可，不需要自己申请开发者应用密钥。需要 Gusto 管理员账号。\n覆盖 72 个工具：公司信息与入职状态、员工与合同工的雇佣和薪酬档案、工时与休假、工资单与税前税后明细、报税与报表、福利、银行账户连接状态。run_payroll 提交工资单、update_payroll 改未发工资单、manage_company_members 改员工档案这类写操作也在里面。\n工资、银行账户和税号都是高敏感信息：授权时按数据类别逐项勾选（get_token_info 可查当前范围），Plaid 连银行在 Gusto 自己的窗口里完成、对话里不碰账号。真发工资、改薪酬或银行账户前必须确认公司和员工——钱一旦发出去不能撤回。Gusto 官方也建议每个 MCP 客户端只连它自己，并保持逐次确认。",
+        "en": "Runs against Gusto's official remote MCP server (https://mcp.api.gusto.com/, Streamable HTTP). Sign in through the browser; no developer app keys to create. A Gusto admin account is required.\nIt ships 72 tools: company profile and onboarding state, employee and contractor employment plus compensation, time off and timesheets, payroll runs with earnings and taxes, tax filings and reports, benefits, and bank connection status. Writes are included: run_payroll submits a payroll, update_payroll edits an unprocessed one, manage_company_members changes worker records.\nPayroll, bank and tax data are highly sensitive: consent grants data categories one by one (get_token_info shows what is active), and Plaid bank linking happens in Gusto's own window so account numbers never enter the chat. Confirm company and worker before running payroll or changing compensation or bank details — money already sent cannot be recalled. Gusto also asks that this server be the only MCP server in the client session and that every tool call be confirmed."
+      }
+    }
+  }
+}

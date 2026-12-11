@@ -1,0 +1,29 @@
+{
+  "name": "upstash",
+  "displayName": "Upstash",
+  "version": "1.0.0",
+  "description": "接入 Upstash 官方托管的远程 MCP 服务，让助手管 Redis、QStash 队列、Workflow、Vector、Search、Box 与 Blob，直接跑 Redis 命令查键值和用量。用浏览器登录 Upstash 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://upstash.com/docs/agent-resources/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Upstash",
+      "sourceUrl": "https://upstash.com/docs/agent-resources/mcp",
+      "categories": [
+        "data",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "管理 Upstash 的 Redis、QStash、Workflow、Vector 等资源，直接跑 Redis 命令。",
+        "en": "Manage Upstash Redis, QStash, Workflow, Vector and more; run Redis commands directly."
+      },
+      "description": {
+        "zh": "走 Upstash 官方远程 MCP（https://mcp.upstash.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建开发密钥。\n覆盖 Redis、QStash、Workflow、Vector、Search、Box 和 Blob：列资源看用量、直接对 Redis 跑 GET、SCAN、INFO 一类命令排查，发 QStash 消息、看投递、管 Vector 索引。数据面工具在服务端换取各资源的 REST 凭据，令牌不会下发到对话里。\nRedis 的 FLUSHDB、DEL、改配置都是即时生效且不可撤销；队列和索引的改动会影响线上投递与检索，执行前请确认资源名和键范围。",
+        "en": "Runs against Upstash's official remote MCP server (https://mcp.upstash.com/mcp, Streamable HTTP). Sign in through the browser; no developer key to create.\nCovers Redis, QStash, Workflow, Vector, Search, Box and Blob: list resources and usage, run Redis commands such as GET, SCAN and INFO, publish QStash messages and read deliveries, manage Vector indexes. Data-plane tools resolve each resource's REST credentials server-side, so tokens never reach the conversation.\nFLUSHDB, DEL and config changes in Redis take effect immediately and cannot be undone, and queue or index edits affect live delivery and retrieval; confirm the resource and key range first."
+      }
+    }
+  }
+}

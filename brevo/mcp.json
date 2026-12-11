@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "brevo": {
+      "url": "https://mcp.brevo.com/v1/brevo/mcp",
+      "oauth": {}
+    }
+  }
+}

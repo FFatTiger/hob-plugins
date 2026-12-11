@@ -1,0 +1,28 @@
+{
+  "name": "fathom",
+  "displayName": "Fathom",
+  "version": "1.0.0",
+  "description": "接入 Fathom 官方托管的远程 MCP 服务，让助手查会议录音列表、读逐字稿和 AI 摘要、翻行动项。用浏览器登录 Fathom 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://developers.fathom.ai/mcp-docs",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Fathom",
+      "sourceUrl": "https://developers.fathom.ai/mcp-docs",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查 Fathom 会议录音、逐字稿、AI 摘要与行动项。",
+        "en": "Read Fathom meeting recordings, transcripts, summaries and action items."
+      },
+      "description": {
+        "zh": "走 Fathom 官方远程 MCP（https://api.fathom.ai/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己申请 API Key。\n可以按时间范围列会议、取单场会议的摘要、逐字稿和行动项，也能按会议内容做整理和回顾，适合把一场会的结论直接变成待办。\n会议内容属于敏感商业信息，授权后助手能看到你那部分会议记录；默认只读，不会改 Fathom 里的原始数据。",
+        "en": "Runs against Fathom's official remote MCP server (https://api.fathom.ai/mcp, Streamable HTTP). Sign in through the browser; no API key to create.\nList meetings by date range, pull a meeting's summary, transcript and action items, and turn a call into follow-ups.\nMeeting content is sensitive business material, and once authorised the assistant can read the recordings you own; the server is read-oriented and does not rewrite Fathom's source data."
+      }
+    }
+  }
+}

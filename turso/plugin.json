@@ -1,0 +1,29 @@
+{
+  "name": "turso",
+  "displayName": "Turso",
+  "version": "1.0.0",
+  "description": "接入 Turso 官方托管的远程 MCP 服务，让助手列出数据库和分组、查表结构、在 SQLite 兼容的库上跑 SQL。用浏览器登录 Turso 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://docs.turso.tech/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Turso",
+      "sourceUrl": "https://github.com/tursodatabase/turso-mcp",
+      "categories": [
+        "data",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "管理 Turso 数据库与分组，查表结构并在 SQLite 库上跑 SQL。",
+        "en": "Manage Turso databases and groups, inspect schemas and run SQL against SQLite-compatible databases."
+      },
+      "description": {
+        "zh": "走 Turso 官方远程 MCP（https://mcp.turso.ai/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建平台令牌。\n可以列数据库和分组、看当前 schema、执行查询，也能建表、改结构、删除数据——Turso 是 SQLite 语义，写操作立刻生效。\n授权按组织维度给，能碰到该组织下你有权限的库；执行 DROP、DELETE 或结构变更前请确认库名和条件，生产库尤其要小心。",
+        "en": "Runs against Turso's official remote MCP server (https://mcp.turso.ai/mcp, Streamable HTTP). Sign in through the browser; no platform token to create.\nList databases and groups, read the current schema, run queries, create tables and delete rows — Turso is SQLite semantics, so writes take effect immediately.\nAccess is granted per organization and covers the databases your account can reach; confirm the database name and filters before DROP, DELETE or schema changes, especially on production."
+      }
+    }
+  }
+}
