@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-devin",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-devin-auth": "0.1.53"
+  }
+}
