@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "amplitude": {
+      "url": "https://mcp.${user_config.AMPLITUDE_HOST}/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

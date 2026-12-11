@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "workos": {
+      "url": "https://mcp.workos.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

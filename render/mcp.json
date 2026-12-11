@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "render": {
+      "url": "https://mcp.render.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.RENDER_API_KEY}"
+      },
+      "timeout": 60
+    }
+  }
+}

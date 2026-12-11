@@ -1,0 +1,29 @@
+{
+  "name": "elastic",
+  "displayName": "Elastic Docs",
+  "version": "1.0.0",
+  "description": "检索 Elastic 官方文档与 REST API 参考：查某个功能怎么用、某个接口有哪些参数、某个字段是什么含义。免登录，打开就能用。",
+  "homepage": "https://www.elastic.co/docs",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Elastic",
+      "sourceUrl": "https://www.elastic.co/docs/_mcp/",
+      "categories": [
+        "development",
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查 Elastic 官方文档与 REST API 参考，免登录。",
+        "en": "Search Elastic documentation and the REST API reference, no sign-in needed."
+      },
+      "description": {
+        "zh": "在 elastic.co/docs 上按意思检索文档页，读某一页的正文和结构，查 REST API 的接口、参数与请求响应字段，写 Elasticsearch 或 Kibana 的调用时不用一边翻文档一边猜。\n这个服务不需要登录，只查公开文档，不接触你的集群和数据，所以不会泄露任何凭据。它查的是文档内容，不是你的索引数据。",
+        "en": "Search the pages on elastic.co/docs semantically, read a page's text and structure, and look up REST API endpoints, parameters and request or response fields, so writing Elasticsearch or Kibana calls does not mean guessing at the documentation.\nThe service needs no sign-in and only reads public documentation: it never touches your clusters or data, so no credentials are involved. It answers questions about the docs, not about your indices."
+      }
+    }
+  }
+}

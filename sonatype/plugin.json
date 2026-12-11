@@ -1,0 +1,37 @@
+{
+  "name": "sonatype",
+  "displayName": "Sonatype Guide",
+  "version": "1.0.0",
+  "description": "查询开源组件的安全情报：某个依赖有没有已知漏洞、修复版本是哪个、有没有更安全的替代版本。用 Sonatype Guide 账号的访问令牌连接。",
+  "homepage": "https://guide.sonatype.com",
+  "userConfig": {
+    "SONATYPE_GUIDE_TOKEN": {
+      "type": "string",
+      "title": "Sonatype Guide 访问令牌",
+      "description": "在 guide.sonatype.com 的账号设置里生成访问令牌，粘贴到这里。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Sonatype",
+      "sourceUrl": "https://guide.sonatype.com",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查开源依赖的漏洞与安全版本，访问令牌连接。",
+        "en": "Check open source dependencies for known vulnerabilities and safer versions."
+      },
+      "description": {
+        "zh": "查开源依赖的已知漏洞、影响范围和修复版本，判断升到哪个版本才安全，选型时对比几个候选组件的安全状况。\n连接用 Sonatype Guide 账号设置里生成的访问令牌，令牌只存在本机，插件里标为敏感项。查询只带组件坐标，不会把项目里的代码或依赖清单整份传出去；结论是安全情报，最终要不要升级还要结合项目实际情况判断。",
+        "en": "Check open source dependencies for known vulnerabilities, affected ranges and fixed versions, decide which version is safe to upgrade to, and compare candidate components when choosing a library.\nConnects with an access token generated in your Sonatype Guide account settings; the token stays on this machine and is marked as sensitive in the plugin. Queries carry component coordinates, not your project code or full dependency listings, and the answers are security intelligence: whether to upgrade is still a project decision."
+      }
+    }
+  }
+}

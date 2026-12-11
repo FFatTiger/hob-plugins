@@ -1,0 +1,37 @@
+{
+  "name": "render",
+  "displayName": "Render",
+  "version": "1.0.0",
+  "description": "管理 Render 上的服务与数据库：查服务与部署、触发部署、看日志与指标、对 Postgres 跑只读 SQL。用 Render 账号里的 API Key 连接。",
+  "homepage": "https://render.com/docs/mcp-server",
+  "userConfig": {
+    "RENDER_API_KEY": {
+      "type": "string",
+      "title": "Render API Key",
+      "description": "在 Render 控制台的 Account Settings 里创建 API Key，可以只授给你要用的那个工作区。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Render",
+      "sourceUrl": "https://github.com/render-oss/render-mcp-server",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查服务与部署、看日志指标、跑只读 SQL，API Key 连接。",
+        "en": "Inspect services, deploys, logs and metrics, and run read-only SQL with an API key."
+      },
+      "description": {
+        "zh": "查 Render 上的服务、部署历史与状态，触发一次部署，拉日志和性能指标，对 Postgres 库跑只读 SQL，排查线上问题时不用来回切控制台。\n连接用你在 Render 账号设置里创建的 API Key，密钥只存在本机，插件里标为敏感项。这把 Key 能访问的范围跟着它的工作区和权限走，创建时可以把权限收窄。改环境变量、触发部署这类动作会动到线上服务，动手前助手会先说清改哪个服务。",
+        "en": "Inspect services, deploy history and status, trigger a deploy, pull logs and metrics, and run read-only SQL against a Postgres database without switching back to the dashboard.\nConnects with an API key you create in your Render account settings; the key stays on this machine and is marked as sensitive in the plugin. What it can reach follows the workspace and permissions you grant the key, which can be narrowed at creation time. Changing environment variables or triggering deploys affects live services, so the assistant says which service it is about to change first."
+      }
+    }
+  }
+}

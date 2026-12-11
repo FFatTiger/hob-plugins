@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "porkbun": {
+      "url": "https://mcp.porkbun.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

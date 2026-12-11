@@ -1,0 +1,42 @@
+{
+  "name": "vanta",
+  "displayName": "Vanta",
+  "version": "1.0.0",
+  "description": "巡检 Vanta 上的合规状态：SOC 2、ISO 27001 等测试的通过情况、证据与待整改项。使用 OAuth 登录 Vanta，地区可在插件页选择。",
+  "homepage": "https://help.vanta.com/en/articles/15461008-vanta-mcp-overview",
+  "userConfig": {
+    "VANTA_HOST": {
+      "type": "string",
+      "title": "Vanta 区域",
+      "description": "MCP 端点按区区分，选你平时登录 Vanta 的那个区。",
+      "default": "vanta.com",
+      "options": [
+        "vanta.com",
+        "eu.vanta.com",
+        "aus.vanta.com"
+      ],
+      "required": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Vanta",
+      "sourceUrl": "https://github.com/VantaInc/vanta-mcp-plugin",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查合规测试状态与证据，OAuth 登录 Vanta。",
+        "en": "Review compliance test status and evidence with Vanta OAuth sign-in."
+      },
+      "description": {
+        "zh": "查 Vanta 上各项合规测试的状态、失败原因和证据，把待整改的项整理出来，跟进 SOC 2、ISO 27001 这类审计前的准备。\n用 OAuth 登录 Vanta 账号，能看什么跟着你的 Vanta 权限走，不用手动申请令牌。Vanta 分美国、欧洲、澳洲三个区，账号在哪个区就在插件页选哪个，选错会连到另一个区的服务。",
+        "en": "Review the status of compliance tests, why they fail and the evidence behind them, collect the items that need remediation, and prepare for audits such as SOC 2 and ISO 27001.\nSigns in with OAuth against Vanta, so visibility follows your own Vanta permissions and no token has to be created by hand. Vanta runs separate US, EU and AUS regions: pick the one your account lives in on the plugin page, or the connection lands on the wrong region."
+      }
+    }
+  }
+}

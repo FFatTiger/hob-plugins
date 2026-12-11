@@ -1,0 +1,29 @@
+{
+  "name": "cockroachdb",
+  "displayName": "CockroachDB Cloud",
+  "version": "1.0.0",
+  "description": "管理 CockroachDB Cloud 集群：查集群与数据库、跑 SQL、看表结构与查询表现、排查分布式事务问题。使用 OAuth 登录 CockroachDB Cloud。",
+  "homepage": "https://docs.cockroachlabs.com/docs/continuum/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Cockroach Labs",
+      "sourceUrl": "https://github.com/cockroachdb/claude-plugin",
+      "categories": [
+        "data",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查集群、跑 SQL、看查询表现，OAuth 登录 CockroachDB Cloud。",
+        "en": "Inspect clusters, run SQL and check query performance with OAuth sign-in."
+      },
+      "description": {
+        "zh": "查 CockroachDB Cloud 上的集群、数据库和表结构，跑 SQL 查数据，看一条查询为什么慢、某个分布式事务pattern 有什么代价，做多区域部署和 schema 变更前先评估风险。\n用 OAuth 登录 CockroachDB Cloud 账号，权限跟着你的组织角色走，不用手动申请密钥。用 SQL 改数据、改 schema 是不可逆的，助手会先把要执行的语句和影响范围说清楚。",
+        "en": "Inspect CockroachDB Cloud clusters, databases and table schemas, run SQL, look into why a query is slow, weigh the cost of a transaction pattern, and assess risk before a multi-region deployment or schema change.\nSigns in with OAuth against CockroachDB Cloud, so access follows your organization role and no key has to be created by hand. Changing data or schema with SQL cannot be undone, so the assistant states the statement and its impact first."
+      }
+    }
+  }
+}

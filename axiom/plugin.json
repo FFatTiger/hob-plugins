@@ -1,0 +1,41 @@
+{
+  "name": "axiom",
+  "displayName": "Axiom",
+  "version": "1.0.0",
+  "description": "用 APL 查询 Axiom 里的日志、事件与追踪数据，看数据集和查询结果，排查线上问题。使用 OAuth 登录 Axiom，区域可在插件页选择。",
+  "homepage": "https://axiom.co/platform/mcp",
+  "userConfig": {
+    "AXIOM_HOST": {
+      "type": "string",
+      "title": "Axiom 区域",
+      "description": "MCP 端点按区区分，选你的组织所在的那个区。",
+      "default": "axiom.co",
+      "options": [
+        "axiom.co",
+        "eu.axiom.co"
+      ],
+      "required": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Axiom",
+      "sourceUrl": "https://github.com/axiomhq/mcp-server-axiom",
+      "categories": [
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "用 APL 查日志与追踪数据，OAuth 登录 Axiom。",
+        "en": "Query logs and traces with APL through Axiom OAuth sign-in."
+      },
+      "description": {
+        "zh": "用 APL 查询 Axiom 上的日志、事件和追踪数据，按时间范围和服务过滤，看数据集结构和查询结果，定位一条报错背后的上下文。\n用 OAuth 登录 Axiom 账号，能看什么跟着你的 Axiom 权限走，不用手动申请 API Token。美国区和欧洲区是两套端点，账号在哪个区就在插件页选哪个。日志里常带请求上下文和用户标识，注意按公司的数据规范使用。",
+        "en": "Query logs, events and traces in Axiom with APL, filter by time range and service, inspect dataset structure and results, and find the context behind an error.\nSigns in with OAuth against Axiom, so visibility follows your own permissions and no API token has to be created by hand. US and EU run separate endpoints: pick your region on the plugin page. Logs often carry request context and user identifiers, so follow your company's data rules."
+      }
+    }
+  }
+}

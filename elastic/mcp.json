@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elastic": {
+      "url": "https://www.elastic.co/docs/_mcp/",
+      "timeout": 60
+    }
+  }
+}

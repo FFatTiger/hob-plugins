@@ -1,0 +1,28 @@
+{
+  "name": "postman",
+  "displayName": "Postman",
+  "version": "1.0.0",
+  "description": "查看 Postman 的集合、环境与接口文档，检索工作区里的 API 资产并生成请求。使用 OAuth 登录 Postman，不用手动申请密钥。",
+  "homepage": "https://learning.postman.com/docs/developer/postman-api/postman-mcp-server/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Postman",
+      "sourceUrl": "https://github.com/postmanlabs/postman-plugin",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查集合、环境与接口文档，OAuth 登录 Postman。",
+        "en": "Browse collections, environments and API docs with Postman OAuth sign-in."
+      },
+      "description": {
+        "zh": "浏览 Postman 工作区里的集合、环境与接口文档，找出某个接口的定义和示例，把请求拼出来或生成调用代码。\n用 OAuth 登录 Postman 账号，能看什么跟着你自己的工作区权限走，不用手动申请密钥。环境里常放着测试用的密钥和令牌，注意别让助手把它们抄进聊天或提交到仓库。",
+        "en": "Browse collections, environments and API documentation in your Postman workspace, find how an endpoint is defined and build the request or code to call it.\nSigns in with OAuth against Postman, so visibility follows your own workspace permissions and no key has to be created by hand. Environments often hold test keys and tokens, so keep the assistant from copying them into the chat or into a repository."
+      }
+    }
+  }
+}

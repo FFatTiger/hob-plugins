@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vanta": {
+      "url": "https://mcp.${user_config.VANTA_HOST}/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

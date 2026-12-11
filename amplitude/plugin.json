@@ -1,0 +1,41 @@
+{
+  "name": "amplitude",
+  "displayName": "Amplitude",
+  "version": "1.0.0",
+  "description": "查询 Amplitude 的产品分析数据：事件与用户属性、留存、漏斗与图表，做增长和留存分析。使用 OAuth 登录 Amplitude，数据区可在插件页选择。",
+  "homepage": "https://amplitude.com/docs/analytics/amplitude-mcp",
+  "userConfig": {
+    "AMPLITUDE_HOST": {
+      "type": "string",
+      "title": "Amplitude 数据区",
+      "description": "MCP 端点按数据区区分，选你的项目所在的那个区。",
+      "default": "amplitude.com",
+      "options": [
+        "amplitude.com",
+        "eu.amplitude.com"
+      ],
+      "required": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Amplitude",
+      "sourceUrl": "https://github.com/amplitude/mcp-marketplace",
+      "categories": [
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查事件、留存与漏斗，OAuth 登录 Amplitude。",
+        "en": "Query events, retention and funnels with Amplitude OAuth sign-in."
+      },
+      "description": {
+        "zh": "按项目和事件查 Amplitude 里的产品数据，算留存、漏斗和趋势，看图表和用户分群，做增长分析时不用一步步点界面。\n用 OAuth 登录 Amplitude 账号，能看什么跟着你的 Amplitude 权限走，不用手动申请密钥。数据在美国区和欧洲区是分开的，账号在哪个区就在插件页选哪个。产品数据涉及真实用户行为，注意按公司的数据规范使用。",
+        "en": "Query product analytics by project and event, compute retention, funnels and trends, and read charts and cohorts without clicking through the UI.\nSigns in with OAuth against Amplitude, so visibility follows your own Amplitude permissions and no key has to be created by hand. US and EU data live in separate regions: pick yours on the plugin page. The data covers real user behavior, so follow your company's data rules."
+      }
+    }
+  }
+}
