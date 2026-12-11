@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "coingecko": {
+      "url": "https://mcp.api.coingecko.com/mcp",
+      "timeout": 60
+    }
+  }
+}

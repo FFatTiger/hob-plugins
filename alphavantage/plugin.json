@@ -1,0 +1,29 @@
+{
+  "name": "alphavantage",
+  "displayName": "Alpha Vantage",
+  "version": "1.0.0",
+  "description": "接入 Alpha Vantage 官方托管的远程 MCP 服务，查美股、外汇、加密资产行情，公司财报与技术指标，以及宏观经济数据。用浏览器登录 Alpha Vantage 完成授权（OAuth 动态注册客户端），不需要自己粘贴 API Key。",
+  "homepage": "https://www.alphavantage.co/documentation",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Alpha Vantage",
+      "sourceUrl": "https://github.com/alphavantage/alpha_vantage_mcp",
+      "categories": [
+        "finance",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Alpha Vantage 官方远程 MCP：股票、外汇、加密行情，财报与技术指标，宏观经济数据，浏览器一键授权。",
+        "en": "Connect Alpha Vantage's official remote MCP server for equities, FX and crypto quotes, fundamentals and technical indicators, plus macro data. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Alpha Vantage 官方远程 MCP（https://mcp.alphavantage.co/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己复制 API Key。\n覆盖股票、外汇和加密资产的实时与历史行情，公司财报、技术指标和宏观经济序列，适合让助手做数据整理和比较。\n免费档每天只有很少的调用次数，超额会停或需要升级套餐；数据是 Alpha Vantage 的行情，不构成投资建议，别拿它做自动交易决策的最后一道判断。",
+        "en": "Runs against Alpha Vantage's official remote MCP server (https://mcp.alphavantage.co/mcp, Streamable HTTP). Sign in through the browser; no API key to paste.\nIt covers equity, FX and crypto quotes, fundamentals, technical indicators and macro series, which is what you want when an assistant has to assemble and compare market data.\nThe free tier allows only a small number of calls per day and stops or asks for an upgrade beyond it. The numbers are Alpha Vantage's market data, not investment advice, so do not let them be the final word in automated trading."
+      }
+    }
+  }
+}

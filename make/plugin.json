@@ -1,0 +1,29 @@
+{
+  "name": "make",
+  "displayName": "Make",
+  "version": "1.0.0",
+  "description": "接入 Make（原 Integromat）官方托管的远程 MCP 服务，把你在 Make 里搭好的 Scenario 当成工具交给助手运行，也能查 Scenario 结构、执行记录和可用应用。用浏览器登录 Make 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://www.make.com/en/help/apps/make-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Make",
+      "sourceUrl": "https://github.com/integromat/make-skills",
+      "categories": [
+        "productivity",
+        "other"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Make 官方远程 MCP：把 Make 里搭好的 Scenario 交给助手运行，并查结构、执行记录与可用应用。浏览器一键授权。",
+        "en": "Connect Make's official remote MCP server so assistants can run the scenarios you built in Make and inspect their structure, runs and apps. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Make 官方远程 MCP（https://mcp.make.com/v2，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n把一个 Scenario 当成一个工具：助手能列出并运行你选定的 Scenario，也能读它们的结构、模块和最近执行记录，用来排查为什么没跑通。\n**运行 Scenario 等于按下你在 Make 里接的那串自动化**：可能发邮件、写表格、改 CRM、下单，一环扣一环，而且消耗你 Make 套餐里的 operations 额度。授权时只勾选需要让助手碰的 Scenario；涉及外发消息或改动生产数据的流程，先人工跑一次确认。",
+        "en": "Runs against Make's official remote MCP server (https://mcp.make.com/v2, Streamable HTTP). Sign in through the browser; no API key.\nEach scenario becomes a tool: the assistant can list and run the scenarios you pick, and read their structure, modules and recent runs when you are debugging why one failed.\n**Running a scenario presses the automation you built in Make**, which can send mail, write sheets, update a CRM or place an order, link by link, and consumes operations from your Make plan. Enable only the scenarios the assistant should touch, and dry-run anything that sends messages or writes production data."
+      }
+    }
+  }
+}

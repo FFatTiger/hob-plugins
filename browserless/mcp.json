@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "browserless": {
+      "url": "https://mcp.browserless.io/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

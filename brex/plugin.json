@@ -1,0 +1,28 @@
+{
+  "name": "brex",
+  "displayName": "Brex",
+  "version": "1.0.0",
+  "description": "接入 Brex 官方远程 MCP 服务，让助手查公司卡、交易、报销、预算、供应商与总账，也能写费用、记账记录和自定义字段。用浏览器登录 Brex 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://developer.brex.com/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Brex",
+      "sourceUrl": "https://developer.brex.com/docs/mcp",
+      "categories": [
+        "finance"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Brex 官方远程 MCP：查公司卡、交易、报销、预算与总账，写费用记录与自定义字段。浏览器授权，涉及企业财务数据。",
+        "en": "Connect Brex's official remote MCP server: company cards, transactions, expenses, budgets and the GL, plus writing expense records and custom fields. OAuth sign-in; corporate finance data."
+      },
+      "description": {
+        "zh": "走 Brex 官方远程 MCP（https://api.brex.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n**这是企业财务与公司卡接口**：能读公司卡与交易明细、报销单、预算、供应商、法人和总账集成，也能写费用记录、记账记录和自定义字段值。授权时 Brex 会一并下发读和写作用域，能看到和改动的是你这家公司的真实账务数据。\n写操作会进到会计和报销流程里，改动上游系统、影响同事的报销与审批，事后回滚往往要人工处理。只在你确认公司允许第三方 AI 客户端访问这些数据时登录；涉及金额、供应商和记账科目的写入，先让助手把要改的内容列出来给你确认。",
+        "en": "Runs against Brex's official remote MCP server (https://api.brex.com/mcp, Streamable HTTP). Sign in through the browser; no API key.\n**This is corporate finance and company-card data.** It reads cards and transactions, expenses, budgets, vendors, legal entities and accounting integrations, and writes expense records, GL records and custom field values. Brex grants read and write scopes together, and the data is your real company ledger.\nWrites flow into accounting and reimbursement processes, affect colleagues' approvals, and are painful to unwind. Sign in only if your company allows an AI client to touch this data, and have the assistant show you the exact record before it changes amounts, vendors or GL accounts."
+      }
+    }
+  }
+}

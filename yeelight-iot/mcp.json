@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "yeelight-iot": {
+      "url": "https://api.yeelight.com/apis/mcp_server/v1/mcp",
+      "headers": {
+        "Authorization": "${user_config.YEELIGHT_AUTHORIZATION}"
+      },
+      "timeout": 30
+    }
+  }
+}

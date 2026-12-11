@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "alphavantage": {
+      "url": "https://mcp.alphavantage.co/mcp",
+      "oauth": {},
+      "timeout": 45
+    }
+  }
+}

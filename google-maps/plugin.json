@@ -1,0 +1,38 @@
+{
+  "name": "google-maps",
+  "displayName": "Google Maps",
+  "version": "1.0.0",
+  "description": "接入 Google 官方托管的 Maps Grounding Lite MCP 服务：地点搜索、路线规划、沿途搜索、名称与地图链接解析、天气查询。填你自己的 Google Maps Platform API Key，并按调用量计入你的账单。",
+  "homepage": "https://developers.google.com/maps/ai/grounding-lite",
+  "userConfig": {
+    "GOOGLE_MAPS_API_KEY": {
+      "type": "string",
+      "title": "Google Maps Platform API Key",
+      "description": "在 [Google Cloud 控制台](https://console.cloud.google.com/apis/credentials)创建 API Key，并启用 Maps Grounding Lite 与 Places API 等所需服务；建议给这个 Key 设置配额上限和 API 限制。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Google",
+      "sourceUrl": "https://developers.google.com/maps/ai/grounding-lite",
+      "categories": [
+        "search",
+        "other"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Google 官方 Maps Grounding Lite MCP：地点搜索、路线、沿途搜索、地理解析与天气。用你自己的 API Key，按调用计费。",
+        "en": "Connect Google's official Maps Grounding Lite MCP server: place search, routes, along-route search, place resolution and weather. Bring your own API key; billed per call."
+      },
+      "description": {
+        "zh": "接入 Google 官方托管的 Maps Grounding Lite MCP（https://mapstools.googleapis.com/mcp，Streamable HTTP，无状态服务）。\n提供地点搜索、路线规划、沿途搜索、名称解析、地图链接解析和天气查询六个工具。Key 由你自己在 Google Cloud 控制台创建：启用对应的 Maps Grounding Lite 与 Places 等 API，然后把这个 Key 填进插件，插件把它放在 X-Goog-Api-Key 请求头里交给 Google（不带 Key 调用会直接返回 Permission denied）。\n**按调用量计费**：超出每月免费额度后每千次调用会产生费用，路线和 places 类接口各有自己的价目；建议给这个 Key 单独设配额上限并限制可用 API。你搜索的地点、路线和天气查询都会发到 Google。",
+        "en": "Connects to Google's hosted Maps Grounding Lite MCP server (https://mapstools.googleapis.com/mcp, Streamable HTTP, stateless).\nIt exposes six tools: place search, routes, search along a route, name resolution, map-link resolution and weather. Create the key yourself in Google Cloud (enable the matching Maps Grounding Lite and Places APIs) and paste it here; the plugin sends it as the X-Goog-Api-Key header, because calls without a key come back as Permission denied.\n**You pay per call.** Beyond the monthly free credit each Places and Routes call costs money at its own rate, so cap the key with quotas and an API allowlist. Every place, route and weather lookup leaves for Google."
+      }
+    }
+  }
+}

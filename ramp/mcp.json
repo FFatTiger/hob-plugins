@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ramp": {
+      "url": "https://mcp.ramp.com/mcp",
+      "oauth": {},
+      "timeout": 45
+    }
+  }
+}

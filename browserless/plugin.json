@@ -1,0 +1,29 @@
+{
+  "name": "browserless",
+  "displayName": "Browserless",
+  "version": "1.0.0",
+  "description": "接入 Browserless 官方托管的远程 MCP 服务，让助手在云端无头 Chrome 里打开网页、执行脚本、截图和导出 PDF。用浏览器登录 Browserless 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.browserless.io",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Browserless",
+      "sourceUrl": "https://github.com/browserless/cursor-mcp-plugin",
+      "categories": [
+        "search",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Browserless 官方远程 MCP：在云端无头 Chrome 里抓页面、跑脚本、截图、导出 PDF，浏览器一键授权。",
+        "en": "Connect Browserless' official remote MCP server: render pages, run scripts, capture screenshots and PDFs in cloud headless Chrome. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Browserless 官方远程 MCP（https://mcp.browserless.io/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n抓取、截图和 PDF 都在 Browserless 的云端浏览器里完成：你要访问的网址、页面内容，以及助手交给它的脚本，都会发到 Browserless 的服务器上执行，不走这台机器。\n用量按你 Browserless 账号的并发数和执行时间计费，超出套餐会扣额度或产生费用。要抓需要登录的页面时，等于把那份会话内容交给第三方浏览器，请先想清楚数据能不能出这台机器。",
+        "en": "Runs against Browserless' official remote MCP server (https://mcp.browserless.io/mcp, Streamable HTTP). Sign in through the browser; no API key.\nEvery render, screenshot and PDF happens in Browserless' cloud browser: the URLs you open, the page content and any script handed to it leave this machine and execute on their servers.\nUsage is billed against your Browserless plan by concurrency and execution time, so heavy scraping drains quota or costs money. Scraping a logged-in page means that session content reaches a third party, so decide that deliberately."
+      }
+    }
+  }
+}

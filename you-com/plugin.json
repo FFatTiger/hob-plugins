@@ -1,0 +1,28 @@
+{
+  "name": "you-com",
+  "displayName": "You.com 搜索与研究",
+  "version": "1.0.0",
+  "description": "接入 You.com 官方托管的远程 MCP 服务，给助手补上带引用的联网搜索、网页抽取、深度研究和财经检索。用浏览器登录 You.com 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.you.com",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "You.com",
+      "sourceUrl": "https://docs.you.com",
+      "categories": [
+        "search"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 You.com 官方远程 MCP：带引用的联网搜索、网页抽取、深度研究与财经检索，浏览器一键授权。",
+        "en": "Connect You.com's official remote MCP server for cited web search, page extraction, deep research and finance lookups. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 You.com 官方远程 MCP（https://api.you.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n提供联网搜索、网页内容抽取，以及 You.com 的深度研究和财经检索能力，结果带引用来源，适合用来核事实、追资料。授权后实际可用的工具以你的 You.com 套餐为准。\n助手拿去搜索的每句话、以及它打开的每个网址都会发到 You.com；搜索与研究的调用计入你账号的额度。You.com 另有一个免登录的更轻量端点（https://api.you.com/mcp/free，只有搜索/抽取类工具且限流更紧），本插件连的是需要登录的完整端点。",
+        "en": "Runs against You.com's official remote MCP server (https://api.you.com/mcp, Streamable HTTP). Sign in through the browser; no API key.\nIt adds cited web search, page extraction, plus You.com's deep research and finance lookups, which is the point for fact-checking and sourcing work. The exact tool set follows your You.com plan.\nEvery query and every URL the assistant opens is sent to You.com, and calls count against your plan quota. You.com also exposes a lighter keyless endpoint (https://api.you.com/mcp/free, search and extract only, tighter rate limits); this plugin uses the full signed-in endpoint."
+      }
+    }
+  }
+}

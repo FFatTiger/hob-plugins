@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "you-com": {
+      "url": "https://api.you.com/mcp",
+      "oauth": {},
+      "timeout": 45
+    }
+  }
+}

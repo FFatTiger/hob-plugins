@@ -1,0 +1,28 @@
+{
+  "name": "cal-com",
+  "displayName": "Cal.com 日程预约",
+  "version": "1.0.0",
+  "description": "接入 Cal.com 官方托管的远程 MCP 服务，让助手查你的可预约时段、已有日程和预约类型，也能代人预约、改期和取消。用浏览器登录 Cal.com 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://cal.com/ai",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Cal.com",
+      "sourceUrl": "https://github.com/calcom/cursor-plugin",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Cal.com 官方远程 MCP：查可约时段、日程与预约类型，代人预约、改期、取消。浏览器一键授权，改期会通知参会人。",
+        "en": "Connect Cal.com's official remote MCP server: availability, bookings and event types, plus booking, rescheduling and cancelling. OAuth sign-in; changes notify attendees."
+      },
+      "description": {
+        "zh": "走 Cal.com 官方远程 MCP（https://mcp.cal.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n用来查空档、看已有预约、按预约类型创建会议，也能改期和取消。\n**改期和取消会真的发邮件给外部参会人**，一旦发出就收不回来；约错人、约错时区也要由你来收拾。让助手动日程前，先确认参与者、时间、时区和哪个预约类型，尤其是跨时区的会议。",
+        "en": "Runs against Cal.com's official remote MCP server (https://mcp.cal.com/mcp, Streamable HTTP). Sign in through the browser; no API key.\nUse it to read free slots and existing bookings, create meetings from an event type, and reschedule or cancel them.\n**Reschedules and cancellations really email outside attendees** and cannot be recalled, and a wrong guest or timezone lands on you to fix. Before letting an assistant touch the calendar, confirm the attendee, the time, the timezone and the event type, especially across timezones."
+      }
+    }
+  }
+}

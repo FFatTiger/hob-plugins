@@ -1,0 +1,29 @@
+{
+  "name": "plaid",
+  "displayName": "Plaid",
+  "version": "1.0.0",
+  "description": "接入 Plaid 官方托管的远程 MCP 服务，让助手用 Plaid Dashboard 里的排障与统计工具调试 Item、看 Link 转化数据和用量指标，需要生产权限的团队账号。用浏览器登录 Plaid 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://plaid.com/docs/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Plaid",
+      "sourceUrl": "https://plaid.com/docs/",
+      "categories": [
+        "finance",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Plaid 官方远程 MCP：用 Dashboard 的排障与统计工具调试 Item、看 Link 转化和用量指标。浏览器一键授权，需生产权限。",
+        "en": "Connect Plaid's official remote MCP server to debug Items and inspect Link conversion and usage metrics from the Dashboard. Browser sign-in with OAuth; a production-approved team is required."
+      },
+      "description": {
+        "zh": "走 Plaid 官方远程 MCP（https://mcp.plaid.com/mcp，Streamable HTTP），点登录在浏览器里授权 Plaid Dashboard 即可，不需要 API Key。\n它给的是 Plaid Dashboard 里的排障与统计工具：调试 Item、看 Link 转化数据、查用量指标，用来定位「这个 Item 为什么挂」「Link 在哪一步掉人」。Plaid 官方文档写明这套 Dashboard MCP 只面向生产数据、且团队得已开通至少一个产品的生产权限，同时标注它仍在开发中：可能有不兼容改动、支持有限。\n**背后是真实的银行账户数据**：即便只是看诊断与统计，也会触及你团队生产环境里的 Item 和用户标识，别把真实用户的明细贴进对话。官方另一种接法是用 client_credentials 取 mcp:dashboard 作用域的令牌走 API 集成，本插件走的是浏览器交互授权。",
+        "en": "Runs against Plaid's official remote MCP server (https://mcp.plaid.com/mcp, Streamable HTTP). Sign in to the Plaid Dashboard through the browser; no API key.\nWhat you get are Dashboard diagnostics and analytics tools: debugging Items, Link conversion data and usage metrics, which is how you answer \"why is this Item broken\" or \"where does Link drop people\". Plaid's docs say this Dashboard MCP works with production data only and needs a team already approved for at least one product's production access, and they flag it as under active development with possible breaking changes and limited support.\n**Real bank-account data sits behind it.** Even diagnostics and analytics reach production Items and user identifiers, so keep real users' records out of the conversation. Plaid's other path mints a client_credentials token with the mcp:dashboard scope for API integrations; this plugin uses the interactive browser sign-in."
+      }
+    }
+  }
+}

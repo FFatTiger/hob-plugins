@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "brex": {
+      "url": "https://api.brex.com/mcp",
+      "oauth": {},
+      "timeout": 45
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "yeelight-iot",
+  "displayName": "Yeelight 易来智能照明",
+  "version": "1.0.0",
+  "description": "接入 Yeelight 官方托管的 IoT MCP 服务，让助手读家庭/区域/房间/设备的实时状态，控制开关、亮度、色温、颜色和窗帘，执行场景。需要你从 Yeelight Pro App 拿一个 MCP 授权令牌填进插件；它直接改变家里真实设备的运行状态。",
+  "homepage": "https://github.com/Yeelight/yeelight-iot-mcp",
+  "userConfig": {
+    "YEELIGHT_AUTHORIZATION": {
+      "type": "string",
+      "title": "Yeelight 授权令牌",
+      "description": "在 Yeelight Pro App 首页右上角「+」→「MCP 授权」拿令牌（官方 `yeelight-home setup` 也能扫码授权）。填原始令牌或以 Bearer 开头的值都可以。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Yeelight",
+      "sourceUrl": "https://github.com/Yeelight/yeelight-iot-mcp",
+      "categories": [
+        "home"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Yeelight 官方 IoT MCP：读家庭与设备实时状态，控制开关、亮度、色温、颜色、窗帘与场景。真实设备控制，需填授权令牌。",
+        "en": "Connect Yeelight's official IoT MCP server: live home and device state, plus switching, brightness, colour temperature, colour, curtains and scenes. Real device control; needs an authorization token."
+      },
+      "description": {
+        "zh": "走 Yeelight 官方托管的 IoT MCP（https://api.yeelight.com/apis/mcp_server/v1/mcp，Streamable HTTP）。令牌在 Yeelight Pro App 里拿：首页右上角「+」→「MCP 授权」，官方也提供 `yeelight-home` 命令行扫码授权；把拿到的值原样填进来即可（带不带 `Bearer` 前缀都行）。没有令牌时端点只回一句「缺少或无效的Token」，本插件不做 OAuth 登录。另外，这个端点只校验请求头有没有值：令牌填错时工具列表照样拉得出来，真正调用才报错，看到工具列表不代表令牌可用。\n**这会动你家里的真实设备**：开灯关灯、调亮度色温和颜色、拉窗帘、执行场景，都会立刻作用在实物上，也会影响同一屋檐下的其他人——半夜被灯亮醒的那种影响。官方服务的写操作默认走 dry-run 再确认，本插件不改变这个行为，但你自己的确认仍然要看清设备名和场景。\n官方把能力拆成两个服务：本插件接的 IoT MCP 负责实时状态和聚焦控制；家庭/房间/设备的完整管理与自动化在 Yeelight Metadata MCP 上，不在本插件里。令牌等同于你账号的照明控制权，泄露后别人也能开关你的灯。",
+        "en": "Runs against Yeelight's official hosted IoT MCP server (https://api.yeelight.com/apis/mcp_server/v1/mcp, Streamable HTTP). Get the token in the Yeelight Pro app: top-right \"+\" on the home screen, then \"MCP Authorization\" (the official `yeelight-home` CLI can also do it by QR scan), and paste the value as-is with or without the `Bearer` prefix. Without a token the endpoint only answers \"missing or invalid Token\"; this plugin does not run an OAuth login. Note the gateway only checks that the header has a value: a wrong token still lists tools and only fails when a tool is called, so a visible tool list does not prove the token works.\n**This moves real hardware in your home.** Switching, dimming, colour temperature, colour, curtains and scenes take effect on physical devices immediately and affect everyone under the same roof — including the people woken at 2am. The official service dry-runs and confirms writes by default; this plugin does not change that, but still read the device and scene names before confirming.\nYeelight splits the product into two services: the IoT MCP this plugin uses covers live state and focused control, while full home/room/device management lives in the Yeelight Metadata MCP and is not included here. The token is control over your lighting, so a leak lets someone else switch your lights."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "airwallex",
+  "displayName": "Airwallex 空中云汇",
+  "version": "1.0.0",
+  "description": "接入 Airwallex 官方沙箱开发者 MCP 服务，让助手查余额、全球账户、卡与交易，并按官方能力创建收款人、发卡、发起转账、改账单。用浏览器登录 Airwallex 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://www.airwallex.com/docs/developer-tools/ai-tools/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Airwallex",
+      "sourceUrl": "https://www.airwallex.com/docs/developer-tools/ai-tools/mcp-server",
+      "categories": [
+        "finance"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Airwallex 官方沙箱 MCP：查余额、账户、卡与交易，创建收款人、发卡、转账、改账单。浏览器授权，涉及资金与卡操作。",
+        "en": "Connect Airwallex's official sandbox MCP server: balances, accounts, cards and transactions, plus creating beneficiaries, cards, transfers and billing changes. OAuth sign-in; money and card actions."
+      },
+      "description": {
+        "zh": "走 Airwallex 官方沙箱开发者 MCP（https://mcp.sandbox.airwallex.com/developer，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n**这是涉及真实资金与证件的财务接口**：除了查余额、全球账户、虚拟卡和交易，它还能创建收款人与供应商、发卡、发起转账、修改账单和订阅。授权时 Airwallex 会按你的账号一次性下发读和写两类作用域，本插件不额外收窄，能做什么取决于你登录的账号权限。\n**本插件连的是沙箱端点**，资金、卡和收款人都是模拟数据，适合先把流程和权限跑通；真实资金操作请在 Airwallex 生产环境自行评估。任何涉及金额、币种、收款方、卡号的操作都应由你确认后再让助手执行，这类动作多半不可撤销，也可能触发真实的合规审查。",
+        "en": "Runs against Airwallex's official sandbox developer MCP server (https://mcp.sandbox.airwallex.com/developer, Streamable HTTP). Sign in through the browser; no API key.\n**This is a money and identity surface.** Besides balances, global accounts, cards and transactions, it creates beneficiaries and vendors, issues cards, starts transfers and edits billing. Airwallex grants the full read and write scope set for the account you sign in with, and this plugin does not narrow it further.\n**This plugin points at the sandbox endpoint**, so money, cards and beneficiaries are simulated: good for proving a flow and its permissions, not for live movement. Treat amount, currency, payee, card and billing changes as actions that need your confirmation, because they are hard to undo and can trigger real compliance checks in production."
+      }
+    }
+  }
+}
