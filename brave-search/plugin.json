@@ -1,0 +1,48 @@
+{
+  "name": "brave-search",
+  "displayName": "Brave Search",
+  "version": "1.0.0",
+  "description": "Independent web, news, image and video search through Brave's official @brave/brave-search-mcp-server, run locally on your machine. Needs a Brave Search API key (free tier available) and Node.js 20 or newer; npx downloads the pinned 2.2.0 release on first start.",
+  "homepage": "https://github.com/brave/brave-search-mcp-server",
+  "userConfig": {
+    "API_KEY": {
+      "type": "string",
+      "title": "API Key",
+      "description": "Brave Search API 控制台（api-dashboard.search.brave.com）里创建订阅后复制的 API Key。",
+      "required": true,
+      "sensitive": true
+    },
+    "DISABLED_TOOLS": {
+      "type": "string",
+      "title": "要隐藏的工具（可选）",
+      "description": "例如 brave_local_search, brave_video_search。留空表示上游默认的全部工具；用逗号分隔。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Brave",
+      "sourceUrl": "https://github.com/brave/brave-search-mcp-server",
+      "categories": [
+        "search"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "reviewedVersion": "2.2.0",
+      "summary": {
+        "zh": "Brave 官方搜索 MCP 本机运行：独立索引的网页、新闻、图片、视频与本地商户搜索。",
+        "en": "Brave's official search MCP, run locally: independent-index web, news, image, video and local results."
+      },
+      "description": {
+        "zh": "接入 Brave 官方的开源搜索 MCP（@brave/brave-search-mcp-server），用你申请的 API Key 查询网页、新闻、图片、视频和本地商户，返回带标题、链接和摘要的结构化结果。\n由 Brave 官方包 2.2.0 提供，本插件在本机用 npx 运行固定版本：首次启动会从 npm 下载依赖，需要本机 Node.js ≥ 20。\nDISABLED_TOOLS 可以隐藏不想暴露的工具；不填就用上游默认的全部工具。\n运行前提与权限：需要自备 Brave Search API Key（有免费额度，超额按量计费）；所有查询都会带着你的 Key 发到 Brave 的服务器，属于对外网络请求，产生的额度和费用由你的账号承担。",
+        "en": "Connects Brave's official open-source search MCP (@brave/brave-search-mcp-server) and uses your own API key to query web, news, image, video and local results, returning structured titles, links and snippets.\nIt runs the pinned 2.2.0 release of the official Brave package with npx on this machine: the first start downloads dependencies from npm and needs Node.js 20 or newer.\nDISABLED_TOOLS hides tools you do not want exposed; leave it empty for upstream's default set.\nPrerequisites and permissions: you need your own Brave Search API key (there is a free tier; beyond it Brave bills per query). Every query leaves your machine for Brave's servers with your key, and the quota and charges are billed to your account."
+      },
+      "risk": {
+        "zh": "本插件在运行 Hob 的机器上用 npx 启动 @brave/brave-search-mcp-server@2.2.0（MIT，GitHub brave/brave-search-mcp-server），需要本机 Node.js ≥ 20，首次启动会从 npm 下载依赖（已禁用安装脚本）。API Key 只交给这个本机子进程，不会写进命令行；但助手可以用你的 Key 发起任意搜索，查询内容会发送到 Brave，并按你的订阅计费。搜索结果来自 Brave 的索引，可能不完整或过时。",
+        "en": "This plugin starts @brave/brave-search-mcp-server@2.2.0 (MIT, github.com/brave/brave-search-mcp-server) with npx on the machine running Hob. It needs Node.js 20 or newer and downloads dependencies from npm on first start with install scripts disabled. The API key is handed only to that local child process and never appears on a command line, but assistants can run any search with your key: query text goes to Brave and counts against your plan. Results come from Brave's index and can be incomplete or out of date."
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "qweather",
+  "displayName": "和风天气",
+  "version": "1.0.0",
+  "description": "Hourly and multi-day forecasts, air quality, weather warnings and city lookup from QWeather (和风天气) through the community qweather-mcp, run locally with your own QWeather credentials. Accepts either an API Key or JWT (project ID + credential ID + Ed25519 private key file). Needs Node.js 20 or newer; npx downloads the pinned 2.1.0 release on first start.",
+  "homepage": "https://github.com/overstarry/qweather-mcp",
+  "userConfig": {
+    "API_KEY": {
+      "type": "string",
+      "title": "API Key（旧版鉴权）",
+      "description": "和风天气控制台里的 API Key（X-QW-Api-Key）。新版项目改用 JWT 时这里留空，改填下面三项。"
+    },
+    "API_BASE": {
+      "type": "string",
+      "title": "API 地址",
+      "description": "默认 https://devapi.qweather.com；用专属 API Host（形如 abc.re.qweatherapi.com）或代理时改这里。",
+      "default": "https://devapi.qweather.com"
+    },
+    "PROJECT_ID": {
+      "type": "string",
+      "title": "JWT 项目 ID（可选）"
+    },
+    "KEY_ID": {
+      "type": "string",
+      "title": "JWT 凭据 ID（可选）"
+    },
+    "PRIVATE_KEY_PATH": {
+      "type": "file",
+      "title": "JWT 私钥文件（可选）",
+      "description": "和风天气生成的 Ed25519 私钥 PEM 文件。私钥只给路径，本插件不会读取或回显里面的内容。"
+    },
+    "DEVELOPER_ID": {
+      "type": "string",
+      "title": "开发者 ID（可选）",
+      "description": "填了会作为 JWT 的 iss 声明；老项目可以留空。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "overstarry",
+      "sourceUrl": "https://github.com/overstarry/qweather-mcp",
+      "categories": [
+        "other"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "2.1.0",
+      "summary": {
+        "zh": "和风天气本机接入：小时级与多日预报、空气质量、气象预警和城市查询。",
+        "en": "QWeather run locally: hourly and multi-day forecasts, air quality, warnings and city lookup."
+      },
+      "description": {
+        "zh": "查询国内城市的天气：实时天气、逐小时与多日预报、空气质量、气象预警，以及城市/经纬度地名查询。数据来自和风天气（QWeather）API。\n由社区项目 qweather-mcp 2.1.0 提供，本插件在本机用 npx 运行固定版本：首次启动会从 npm 下载依赖，需要本机 Node.js ≥ 20。\n鉴权有两种：填 API Key（旧版，请求头 X-QW-Api-Key），或者把 JWT 的 PROJECT_ID、KEY_ID、PRIVATE_KEY_PATH 三项一起填上（新版控制台项目）。私钥只以文件路径形式交给子进程，不会写进命令行或日志。\n运行前提与权限：需要自备和风天气账号和 API Host；每次查询都会带着你的凭据请求和风天气服务器，按你的订阅额度计费。天气数据仅供参考，预警信息请以官方发布为准。",
+        "en": "Looks up weather for Chinese cities: current conditions, hourly and multi-day forecasts, air quality, weather warnings, plus city and coordinate lookup. Data comes from the QWeather API.\nProvided by the community project qweather-mcp 2.1.0 and run pinned with npx on this machine: the first start downloads dependencies from npm and needs Node.js 20 or newer.\nTwo ways to authenticate: an API key (legacy, sent as the X-QW-Api-Key header), or the JWT trio PROJECT_ID, KEY_ID and PRIVATE_KEY_PATH (newer console projects). The private key is handed to the child process as a file path only, never on a command line or in logs.\nPrerequisites and permissions: you need your own QWeather account and API host. Each lookup calls QWeather's servers with your credentials and counts against your plan. Forecasts are informational; rely on official bulletins for warnings."
+      },
+      "risk": {
+        "zh": "非官方社区插件：由个人开发者维护的 qweather-mcp 2.1.0（ISC，GitHub overstarry/qweather-mcp），我们审过这个版本，不随上游自动升级。插件在运行 Hob 的机器上用 npx 启动它，需要本机 Node.js ≥ 20，首次启动会从 npm 下载依赖（已禁用安装脚本）。API Key / JWT 凭据只交给本机子进程：Key 走环境变量，私钥走文件路径，都不进入命令行。助手可以用你的凭据发起任意查询，产生用量和费用；API Host 如果填成别人的地址，凭据会被发到那台服务器。天气数据可能延迟或有误差。",
+        "en": "Unofficial community plugin: qweather-mcp 2.1.0 (ISC, github.com/overstarry/qweather-mcp) maintained by an individual developer, reviewed at this exact version with no auto-upgrade. It runs through npx on the machine running Hob, needs Node.js 20 or newer, and downloads dependencies from npm on first start with install scripts disabled. Credentials go only to that local child process: the API key through the environment and the private key as a file path, neither on a command line. Assistants can run any lookup with your credentials, which consumes your quota; if API_BASE points at someone else's host, your credentials go to that server. Weather data can be delayed or inaccurate."
+      }
+    }
+  }
+}

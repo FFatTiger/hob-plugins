@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "n8n-mcp": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 600,
+      "timeout": 120,
+      "env": {
+        "HOB_N8N_MCP_DATA": "${hob.plugin_data}",
+        "HOB_N8N_MCP_API_URL": "${user_config.API_URL}",
+        "HOB_N8N_MCP_API_KEY": "${user_config.API_KEY}",
+        "HOB_N8N_MCP_SECURITY_MODE": "${user_config.SECURITY_MODE}",
+        "HOB_N8N_MCP_DISABLED_TOOLS": "${user_config.DISABLED_TOOLS}"
+      }
+    }
+  }
+}

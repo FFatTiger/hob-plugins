@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "unifi-network": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "timeout": 60,
+      "env": {
+        "HOB_UNIFI_CONTROLLER_URL": "${user_config.CONTROLLER_URL}",
+        "HOB_UNIFI_AUTH_MODE": "${user_config.AUTH_MODE}",
+        "HOB_UNIFI_API_KEY": "${user_config.API_KEY}",
+        "HOB_UNIFI_USERNAME": "${user_config.USERNAME}",
+        "HOB_UNIFI_PASSWORD": "${user_config.PASSWORD}",
+        "HOB_UNIFI_CONTROLLER_TYPE": "${user_config.CONTROLLER_TYPE}",
+        "HOB_UNIFI_SITE": "${user_config.SITE}",
+        "HOB_UNIFI_VERIFY_SSL": "${user_config.VERIFY_SSL}"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "perplexity": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "timeout": 180,
+      "env": {
+        "HOB_PERPLEXITY_API_KEY": "${user_config.API_KEY}",
+        "HOB_PERPLEXITY_BASE_URL": "${user_config.BASE_URL}"
+      }
+    }
+  }
+}

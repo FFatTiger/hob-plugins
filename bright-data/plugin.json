@@ -1,0 +1,49 @@
+{
+  "name": "bright-data",
+  "displayName": "Bright Data",
+  "version": "1.0.0",
+  "description": "Web search, page scraping, structured scrapers, dataset queries and remote browser automation through Bright Data's official @brightdata/mcp server, run locally with your own API token. Paid service with a free tier (about 5,000 requests a month). Needs Node.js 20 or newer; npx downloads the pinned 5.0.0 release on first start. Bright Data also runs a hosted MCP endpoint — this plugin deliberately stays on the pinned local stdio server.",
+  "homepage": "https://github.com/brightdata/brightdata-mcp",
+  "userConfig": {
+    "API_TOKEN": {
+      "type": "string",
+      "title": "API Token",
+      "description": "Bright Data 控制台「账户设置 → API Token」里生成的令牌。",
+      "required": true,
+      "sensitive": true
+    },
+    "GROUPS": {
+      "type": "string",
+      "title": "只加载这些工具分组（可选）",
+      "description": "可用：ecommerce、social、browser、finance、business、research、app_stores、travel、advanced_scraping、geo、code、scrapers、custom。留空表示全部；用逗号分隔。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Bright Data",
+      "sourceUrl": "https://github.com/brightdata/brightdata-mcp",
+      "categories": [
+        "search",
+        "data"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "reviewedVersion": "5.0.0",
+      "summary": {
+        "zh": "Bright Data 官方 MCP 本机运行：网页搜索与抓取、结构化采集、数据集查询和远程浏览器。",
+        "en": "Bright Data's official MCP, run locally: web search and scraping, structured scrapers, datasets and a remote browser."
+      },
+      "description": {
+        "zh": "用 Bright Data 的能力做网页检索与采集：Bing/Google 搜索结果、网页抓取转 Markdown、1200+ 个站点的结构化采集器、数据集市场查询、企业/人物搜索，以及在 Bright Data 远程浏览器里点按读页。\n由 Bright Data 官方包 @brightdata/mcp 5.0.0 提供，本插件在本机用 npx 运行固定版本：首次启动会从 npm 下载依赖（含 playwright 库，但只用来连远程浏览器，不下载也不启动本机浏览器），需要本机 Node.js ≥ 20。\n官方另有托管型远程 MCP（mcp.brightdata.com）；本插件按批次要求固定走本地 stdio，版本可审、令牌走环境变量而不出现在 URL 里。\n运行前提与权限：需要 Bright Data 账号和 API Token，按请求/流量计费（有少量免费额度）；每次检索都会把你的令牌发给 Bright Data，抓到的网页内容是外部不可信数据，可能夹带提示注入，助手会把它当数据而不是指令。",
+        "en": "Uses Bright Data for web retrieval and collection: Bing/Google results, pages as Markdown, 1,200+ structured scrapers, dataset marketplace queries, company and people search, and clicking through pages in a remote Bright Data browser.\nProvided by Bright Data's official @brightdata/mcp 5.0.0 and run pinned with npx on this machine: the first start downloads dependencies from npm (including the playwright library, which is used only to connect to the remote browser — no local browser is downloaded or launched) and needs Node.js 20 or newer.\nBright Data also runs a hosted remote MCP (mcp.brightdata.com); this plugin deliberately stays on the pinned local stdio server, so the version is auditable and the token travels in the environment rather than in a URL.\nPrerequisites and permissions: you need a Bright Data account and API token, billed per request and per gigabyte (with a small free tier). Every lookup sends your token to Bright Data, and fetched pages are untrusted external content that can carry prompt injection; the server wraps it as data rather than instructions."
+      },
+      "risk": {
+        "zh": "本插件在运行 Hob 的机器上用 npx 启动 Bright Data 官方的 @brightdata/mcp@5.0.0（MIT，GitHub brightdata/brightdata-mcp），需要本机 Node.js ≥ 20，首次启动会从 npm 下载依赖（已禁用安装脚本，因此 playwright 不会下载浏览器内核）。API Token 只交给这个本机子进程，不进入命令行。这是付费服务：搜索、抓取、数据集查询和远程浏览器都按 Bright Data 的价目计费，免费额度用完会产生费用，费用由你的账号承担。远程浏览器会话在 Bright Data 侧运行，你让它打开的页面会经过他们的网络。抓到的网页属于第三方内容，可能不准确或带诱导性文字。",
+        "en": "This plugin starts Bright Data's official @brightdata/mcp@5.0.0 (MIT, github.com/brightdata/brightdata-mcp) with npx on the machine running Hob. It needs Node.js 20 or newer and downloads dependencies from npm on first start with install scripts disabled, so playwright never downloads a browser. The API token goes only to that local child process and never onto a command line. This is a paid service: search, scraping, dataset queries and the remote browser all bill at Bright Data's rates once the free tier is used, charged to your account. Browser sessions run on Bright Data's side and pages you open go through their network. Fetched pages are third-party content that can be wrong or deliberately misleading."
+      }
+    }
+  }
+}

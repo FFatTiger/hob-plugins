@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Perplexity">
+  <rect width="64" height="64" rx="14" fill="#20808d"/>
+  <path d="M32 9v46M9 32h46" stroke="#fff" stroke-width="2.4" opacity="0.55"/>
+  <path d="m32 13 6.5 12.5L51 32l-12.5 6.5L32 51l-6.5-12.5L13 32l12.5-6.5Z" fill="#fff"/>
+  <circle cx="32" cy="32" r="4.6" fill="#20808d"/>
+</svg>

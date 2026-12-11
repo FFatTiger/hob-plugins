@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "bright-data": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 420,
+      "timeout": 180,
+      "env": {
+        "HOB_BRIGHT_DATA_API_TOKEN": "${user_config.API_TOKEN}",
+        "HOB_BRIGHT_DATA_GROUPS": "${user_config.GROUPS}"
+      }
+    }
+  }
+}

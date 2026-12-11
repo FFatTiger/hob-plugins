@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="QWeather">
+  <rect width="64" height="64" rx="14" fill="#3964fe"/>
+  <circle cx="41" cy="24" r="8.5" fill="#ffd05b"/>
+  <path d="M18 44h24a7.5 7.5 0 0 0 .4-15 11 11 0 0 0-20.9 3.1A6.2 6.2 0 0 0 18 44Z" fill="#fff"/>
+  <path d="M24 50h12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>
