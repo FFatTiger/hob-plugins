@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-agentrouter",
+      "dependencies": {
+        "opencode-agentrouter-auth": "0.1.19",
+      },
+    },
+  },
+  "packages": {
+    "opencode-agentrouter-auth": ["opencode-agentrouter-auth@0.1.19", "", {}, "sha512-C9l+2qNdmGY8hqd6L4w2F/O3bnc4VCEnCbYY6xP3Qe3JcVX6peLGlifjJ2ndSE8WS73uFzvy2vv8OUobPPmnmg=="],
+  }
+}
