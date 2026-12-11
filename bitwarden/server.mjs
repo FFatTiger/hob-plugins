@@ -121,9 +121,62 @@ function isLogin(item) {
   return item && (item.type === undefined || item.type === 1) && item.login && typeof item.login === "object";
 }
 
+// 通行密钥存在 Bitwarden 登录条目的 login.fido2Credentials 里（@bitwarden/cli 2026.11.0，bw get item、GET /object/item/:id、
+// bw list items 返回的形状一样）：credentialId、rpId、keyValue（PKCS#8 的 ECDSA P-256 私钥，base64）、userHandle、userName、
+// rpName、userDisplayName 是字符串，没有的字段不出现；counter 和 discoverable 读出来是字符串（"0"、"true"），
+// creationDate 是 ISO 时间，keyType / keyAlgorithm / keyCurve 固定是 "public-key" / "ECDSA" / "P-256"。
+function rawPasskeys(item) {
+  return Array.isArray(item?.login?.fido2Credentials)
+    ? item.login.fido2Credentials.filter((entry) => entry && typeof entry === "object" && typeof entry.credentialId === "string" && entry.credentialId)
+    : [];
+}
+
+// 凭据协议里的通行密钥（PasskeyCredential，字段名和 Bitwarden 的一致）：只算形状完整、Hob 能装进虚拟认证器的那些
+function passkeyOf(entry) {
+  if (!entry || typeof entry.credentialId !== "string" || !entry.credentialId || typeof entry.rpId !== "string" || !entry.rpId || typeof entry.keyValue !== "string" || !entry.keyValue) return undefined;
+  const counter = Number(entry.counter);
+  if ((typeof entry.userHandle !== "string" && entry.userHandle !== undefined) || !Number.isInteger(counter) || counter < 0) return undefined;
+  return {
+    credentialId: entry.credentialId,
+    rpId: entry.rpId,
+    userHandle: entry.userHandle || "",
+    keyValue: entry.keyValue,
+    counter,
+    discoverable: entry.discoverable === true || entry.discoverable === "true",
+    ...(entry.userName ? { userName: String(entry.userName) } : {}),
+  };
+}
+
+function passkeysOf(item) {
+  return rawPasskeys(item).map(passkeyOf).filter(Boolean);
+}
+
+// 协议里的通行密钥 → 写回 Bitwarden 的形状。bw edit item 和 PUT /object/item/:id 都走 CipherExport.toView（2026.11.0 实测）：
+// counter 数字、字符串都收（parseInt）；discoverable 只认字符串 "true"，布尔 true 会被存成 false；creationDate 缺了或不是合法时间，
+// 加密时报 Invalid time value、整次保存失败。所以 counter、discoverable 写成字符串，新登记的钥匙补上 creationDate 和
+// Bitwarden 客户端写死的 keyType / keyAlgorithm / keyCurve；已有的钥匙以库里那一条为底，rpName、userDisplayName 这些原样留着。
+function passkeyToStore(entry, base = {}) {
+  const { credentialId, rpId, userHandle, keyValue, counter, discoverable, userName } = entry;
+  return {
+    creationDate: new Date().toISOString(),
+    keyType: "public-key",
+    keyAlgorithm: "ECDSA",
+    keyCurve: "P-256",
+    ...base,
+    credentialId,
+    rpId,
+    userHandle,
+    keyValue,
+    counter: String(counter),
+    discoverable: discoverable ? "true" : "false",
+    ...(userName ? { userName } : {}),
+  };
+}
+
 function credentialLogin(item, folders) {
   const folder = folders.find((entry) => entry.id === item.folderId)?.name;
   const uris = itemUri(item);
+  const passkeys = passkeysOf(item);
   return {
     id: String(item.id),
     name: String(item.name || ""),
@@ -132,6 +185,8 @@ function credentialLogin(item, folders) {
     ...(folder ? { folder } : {}),
     hasPassword: typeof item.login?.password === "string" && item.login.password.length > 0,
     hasTotp: typeof item.login?.totp === "string" && item.login.totp.length > 0,
+    hasPasskey: passkeys.length > 0,
+    ...(passkeys.length ? { rpIds: [...new Set(passkeys.map((entry) => entry.rpId))].sort() } : {}),
   };
 }
 
@@ -139,6 +194,7 @@ function loginLabel(login, separator = "、") {
   const contents = [];
   if (login.hasPassword) contents.push("密码");
   if (login.hasTotp) contents.push("两步验证");
+  if (login.hasPasskey) contents.push("通行密钥");
   return contents.length ? contents.join(separator) : "无";
 }
 
@@ -271,7 +327,7 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
     return item;
   }
 
-  async function saveCredential({ id, name, uris, username, password, folder, totp, notes } = {}) {
+  async function saveCredential({ id, name, uris, username, password, folder, totp, notes, passkeys } = {}) {
     const existing = id ? await getItem(id) : undefined;
     let folderId = existing?.folderId;
     let folderName = folder;
@@ -283,11 +339,17 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
       const current = (await listFolders()).find((entry) => entry.id === existing.folderId);
       folderName = current?.name;
     }
+    // 网址：Hob 存回通行密钥计数、改密码、改两步验证时只给网址字符串，原样带回来的那一项沿用库里设过的匹配方式
+    // （只改个计数不该把用户单独设的「从不」之类冲成默认）；新写的网址只写 uri，和原来一样
+    const storedUris = Array.isArray(existing?.login?.uris) ? existing.login.uris : [];
     const login = {
       ...(existing?.login || {}),
       username: username || "",
       password,
-      uris: (Array.isArray(uris) ? uris : []).map((uri) => ({ uri })),
+      uris: (Array.isArray(uris) ? uris : []).map((uri) => {
+        const match = storedUris.find((entry) => uriText(entry) === uri)?.match;
+        return Number.isInteger(match) && match >= 0 && match <= 5 ? { uri, match } : { uri };
+      }),
     };
     // 两步验证密钥没给（undefined）就沿用上面带过来的原值；给了非空值就覆盖，给了空字符串就删掉 login.totp
     // （PUT /object/item/:id 是整份替换，login 里没有 totp 就等于清空）
@@ -296,15 +358,28 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
       if (value) login.totp = value;
       else delete login.totp;
     }
+    // 通行密钥没给也沿用原值；给了就按 credentialId 合并：同一把钥匙用给出的字段更新（出示以后 Hob 只改 counter），
+    // 新的加到后面，没提到的保留；空数组什么都不改（协议里没有删通行密钥的办法，和自带密码库一致）。密码、两步验证密钥、备注都不动。
+    if (passkeys !== undefined) {
+      const merged = rawPasskeys(existing || {}).map((entry) => ({ ...entry }));
+      for (const entry of passkeys) {
+        const index = merged.findIndex((candidate) => candidate.credentialId === entry.credentialId);
+        const stored = passkeyToStore(entry, merged[index]);
+        if (index >= 0) merged[index] = stored;
+        else merged.push(stored);
+      }
+      if (merged.length) login.fido2Credentials = merged;
+      else delete login.fido2Credentials;
+    }
     // 备注没给就保留原来的（改密码、改网址不该把备注冲掉）
     const note = notes === undefined ? existing?.notes : notes || null;
     const payload = existing
       ? { ...existing, name, folderId, login, notes: note ?? null }
       : { type: 1, name, ...(folderId ? { folderId } : {}), login, ...(note ? { notes: note } : {}) };
     if (!folderId) delete payload.folderId;
-    // bw 的报错里要是带出了请求内容，密码和两步验证密钥都要抹掉
+    // bw 的报错里要是带出了请求内容，密码、两步验证密钥和通行密钥的私钥都要抹掉（存着的私钥也会跟着 PUT 回去）
     const secrets = [password, totp];
-    const hidden = [...secrets, name, username];
+    const hidden = [...secrets, name, username, ...[...(passkeys || []), ...rawPasskeys(existing || {})].map((entry) => entry.keyValue)];
     const result = existing
       ? await api.request("PUT", `/object/item/${encodeURIComponent(id)}`, payload, hidden, "保存结果")
       : await api.request("POST", "/object/item", payload, hidden, "保存结果");
@@ -315,13 +390,16 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
 
   // 和 Hob 内置密码库一致：totp 返回库里存的两步验证原始密钥（或 otpauth:// 地址），设置页编辑时原样读出来、再原样存回去。
   // 不用当前 6 位验证码——那不是密钥，存回去会把真正的密钥冲掉。要当前验证码得另设字段。
+  // passkeys 是这条登录的通行密钥（含私钥），只给 Hob 出示通行密钥那一次用，不进界面和对话；一把都没有就不带这个字段。
   async function getSecret(id) {
     const item = await getItem(id);
+    const passkeys = passkeysOf(item);
     return {
       username: String(item.login.username || ""),
       password: String(item.login.password || ""),
       ...(typeof item.login.totp === "string" && item.login.totp ? { totp: item.login.totp } : {}),
       ...(item.notes ? { notes: String(item.notes) } : {}),
+      ...(passkeys.length ? { passkeys } : {}),
     };
   }
 
@@ -332,18 +410,21 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
     return {};
   }
 
-  const appOnly = (role) => ({ ui: { visibility: ["app"] }, "hob/credentials": role });
+  // 只给界面用的角色工具；list、secret、save 三个角色都声明了 passkeys: true（凭据协议），Hob 才显示「使用通行密钥」的开关
+  const appOnly = (role) => ({ ui: { visibility: ["app"] }, "hob/credentials": ["list", "secret", "save"].includes(role) ? { role, passkeys: true } : role });
   const emptyObject = z.object({});
   const loginInput = z.object({ search: z.string().optional(), folder: z.string().optional() });
   const saveFormInput = z.object({ card_id: z.string(), action: z.any() });
   const secretInput = z.object({ id: z.string() });
   const generateInput = z.object({ length: z.number(), lowercase: z.boolean(), uppercase: z.boolean(), numbers: z.boolean(), symbols: z.boolean() });
-  const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), totp: z.string().optional(), notes: z.string().optional() });
+  // 通行密钥：字段名对齐 Bitwarden 的 fido2Credentials；私钥是 PKCS#8 的 ECDSA P-256（base64），和 Chrome 调试协议 addCredential 要的一样
+  const passkeyInput = z.object({ credentialId: z.string().min(1), rpId: z.string().min(1), userHandle: z.string(), keyValue: z.string().min(1), counter: z.number().int().nonnegative(), discoverable: z.boolean(), userName: z.string().optional() });
+  const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), totp: z.string().optional(), notes: z.string().optional(), passkeys: z.array(passkeyInput).optional() });
 
-  const server = new McpServer({ name: "bitwarden", version: "2.4.0" }, { capabilities: { tools: {} } });
+  const server = new McpServer({ name: "bitwarden", version: "2.5.0" }, { capabilities: { tools: {} } });
 
   server.registerTool("list_logins", {
-    description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。",
+    description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证、通行密钥）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。",
     inputSchema: loginInput,
   }, async ({ search, folder }) => {
     const logins = await getLogins({ search, folder });
@@ -395,7 +476,7 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
   });
 
   server.registerTool("credentials_list", { inputSchema: emptyObject, _meta: appOnly("list") }, async () => emptyResult({ logins: await getLogins({}) }));
-  server.registerTool("credentials_secret", { description: "返回一条登录的用户名、密码、备注和两步验证密钥。两步验证密钥是库里存的那串原始密钥（或 otpauth:// 地址），不是当前的 6 位验证码：设置页编辑时原样读出来、再原样存回去。只给 Hob 自己用（填充登录、设置页编辑），不进助手的对话。", inputSchema: secretInput, _meta: appOnly("secret") }, async ({ id }) => emptyResult(await getSecret(id)));
+  server.registerTool("credentials_secret", { description: "返回一条登录的用户名、密码、备注、两步验证密钥和通行密钥（含私钥）。两步验证密钥是库里存的那串原始密钥（或 otpauth:// 地址），不是当前的 6 位验证码：设置页编辑时原样读出来、再原样存回去。只给 Hob 自己用（填充登录、设置页编辑、出示通行密钥），不进助手的对话。", inputSchema: secretInput, _meta: appOnly("secret") }, async ({ id }) => emptyResult(await getSecret(id)));
   server.registerTool("credentials_generate", { inputSchema: generateInput, _meta: appOnly("generate") }, async ({ length, lowercase, uppercase, numbers, symbols }) => {
     const params = new URLSearchParams({ length: String(length) });
     if (lowercase) params.set("lowercase", "true");

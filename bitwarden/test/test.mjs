@@ -28,6 +28,9 @@ const LIST_SECRET = "unique-list-password-must-never-leak";
 // 初始密码库里那一条的两步验证密钥。假 bw 的 get totp 对它会答当前验证码 123456：secret 必须返回前者，不是验证码
 const FORUM_TOTP = "otpauth://totp/example";
 const NEW_TOTP = "JBSWY3DPEHPK3PXPNEVERLEAK";
+// 两把测试用的 P-256 私钥（PKCS#8，base64，和 Bitwarden 客户端、Chrome 调试协议存的一样），只为这个测试现生成
+const PASSKEY_KEY = "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgD1wEXUzH1zEsfS4bqqN4U7pvRXjQhPrM7wv+L1pwYWyhRANCAAQLEg7xw+qCIhN2GhmBCeUeOyq7ahPyPHBD0mdjzdbqlTFf8/PLUbXd/RZF+v+8PTBwjjzrn1RyPPTjoKlBzVY9";
+const PASSKEY_KEY_2 = "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgjGq9CiQ7MN9obpTbRuDcuzxfLO8kCiaJX2gOkqIwYDWhRANCAAT0htiO/dj0+QFlryD7e8Q+o7qv9+4JSyBxRPkEnJPCymSY/TuYdqH4P8QDiKXnZVDPe2nmWJE7KgYSwdEwSWeW";
 
 function initialDatabase() {
   return {
@@ -50,6 +53,22 @@ function initialDatabase() {
       { id: "login-photo", type: 1, name: "摄影社区", login: { username: "linphoto", password: "photo-secret", uris: [{ uri: "https://photo.example.org", match: null }] } },
       // 真 bw 对没设两步验证的登录返回 totp: null
       { id: "login-book", type: 1, name: "二手书市", login: { username: "lin@example.com", password: "book-secret", totp: null, uris: [{ uri: "https://books.example.com" }, { uri: "https://books.example.com/admin", match: 0 }] } },
+      // 存了通行密钥的登录。fido2Credentials 照真实 bw（@bitwarden/cli 2026.11.0）读出来的形状：counter、discoverable 是字符串，带 creationDate
+      {
+        id: "login-passkey", type: 1, name: "Example 钥匙站", notes: "钥匙站的备注",
+        login: {
+          username: "lin@example.com", password: "passkey-secret", totp: "otpauth://totp/keysite",
+          uris: [{ uri: "https://passkey.example.org", match: 1 }],
+          fido2Credentials: [
+            { credentialId: "a2V5LTE", keyType: "public-key", keyAlgorithm: "ECDSA", keyCurve: "P-256", keyValue: PASSKEY_KEY, rpId: "passkey.example.org", counter: "7", discoverable: "true", creationDate: "2026-11-01T00:00:00.000Z", userHandle: "bGlu", userName: "lin@example.com", rpName: "Example 钥匙站", userDisplayName: "Lin" },
+            // 不可发现的钥匙可以没有 userHandle（Bitwarden 的 JSON 里不带这个字段）
+            { credentialId: "a2V5LTI", keyType: "public-key", keyAlgorithm: "ECDSA", keyCurve: "P-256", keyValue: PASSKEY_KEY_2, rpId: "example.org", counter: "0", discoverable: "false", creationDate: "2026-11-02T00:00:00.000Z" },
+            // 形状不对的（没有私钥、计数不是数字）不算通行密钥，也不交给 Hob
+            { credentialId: "broken-no-key", rpId: "passkey.example.org", keyValue: "" },
+            { credentialId: "bad-counter", rpId: "passkey.example.org", keyValue: PASSKEY_KEY, counter: "NaN", discoverable: "true" },
+          ],
+        },
+      },
     ],
   };
 }
@@ -65,7 +84,9 @@ async function startFakeServeUnix(sockPath, env) {
   const deadline = Date.now() + 5000;
   while (Date.now() < deadline) {
     if (child.exitCode !== null) throw new Error(`假 serve 启动失败：${stderr}`);
-    if (existsSync(sockPath)) {
+    // 假 serve 在 listen 的回调里才把 socket 文件改成 0600：等它改完再试连，不然偶尔会在文件刚建好、还没 chmod 时就连上
+    const mode = () => { try { return statSync(sockPath).mode & 0o777; } catch { return 0; } };
+    if (mode() === 0o600) {
       const ok = await new Promise((resolveConn) => {
         const sock = connect(sockPath, () => { sock.destroy(); resolveConn(true); });
         sock.once("error", () => { sock.destroy(); resolveConn(false); });
@@ -81,7 +102,8 @@ async function startFakeServeUnix(sockPath, env) {
 async function withClient(options, callback) {
   const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-plugin-test-"));
   const db = join(root, "vault.json");
-  writeFileSync(db, `${JSON.stringify(initialDatabase(), null, 2)}\n`);
+  // database 可以换一份初始密码库（比如几百条登录），默认用 initialDatabase()
+  writeFileSync(db, `${JSON.stringify((options?.database ?? initialDatabase)(), null, 2)}\n`);
   const baseEnv = {
     ...process.env,
     BW_CLI_PATH: fixture,
@@ -95,6 +117,7 @@ async function withClient(options, callback) {
   };
 
   let sockDir;
+  let sockPath;
   let serveChild;
   let serverEnv = baseEnv;
   if (options?.launcher) {
@@ -109,10 +132,8 @@ async function withClient(options, callback) {
   } else {
     sockDir = mkdtempSync("/tmp/bw-test-sock-");
     chmodSync(sockDir, 0o700);
-    const sockPath = join(sockDir, "bw.sock");
+    sockPath = join(sockDir, "bw.sock");
     serveChild = await startFakeServeUnix(sockPath, baseEnv);
-    assert.equal(statSync(sockDir).mode & 0o777, 0o700);
-    assert.equal(statSync(sockPath).mode & 0o777, 0o600);
     serverEnv = { ...baseEnv, BW_SERVE_SOCKET: sockPath };
   }
 
@@ -125,6 +146,11 @@ async function withClient(options, callback) {
   const client = new Client({ name: "bitwarden-plugin-test", version: "1.0.0" });
   let childPid = null;
   try {
+    // socket 模式下核对假 serve 的握手目录是 0700、socket 文件是 0600；放在 try 里，核对不过也会走下面的清理，不留下 serve 进程
+    if (sockDir) {
+      assert.equal(statSync(sockDir).mode & 0o777, 0o700);
+      assert.equal(statSync(sockPath).mode & 0o777, 0o600);
+    }
     await client.connect(transport);
     childPid = transport.pid;
     await callback(client, db, root);
@@ -156,7 +182,7 @@ test("启动器在同一进程内运行 MCP 服务，之后的命令行调用仍
     const tools = (await client.listTools()).tools;
     assert.ok(tools.some((tool) => tool.name === "list_logins"));
     const result = await client.callTool({ name: "list_logins", arguments: {} });
-    assert.match(result.content[0].text, /共 3 条/);
+    assert.match(result.content[0].text, /共 4 条/);
   });
 });
 test("暴露的工具、app-only visibility 和凭据角色正确", async () => {
@@ -166,8 +192,10 @@ test("暴露的工具、app-only visibility 和凭据角色正确", async () => 
       "credentials_delete", "credentials_generate", "credentials_list", "credentials_save", "credentials_secret",
       "list_logins", "save_login", "save_login_submit",
     ].sort());
+    // 角色是字符串（"generate"），声明了通行密钥的写成对象 { role, passkeys: true }
+    const roleOf = (tool) => { const value = tool._meta?.["hob/credentials"]; return value && typeof value === "object" ? value.role : value; };
     for (const role of ["list", "secret", "generate", "save", "delete"]) {
-      const tool = tools.find((entry) => entry._meta?.["hob/credentials"] === role);
+      const tool = tools.find((entry) => roleOf(entry) === role);
       assert.ok(tool);
       assert.deepEqual(tool._meta.ui.visibility, ["app"]);
     }
@@ -178,13 +206,145 @@ test("暴露的工具、app-only visibility 和凭据角色正确", async () => 
 test("list_logins 只返回登录概况，不出卡片、不泄露密码", async () => {
   await withClient({}, async (client) => {
     const result = await client.callTool({ name: "list_logins", arguments: {} });
-    assert.match(result.content[0].text, /共 3 条/);
+    assert.match(result.content[0].text, /共 4 条/);
     assert.match(result.content[0].text, /Example 论坛 · lin@example.com · https:\/\/forum.example.net\/login · 论坛账号 · 存了：密码、两步验证/);
     assert.equal(result._meta, undefined);
     assert.ok(!resultJson(result).includes(LIST_SECRET));
     const empty = await client.callTool({ name: "list_logins", arguments: { search: "不存在的站点" } });
     assert.equal(empty._meta, undefined);
     assert.equal(empty.content[0].text, "Bitwarden 里没有匹配「不存在的站点」的登录。");
+  });
+});
+
+test("credentials_list 标出存了通行密钥的登录（hasPasskey、rpIds），credentials_secret 返回通行密钥", async () => {
+  await withClient({}, async (client) => {
+    const tools = (await client.listTools()).tools;
+    const tool = (name) => tools.find((entry) => entry.name === name);
+    // 能力声明写在凭据工具的 _meta["hob/credentials"] 上：声明了通行密钥的角色是对象 { role, passkeys: true }
+    assert.deepEqual(tool("credentials_list")._meta["hob/credentials"], { role: "list", passkeys: true });
+    assert.deepEqual(tool("credentials_secret")._meta["hob/credentials"], { role: "secret", passkeys: true });
+    assert.deepEqual(tool("credentials_secret")._meta.ui.visibility, ["app"]);
+
+    // list：存了通行密钥的登录带 hasPasskey 和去重、排好序的 rpIds（这把钥匙属于哪些网站）；别的登录只有 hasPasskey: false
+    const listed = await client.callTool({ name: "credentials_list", arguments: {} });
+    const byId = Object.fromEntries(listed.structuredContent.logins.map((entry) => [entry.id, entry]));
+    assert.equal(byId["login-passkey"].hasPasskey, true);
+    assert.deepEqual(byId["login-passkey"].rpIds, ["example.org", "passkey.example.org"]);
+    for (const id of ["login-forum", "login-photo", "login-book"]) {
+      assert.equal(byId[id].hasPasskey, false);
+      assert.equal("rpIds" in byId[id], false);
+    }
+    assert.ok(!resultJson(listed).includes(PASSKEY_KEY));
+    assert.ok(!resultJson(listed).includes("passkey-secret"));
+    assert.ok(!resultJson(listed).includes("钥匙站的备注"));
+    // 给模型的那份只说存了通行密钥，不给私钥
+    const text = await client.callTool({ name: "list_logins", arguments: { search: "passkey.example.org" } });
+    assert.match(text.content[0].text, /^Example 钥匙站 · lin@example\.com · https:\/\/passkey\.example\.org · 无文件夹 · 存了：密码、两步验证、通行密钥$/m);
+    assert.ok(!resultJson(text).includes(PASSKEY_KEY));
+
+    // secret：passkeys 是凭据协议的形状（字段名和 Bitwarden 的一致）：counter 是数字、discoverable 是布尔，
+    // userHandle 没有就给空串，userName 没有就不带；形状不对的条目不返回
+    const secret = await client.callTool({ name: "credentials_secret", arguments: { id: "login-passkey" } });
+    assert.deepEqual(secret.structuredContent, {
+      username: "lin@example.com",
+      password: "passkey-secret",
+      totp: "otpauth://totp/keysite",
+      notes: "钥匙站的备注",
+      passkeys: [
+        { credentialId: "a2V5LTE", rpId: "passkey.example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY, counter: 7, discoverable: true, userName: "lin@example.com" },
+        { credentialId: "a2V5LTI", rpId: "example.org", userHandle: "", keyValue: PASSKEY_KEY_2, counter: 0, discoverable: false },
+      ],
+    });
+    // 一把都没有的登录不带 passkeys 字段
+    assert.equal("passkeys" in (await client.callTool({ name: "credentials_secret", arguments: { id: "login-forum" } })).structuredContent, false);
+  });
+});
+
+test("credentials_save 接受可选 passkeys：按 credentialId 合并，更新计数不动密码、两步验证密钥、备注和别的钥匙", async () => {
+  await withClient({}, async (client, db) => {
+    const read = (id) => JSON.parse(readFileSync(db, "utf8")).items.find((item) => item.id === id);
+    const saveTool = (await client.listTools()).tools.find((tool) => tool.name === "credentials_save");
+    assert.deepEqual(saveTool._meta["hob/credentials"], { role: "save", passkeys: true });
+    assert.equal(saveTool.inputSchema.properties.passkeys.type, "array");
+    assert.ok(!saveTool.inputSchema.required.includes("passkeys"));
+    const base = { id: "login-passkey", name: "Example 钥匙站", uris: ["https://passkey.example.org"], username: "lin@example.com", password: "passkey-secret" };
+
+    // Hob 出示通行密钥以后（login.ts 的 savePasskeys）：密码和备注先从 secret 取回来原样带上，两步验证密钥不带；只改这把钥匙的 counter
+    const before = read("login-passkey").login;
+    const saved = await client.callTool({ name: "credentials_save", arguments: { ...base, notes: "钥匙站的备注", passkeys: [{ credentialId: "a2V5LTE", rpId: "passkey.example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY, counter: 8, discoverable: true }] } });
+    assert.equal(saved.structuredContent.id, "login-passkey");
+    const after = read("login-passkey").login;
+    const first = after.fido2Credentials.find((entry) => entry.credentialId === "a2V5LTE");
+    // 存回 Bitwarden 的形状：counter、discoverable 是字符串
+    assert.equal(first.counter, "8");
+    assert.equal(first.discoverable, "true");
+    // 没给的字段（creationDate、userName、rpName、userDisplayName、keyType…）原样留着
+    for (const key of ["creationDate", "userName", "rpName", "userDisplayName", "keyType", "keyAlgorithm", "keyCurve", "keyValue", "userHandle"]) assert.equal(first[key], before.fido2Credentials[0][key]);
+    // 没提到的钥匙和形状不对的条目都在，密码、两步验证密钥、备注不动；网址原样带回来，单独设过的匹配方式（主机）也留着
+    assert.deepEqual(after.fido2Credentials.slice(1), before.fido2Credentials.slice(1));
+    assert.equal(after.password, before.password);
+    assert.equal(after.totp, before.totp);
+    assert.deepEqual(after.uris, before.uris);
+    assert.equal(read("login-passkey").notes, "钥匙站的备注");
+
+    // add_passkey 注册的新钥匙：加到后面，补上 creationDate 和 Bitwarden 客户端写死的 keyType / keyAlgorithm / keyCurve
+    await client.callTool({ name: "credentials_save", arguments: { ...base, passkeys: [{ credentialId: "bmV3LWtleQ", rpId: "passkey.example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY_2, counter: 0, discoverable: true }] } });
+    const added = read("login-passkey").login.fido2Credentials.at(-1);
+    assert.deepEqual(Object.keys(added).sort(), ["credentialId", "creationDate", "discoverable", "keyAlgorithm", "keyCurve", "keyType", "keyValue", "rpId", "userHandle", "counter"].sort());
+    assert.ok(Math.abs(Date.parse(added.creationDate) - Date.now()) < 60_000);
+    assert.equal(`${added.credentialId} ${added.rpId} ${added.userHandle} ${added.keyValue} ${added.counter} ${added.discoverable} ${added.keyType} ${added.keyAlgorithm} ${added.keyCurve}`, `bmV3LWtleQ passkey.example.org bGlu ${PASSKEY_KEY_2} 0 true public-key ECDSA P-256`);
+    assert.equal(read("login-passkey").login.fido2Credentials.length, before.fido2Credentials.length + 1);
+    // 这次没带 notes、没带 totp：都还是原来的
+    assert.equal(read("login-passkey").notes, "钥匙站的备注");
+    assert.equal(read("login-passkey").login.totp, before.totp);
+
+    // 不给 passkeys：原样保留（改密码不该把通行密钥冲掉）；secret 读回来的还是能用的形状
+    await client.callTool({ name: "credentials_save", arguments: { ...base, name: "Example 钥匙站（改名）", password: "new-passkey-secret" } });
+    assert.equal(read("login-passkey").login.fido2Credentials.length, before.fido2Credentials.length + 1);
+    assert.equal(read("login-passkey").login.totp, before.totp);
+    const secret = (await client.callTool({ name: "credentials_secret", arguments: { id: "login-passkey" } })).structuredContent;
+    assert.equal(secret.password, "new-passkey-secret");
+    assert.deepEqual(secret.passkeys.find((entry) => entry.credentialId === "a2V5LTE"), { credentialId: "a2V5LTE", rpId: "passkey.example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY, counter: 8, discoverable: true, userName: "lin@example.com" });
+
+    // 空数组：什么都不改（协议里没有删通行密钥的办法）
+    const kept = read("login-passkey").login.fido2Credentials;
+    await client.callTool({ name: "credentials_save", arguments: { ...base, name: "Example 钥匙站（改名）", password: "new-passkey-secret", passkeys: [] } });
+    assert.deepEqual(read("login-passkey").login.fido2Credentials, kept);
+    const listed = (await client.callTool({ name: "credentials_list", arguments: {} })).structuredContent.logins.find((login) => login.id === "login-passkey");
+    assert.equal(listed.hasPasskey, true);
+    assert.deepEqual(listed.rpIds, ["example.org", "passkey.example.org"]);
+
+    // 新建时也能带上通行密钥
+    const created = await client.callTool({ name: "credentials_save", arguments: { name: "新的钥匙站", uris: ["https://new-pass.example"], username: "new@example.com", password: "created-secret", passkeys: [{ credentialId: "a2V3", rpId: "new-pass.example", userHandle: "", keyValue: PASSKEY_KEY, counter: 0, discoverable: false, userName: "new@example.com" }] } });
+    const stored = read(created.structuredContent.id).login.fido2Credentials;
+    assert.equal(stored.length, 1);
+    assert.equal(`${stored[0].credentialId} ${stored[0].rpId} ${stored[0].userHandle} ${stored[0].counter} ${stored[0].discoverable} ${stored[0].userName}`, "a2V3 new-pass.example  0 false new@example.com");
+
+    // 网址原样带回来（只给字符串）时沿用库里设过的匹配方式；新写的网址只写 uri
+    await client.callTool({ name: "credentials_save", arguments: { ...base, uris: ["https://passkey.example.org", "https://extra.example"], password: "new-passkey-secret" } });
+    assert.deepEqual(read("login-passkey").login.uris, [{ uri: "https://passkey.example.org", match: 1 }, { uri: "https://extra.example" }]);
+    assert.equal(read("login-passkey").login.fido2Credentials.length, before.fido2Credentials.length + 1);
+
+    // 形状不对的直接拒绝（空 credentialId、负数和小数计数、字符串当布尔），不会悄悄写进库
+    const count = JSON.parse(readFileSync(db, "utf8")).items.length;
+    const good = { credentialId: "a2V5LTE", rpId: "passkey.example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY, counter: 1, discoverable: true };
+    for (const passkeys of [[{ ...good, credentialId: ""}], [{ ...good, counter: -1 }], [{ ...good, counter: 1.5 }], [{ ...good, discoverable: "true" }], [{ ...good, keyValue: "" }]]) {
+      const rejected = await client.callTool({ name: "credentials_save", arguments: { ...base, passkeys } });
+      assert.equal(rejected.isError, true);
+      assert.match(rejected.content[0].text, /Invalid arguments for tool credentials_save: .* at passkeys/);
+    }
+    assert.equal(JSON.parse(readFileSync(db, "utf8")).items.length, count);
+  });
+
+  // 假 bw 把整份请求回显到 stderr：密码、两步验证密钥要抹掉，私钥也一样——这次改的那把和没提到、原样跟着 PUT 回去的都要抹
+  await withClient({ fail: "echo" }, async (client) => {
+    const failed = await client.callTool({ name: "credentials_save", arguments: { id: "login-passkey", name: "Example 钥匙站", uris: ["https://passkey.example.org"], username: "lin@example.com", password: "save-password-secret", passkeys: [{ credentialId: "a2V5LTE", rpId: "passkey.example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY, counter: 9, discoverable: true }] } });
+    assert.equal(failed.isError, true);
+    assert.match(failed.content[0].text, /拒绝保存/);
+    assert.equal(failed.content[0].text.match(/"keyValue":"\[已隐藏\]"/g).length, 3);
+    assert.ok(!resultJson(failed).includes(PASSKEY_KEY));
+    assert.ok(!resultJson(failed).includes(PASSKEY_KEY_2));
+    assert.ok(!resultJson(failed).includes("save-password-secret"));
   });
 });
 
@@ -243,7 +403,7 @@ test("五个凭据工具返回 structuredContent，支持取秘密、生成、�
   await withClient({}, async (client, db) => {
     const listed = await client.callTool({ name: "credentials_list", arguments: {} });
     assert.deepEqual(listed.content, []);
-    assert.equal(listed.structuredContent.logins.length, 3);
+    assert.equal(listed.structuredContent.logins.length, 4);
     const byId = Object.fromEntries(listed.structuredContent.logins.map((entry) => [entry.id, entry]));
     assert.deepEqual(byId["login-forum"].uris, [{ uri: "https://forum.example.net/login", match: 1 }]);
     assert.deepEqual(byId["login-photo"].uris, [{ uri: "https://photo.example.org", match: 0 }]);
@@ -316,7 +476,8 @@ test("credentials_save 接受可选 totp：新建写入，编辑时省略保留�
     assert.equal(overwritten.login.extraField, "preserve me");
     assert.equal(overwritten.notes, "原来的备注");
     assert.equal(overwritten.folderId, "folder-forum");
-    assert.deepEqual(overwritten.login.uris, [{ uri: "https://forum.example.net/login" }]);
+    // 网址原样带回来，库里设过的匹配方式（主机）留着
+    assert.deepEqual(overwritten.login.uris, [{ uri: "https://forum.example.net/login", match: 1 }]);
 
     // 编辑，给了空字符串：删掉 login.totp；其余不动
     await client.callTool({ name: "credentials_save", arguments: { ...forum, totp: "" } });
@@ -734,13 +895,42 @@ test("握手临时目录 0700、socket 文件 0600，握手后立即删除不残
   }
 });
 
+test("list_logins 最多列 50 条，多出来的提示用 search 缩小范围", async () => {
+  // 不带 search 时整个库都会回到模型手里（实测有人 400 多条）：照自带密码库的做法截到 50 条
+  const bulk = (count) => () => ({
+    folders: [],
+    items: Array.from({ length: count }, (_, index) => ({ id: `login-bulk-${index + 1}`, type: 1, name: `批量登录 ${index + 1}`, login: { username: `user${index + 1}@example.com`, password: `bulk-secret-${index + 1}`, uris: [{ uri: `https://bulk${index + 1}.example.com` }] } })),
+  });
+  await withClient({ database: bulk(60) }, async (client) => {
+    const result = await client.callTool({ name: "list_logins", arguments: {} });
+    const lines = result.content[0].text.split("\n");
+    assert.equal(lines.length, 52);
+    assert.equal(lines[0], "共 60 条");
+    assert.match(lines[1], /^批量登录 1 · user1@example\.com · https:\/\/bulk1\.example\.com · 无文件夹 · 存了：密码$/);
+    assert.match(lines[50], /^批量登录 50 · /);
+    assert.equal(lines[51], "还有 10 条，用 search 缩小范围");
+    assert.ok(!resultJson(result).includes("bulk-secret"));
+    // 用 search 缩小范围以后就不截
+    const searched = await client.callTool({ name: "list_logins", arguments: { search: "user5@" } });
+    assert.match(searched.content[0].text, /^共 1 条\n批量登录 5 · /);
+    // 截的只是给模型的文字；界面的 credentials_list 还是全部
+    assert.equal((await client.callTool({ name: "credentials_list", arguments: {} })).structuredContent.logins.length, 60);
+  });
+  // 正好 50 条不出提示
+  await withClient({ database: bulk(50) }, async (client) => {
+    const lines = (await client.callTool({ name: "list_logins", arguments: {} })).content[0].text.split("\n");
+    assert.equal(lines.length, 51);
+    assert.equal(lines.at(-1).startsWith("还有"), false);
+  });
+});
+
 test("常驻 serve 下连续 20 次 list_logins 正常完成", async (t) => {
   await withClient({ launcher: true }, async (client) => {
     await client.callTool({ name: "list_logins", arguments: {} });
     const t0 = performance.now();
     for (let i = 0; i < 20; i++) {
       const result = await client.callTool({ name: "list_logins", arguments: {} });
-      assert.match(result.content[0].text, /共 3 条/);
+      assert.match(result.content[0].text, /共 4 条/);
     }
     const elapsedMs = performance.now() - t0;
     t.diagnostic(`fake serve 20x list_logins: ${elapsedMs.toFixed(2)} ms`);
