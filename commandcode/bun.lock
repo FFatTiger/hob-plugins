@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-commandcode",
+      "dependencies": {
+        "@magpie-community/opencode-commandcode-auth": "0.1.30",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-commandcode-auth": ["@magpie-community/opencode-commandcode-auth@0.1.30", "", {}, "sha512-GKujbqAqOr8I9mX6Mg/bZVmDrAGr5rhjOe45TGQjyKMfeS+7QdviauhLka1KdLryVbzkpdyy180Pe191vOFLeg=="],
+  }
+}
