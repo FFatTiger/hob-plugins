@@ -421,7 +421,7 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
   const passkeyInput = z.object({ credentialId: z.string().min(1), rpId: z.string().min(1), userHandle: z.string(), keyValue: z.string().min(1), counter: z.number().int().nonnegative(), discoverable: z.boolean(), userName: z.string().optional() });
   const saveInput = z.object({ id: z.string().optional(), name: z.string(), uris: z.array(z.string()), username: z.string(), password: z.string(), folder: z.string().optional(), totp: z.string().optional(), notes: z.string().optional(), passkeys: z.array(passkeyInput).optional() });
 
-  const server = new McpServer({ name: "bitwarden", version: "2.4.0" }, { capabilities: { tools: {} } });
+  const server = new McpServer({ name: "bitwarden", version: "2.5.0" }, { capabilities: { tools: {} } });
 
   server.registerTool("list_logins", {
     description: "列出 Bitwarden 里存的登录：名称、用户名、网址、所在文件夹、存了哪些内容（密码、两步验证、通行密钥）。不返回密码。参数 search 按名称、用户名或网址筛选，folder 只看某个文件夹，都可以不填。",

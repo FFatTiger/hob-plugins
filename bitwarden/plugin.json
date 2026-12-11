@@ -1,8 +1,8 @@
 {
   "name": "bitwarden",
   "displayName": "Bitwarden",
-  "version": "2.4.0",
-  "description": "Keep logins in your Bitwarden vault (bitwarden.com, the EU cloud or a self-hosted server). Assistants can see which logins you have and ask you to save new ones on a card, but never the passwords: when a site needs a login, Hob fills it into the page itself after you approve. Hob logs in with your API key and unlocks the vault with your master password, both kept on this machine.",
+  "version": "2.5.0",
+  "description": "Keep logins in your Bitwarden vault (bitwarden.com, the EU cloud or a self-hosted server). Assistants can see which logins you have and ask you to save new ones on a card, but never the passwords: when a site needs a login, Hob fills it into the page itself after you approve. Hob logs in with your API key and unlocks the vault with your master password, both kept on this machine. Passkeys stored in the vault work the same way once you turn on “Use passkeys” in the plugin settings: Hob presents them to the site itself, and the private keys only pass between Bitwarden and Hob.",
   "homepage": "https://github.com/bitwarden/mcp-server",
   "userConfig": {
     "BW_SERVER": { "type": "string", "title": "服务器地址", "description": "私有部署填你的地址，例如 https://vault.example.com；EU 云填 https://vault.bitwarden.eu；用 bitwarden.com 留空。" },
