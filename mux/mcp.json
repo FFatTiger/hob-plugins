@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mux": {
+      "url": "https://mcp.mux.com",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

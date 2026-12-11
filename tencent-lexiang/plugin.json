@@ -1,0 +1,28 @@
+{
+  "name": "tencent-lexiang",
+  "displayName": "腾讯乐享",
+  "version": "1.0.0",
+  "description": "接入腾讯乐享官方托管的远程 MCP 服务，让助手在企业知识库里检索文档与问答、找出制度和流程说明。用浏览器登录乐享账号完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://github.com/tencent-lexiang/lexiang-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Tencent",
+      "sourceUrl": "https://github.com/tencent-lexiang/lexiang-mcp-server",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入腾讯乐享官方远程 MCP：在企业知识库检索文档与问答，浏览器登录企业账号授权，无需 API Key。",
+        "en": "Connect Tencent Lexiang's official remote MCP server to search the enterprise knowledge base and Q&A. Browser sign-in with your company account, no API key."
+      },
+      "description": {
+        "zh": "走腾讯乐享官方远程 MCP（https://mcp.lexiang-app.com/mcp，Streamable HTTP），点登录后跳到 lexiangla.com 用企业账号授权。\n适合在知识库里找制度、流程、产品文档，或者按问题取回整理好的问答。前提是你的企业已开通乐享、账号有对应文档的查看权限；能拿到什么内容取决于你在企业里的权限，不是全库可见。",
+        "en": "Runs against Tencent Lexiang's official remote MCP server (https://mcp.lexiang-app.com/mcp, Streamable HTTP). Sign-in hands over to lexiangla.com and uses your company account.\nUseful for finding policies, processes and product docs in the knowledge base, or retrieving curated Q&A. It requires that your organisation has Lexiang enabled and that your account can see those documents; what you get back is limited by your existing permissions, not the whole tenant."
+      }
+    }
+  }
+}

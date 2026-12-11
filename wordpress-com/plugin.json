@@ -1,0 +1,28 @@
+{
+  "name": "wordpress-com",
+  "displayName": "WordPress.com",
+  "version": "1.0.0",
+  "description": "接入 WordPress.com 官方托管的远程 MCP 服务，让助手建站、写和排文章与页面、管媒体与评论、看访问数据。用浏览器登录 WordPress.com 完成授权（OAuth 动态注册客户端），不需要应用密码。",
+  "homepage": "https://github.com/Automattic/cursor-wpcom-plugin",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Automattic",
+      "sourceUrl": "https://github.com/Automattic/cursor-wpcom-plugin",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 WordPress.com 官方远程 MCP：建站、写和排文章、管媒体与评论、看流量，浏览器登录授权，无需应用密码。",
+        "en": "Connect WordPress.com's official remote MCP server to build a site, draft and schedule posts, manage media and comments and read traffic. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 WordPress.com 官方远程 MCP（https://public-api.wordpress.com/wpcom/v2/mcp/v1，Streamable HTTP），点登录在浏览器里授权 WordPress.com 账号即可，不用生成应用密码。\n能看站点列表与设置、写草稿、排定时发布、管媒体库、审评论、查访问统计；也能按描述规划一个新站点。自建站点通过 Jetpack 接入同一套能力。发布、改设置和删内容都会影响线上站点，执行前先确认是哪个站点。",
+        "en": "Runs against WordPress.com's official remote MCP server (https://public-api.wordpress.com/wpcom/v2/mcp/v1, Streamable HTTP). Sign in with your WordPress.com account; no application password needed.\nLists sites and settings, writes drafts, schedules posts, manages the media library, moderates comments, reads traffic stats, and can plan a brand new site from a description. Self-hosted sites connected through Jetpack use the same surface. Publishing, changing settings and deleting content affect a live site, so confirm which site you are on."
+      }
+    }
+  }
+}

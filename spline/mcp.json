@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "spline": {
+      "url": "https://mcp.spline.design/mcp",
+      "oauth": {}
+    }
+  }
+}

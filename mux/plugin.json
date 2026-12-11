@@ -1,0 +1,28 @@
+{
+  "name": "mux",
+  "displayName": "Mux",
+  "version": "1.0.0",
+  "description": "接入 Mux 官方托管的远程 MCP 服务，让助手管视频与直播：上传和查视频、建直播流、看播放数据与错误、生成播放地址。用浏览器登录 Mux 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://www.mux.com/docs",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Mux",
+      "sourceUrl": "https://github.com/muxinc/mux-agent-plugin",
+      "categories": [
+        "media"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Mux 官方远程 MCP：管理视频与直播流、查播放分析和错误、取播放地址，浏览器一键授权，无需 API Token。",
+        "en": "Connect Mux's official remote MCP server to manage videos and live streams, read playback analytics and errors and get playback URLs. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Mux 官方远程 MCP（https://mcp.mux.com，Streamable HTTP），点登录在浏览器里授权即可，不用自己建 API Token。\n能列资产、看单个视频的转码状态与播放 ID、建直接上传地址、管直播流和推流密钥、拿播放和分析数据、查异常。上传和新建直播会真的产生转码与存储用量，按你 Mux 账号的套餐计费；删除资产不可恢复，执行前先确认资产 ID。",
+        "en": "Runs against Mux's official remote MCP server (https://mcp.mux.com, Streamable HTTP). Sign in through the browser; no API token to create.\nLists assets, shows a video's ingestion state and playback IDs, creates direct upload URLs, manages live streams and stream keys, returns playback and analytics data, and surfaces errors. Uploads and new live streams consume real transcoding and storage on your Mux plan; deleting an asset cannot be undone, so confirm the asset ID first."
+      }
+    }
+  }
+}

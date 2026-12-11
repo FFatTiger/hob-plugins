@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "framer": {
+      "url": "https://mcp.framer.com/mcp",
+      "oauth": {}
+    }
+  }
+}

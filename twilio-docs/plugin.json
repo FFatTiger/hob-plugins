@@ -1,0 +1,29 @@
+{
+  "name": "twilio-docs",
+  "displayName": "Twilio 文档",
+  "version": "1.0.0",
+  "description": "接入 Twilio 官方托管的远程 MCP 服务，免登录检索 Twilio 文档：按问题搜文档、取回页面正文，写代码和排查时查 API 用法、错误码和产品限制。纯文档查询，不碰你的账号。",
+  "homepage": "https://www.twilio.com/docs",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Twilio",
+      "sourceUrl": "https://www.twilio.com/docs",
+      "categories": [
+        "communication",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "免登录检索 Twilio 官方文档：搜 API 用法、错误码与产品说明，不碰账号、不发短信。",
+        "en": "Search Twilio's official documentation with no sign-in: API usage, error codes and product limits. No account access, no messages sent."
+      },
+      "description": {
+        "zh": "走 Twilio 官方远程 MCP（https://mcp.twilio.com/docs，Streamable HTTP），不需要账号或 API Key，装好就能查。\n服务端给 2 个工具：一个按关键词搜文档并返回相关段落，一个取回指定页面的正文。适合查 API 参数、错误码、SendGrid 与语音的用法限制。它只能读文档，不会发短信、打电话，也读不到你的 Twilio 项目数据——要操作账号得用 Twilio 自己的 API 或控制台。",
+        "en": "Runs against the official Twilio remote MCP server (https://mcp.twilio.com/docs, Streamable HTTP). No account or API key; it works right after install.\nThe server exposes two tools: keyword search that returns matching passages, and retrieval of a specific documentation page. Useful for API parameters, error codes and limits across SendGrid, voice and messaging. It only reads documentation: it sends no SMS, places no calls and cannot see your Twilio project data — use Twilio's API or console for that."
+      }
+    }
+  }
+}

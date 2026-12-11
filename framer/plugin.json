@@ -1,0 +1,28 @@
+{
+  "name": "framer",
+  "displayName": "Framer",
+  "version": "1.0.0",
+  "description": "接入 Framer 官方托管的远程 MCP 服务，让助手改站点页面、管理 CMS 内容集合、调整样式并发布。用浏览器登录 Framer 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://github.com/framer/agent-plugins",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Framer",
+      "sourceUrl": "https://github.com/framer/agent-plugins",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Framer 官方远程 MCP：改站点页面、管理 CMS 集合与内容、发布上线，浏览器一键授权，无需 API Key。",
+        "en": "Connect Framer's official remote MCP server to edit site pages, manage CMS collections and publish. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Framer 官方远程 MCP（https://mcp.framer.com/mcp，Streamable HTTP），点登录在浏览器里授权即可。\n能读项目结构、改页面与组件属性、管理 CMS 集合和条目、发布站点。授权范围是 mcp:project，只作用在你选中的那个 Framer 项目上。发布和删除会直接改线上站点，执行前先确认项目、页面和要发布的内容。",
+        "en": "Runs against Framer's official remote MCP server (https://mcp.framer.com/mcp, Streamable HTTP). Sign in through the browser.\nReads the project structure, edits pages and component properties, manages CMS collections and items, and publishes the site. The granted scope is mcp:project, so it only reaches the Framer project you picked. Publishing and deleting change a live site, so confirm the project, page and payload first."
+      }
+    }
+  }
+}

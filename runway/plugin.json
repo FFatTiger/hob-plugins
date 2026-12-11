@@ -1,0 +1,28 @@
+{
+  "name": "runway",
+  "displayName": "Runway",
+  "version": "1.0.0",
+  "description": "接入 Runway 官方托管的远程 MCP 服务（Runway Dev），让助手用 Runway 的生成模型出视频和图片、跑工作流、试模型路由。用浏览器登录 Runway 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.dev.runwayml.com/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Runway",
+      "sourceUrl": "https://dev.runway.com/agents",
+      "categories": [
+        "media"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Runway 官方远程 MCP：调生成模型出视频与图片、跑工作流与模型路由，浏览器登录授权，无需 API Key。",
+        "en": "Connect the official Runway remote MCP server to generate video and images, run workflows and route between models. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Runway 官方远程 MCP（https://mcp.runwayml.com/mcp，Streamable HTTP），点登录在浏览器里授权。\n能查可用模型和模型路由、提交图生视频/文生视频/生图任务、跑多步配方和工作流、查任务状态和产物地址。授权范围是 api:read_write，生成按你 Runway 账号的额度计费，跑批量任务会真花钱。注意：授权页会把 Hob 标成「未验证应用」，这是 Runway 对第三方 OAuth 客户端的通用提示，需要点「Continue to Runway」继续；不放心就别往下走。",
+        "en": "Runs against the official Runway remote MCP server (https://mcp.runwayml.com/mcp, Streamable HTTP). Sign in through the browser.\nLists models and model routers, submits image-to-video, text-to-video and image generation tasks, runs multi-step recipes and workflows, and checks task status and output URLs. The scope is api:read_write, and generations bill against your Runway credits, so bulk jobs cost real money. Note that the consent screen labels Hob an \"unverified app\"; that is Runway's generic warning for third-party OAuth clients — continue with \"Continue to Runway\" only if you are comfortable, otherwise stop there."
+      }
+    }
+  }
+}

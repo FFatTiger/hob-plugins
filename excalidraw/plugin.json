@@ -1,0 +1,28 @@
+{
+  "name": "excalidraw",
+  "displayName": "Excalidraw",
+  "version": "1.0.0",
+  "description": "接入 Excalidraw 官方托管的远程 MCP 服务，让助手把手绘风格的白板画出来：流程图、架构草图、时序图，可导出成 Excalidraw 文件继续编辑。免登录，装好即用。",
+  "homepage": "https://github.com/excalidraw/excalidraw-mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Excalidraw",
+      "sourceUrl": "https://github.com/excalidraw/excalidraw-mcp",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Excalidraw 官方远程 MCP：手绘风格画流程图、架构草图，导出可编辑的 Excalidraw 文件，免登录。",
+        "en": "Connect Excalidraw's official remote MCP server to draw hand-drawn style flowcharts and architecture sketches and export editable Excalidraw files. No sign-in."
+      },
+      "description": {
+        "zh": "走 Excalidraw 官方远程 MCP（https://mcp.excalidraw.com/mcp，Streamable HTTP），不需要账号，装好就能画。\n服务端给的是 5 个工具：先读使用说明，再按描述生成画布视图、导出 Excalidraw 文件，画到一半可以存检查点、从检查点接着改。适合把一段流程、一个系统结构画成手绘风格的图给同事看；生成的是新图，不会动你已有的 Excalidraw 文档。",
+        "en": "Runs against Excalidraw's official remote MCP server (https://mcp.excalidraw.com/mcp, Streamable HTTP). No account needed; it draws right after install.\nThe server exposes five tools: read its usage notes, render a canvas view from a description, export an Excalidraw file, and save or resume checkpoints while iterating. Handy for turning a process or a system layout into a hand-drawn diagram for colleagues. It creates new drawings and never touches your existing Excalidraw documents."
+      }
+    }
+  }
+}

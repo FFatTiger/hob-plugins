@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "otter": {
+      "url": "https://mcp.otter.ai/mcp",
+      "oauth": {}
+    }
+  }
+}

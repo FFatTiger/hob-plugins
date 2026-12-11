@@ -1,0 +1,28 @@
+{
+  "name": "spline",
+  "displayName": "Spline 3D",
+  "version": "1.0.0",
+  "description": "接入 Spline 官方托管的远程 MCP 服务，让助手建 3D 场景与 Hana 设计：生成模型和图片、写布局、跑编辑，产出的是能继续改的 Spline 文件。用浏览器登录 Spline 完成授权（OAuth 动态注册客户端）。",
+  "homepage": "https://docs.spline.design/generate/spline-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Spline",
+      "sourceUrl": "https://docs.spline.design/generate/spline-mcp-server",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Spline 官方远程 MCP：建 3D 场景、生成模型与图片、写布局，产出可编辑的 Spline 文件，浏览器登录授权。",
+        "en": "Connect Spline's official remote MCP server to build 3D scenes, generate models and images and lay out designs as editable Spline files. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Spline 官方远程 MCP（https://mcp.spline.design/mcp，Streamable HTTP），点登录在浏览器里授权，助手在 Spline 云编辑器里干活。\n能新建文件、按描述生成 3D 模型和图片、往场景里放物体和材质、调相机与布局，产出是可编辑的 Spline 文件，不是一次性渲染图。授权范围是 spline:read 加 spline:write；能建几个文件、能用哪些生成能力取决于你的订阅档位。",
+        "en": "Runs against Spline's official remote MCP server (https://mcp.spline.design/mcp, Streamable HTTP). Sign in through the browser and the agent works in Spline's cloud editor.\nCreates files, generates 3D models and images from a description, places objects and materials, and adjusts cameras and layouts, producing an editable Spline file rather than a one-off render. The scopes are spline:read and spline:write; how many files and which generators you get depends on your Spline plan."
+      }
+    }
+  }
+}

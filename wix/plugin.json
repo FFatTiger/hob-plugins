@@ -1,0 +1,28 @@
+{
+  "name": "wix",
+  "displayName": "Wix",
+  "version": "1.0.0",
+  "description": "接入 Wix 官方托管的远程 MCP 服务，让助手按描述搭 Wix 站点和业务功能：商店、预订、支付、博客、CMS、CRM 等，也能读和改你已授权站点的内容。用浏览器登录 Wix 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://www.wix.com/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Wix",
+      "sourceUrl": "https://www.wix.com/mcp",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Wix 官方远程 MCP：按描述搭站点与业务功能（商店、预订、支付、CMS 等），也能改已授权站点内容，浏览器登录授权。",
+        "en": "Connect Wix's official remote MCP server to scaffold sites and business features (store, bookings, payments, CMS and more) and work on a site you authorise. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Wix 官方远程 MCP（https://mcp.wix.com/mcp，Streamable HTTP），点登录在浏览器里选站点并授权。\n官方定位是让 AI 直接生成可上线的 Wix 站点代码与业务功能——商店与订单、预订与排班、支付、活动票务、定价方案、博客、CMS、CRM 等——再通过 MCP 调用对应的 Wix 能力把站点建起来、管起来。\n授权范围是 wix:account 加 offline_access，作用在你登录时选中的站点上。改动会落到真实的 Wix 站点和业务数据（商品、订单、预订记录），执行前先确认站点和对象；免费站点或权限不足时部分能力会被服务端拒绝。",
+        "en": "Runs against Wix's official remote MCP server (https://mcp.wix.com/mcp, Streamable HTTP). Sign-in asks you to pick a site in the browser and grant access.\nWix positions it for generating production-ready Wix site code and business features — store and orders, bookings and staff calendars, payments, events and ticketing, pricing plans, blog, CMS, CRM — and then driving the matching Wix capabilities through MCP to build and run the site.\nThe scopes are wix:account plus offline_access, limited to the site chosen at sign-in. Changes land on a real Wix site and on business data such as products, orders and bookings, so confirm the site and the object first; free sites or limited roles will have some capabilities refused by the server."
+      }
+    }
+  }
+}

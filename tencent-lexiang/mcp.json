@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tencent-lexiang": {
+      "url": "https://mcp.lexiang-app.com/mcp",
+      "oauth": {}
+    }
+  }
+}
