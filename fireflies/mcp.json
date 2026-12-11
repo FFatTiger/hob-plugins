@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fireflies": {
+      "url": "https://api.fireflies.ai/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

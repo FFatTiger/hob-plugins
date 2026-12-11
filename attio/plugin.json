@@ -1,0 +1,28 @@
+{
+  "name": "attio",
+  "displayName": "Attio",
+  "version": "1.0.0",
+  "description": "接入 Attio 官方托管的远程 MCP 服务，让助手查和改 CRM 里的公司、联系人、交易记录与自定义对象，整理列表和备注。用浏览器登录 Attio 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.attio.com/mcp/overview",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Attio",
+      "sourceUrl": "https://docs.attio.com/mcp/overview",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查改 Attio CRM 的记录、属性与列表，浏览器一键授权。",
+        "en": "Read and edit Attio CRM records, attributes and lists with browser sign-in."
+      },
+      "description": {
+        "zh": "走 Attio 官方远程 MCP（https://mcp.attio.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建 API Key。\n能按对象查记录（公司、人员、交易和自定义对象）、按属性筛选、建记录、改字段、加备注和任务，也能管列表和列表条目。\nCRM 是团队共用的，改字段、合并记录、批量写会直接体现在别人看到的客户资料里；授权范围跟着你在 Attio 工作区的成员权限走，写之前请确认对象和记录。",
+        "en": "Runs against Attio's official remote MCP server (https://mcp.attio.com/mcp, Streamable HTTP). Sign in through the browser; no API key to create.\nQuery records by object (companies, people, deals and custom objects), filter by attribute, create records, update fields, add notes and tasks, and manage lists and entries.\nA CRM is shared, so field edits, merges and bulk writes show up in what teammates see; access follows your Attio workspace membership, so confirm object and record before writing."
+      }
+    }
+  }
+}

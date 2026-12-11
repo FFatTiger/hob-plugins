@@ -1,0 +1,28 @@
+{
+  "name": "coda",
+  "displayName": "Coda / Superhuman Docs",
+  "version": "1.0.0",
+  "description": "Coda 已并入 Superhuman Docs。接入其官方托管的远程 MCP 服务，让助手读写文档、表格和页面内容，按自然语言建表、加行、改字段。用浏览器登录完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://help.superhuman.com/hc/en-us/articles/46210076980365-Connect-to-the-Coda-MCP",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Superhuman",
+      "sourceUrl": "https://help.superhuman.com/hc/en-us/articles/46210076980365-Connect-to-the-Coda-MCP",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "读写 Coda（现 Superhuman Docs）的文档、表格与页面，浏览器一键授权。",
+        "en": "Read and write Coda docs, tables and pages (now Superhuman Docs) with browser sign-in."
+      },
+      "description": {
+        "zh": "走 Superhuman Docs 官方远程 MCP（https://docs.superhuman.com/apis/mcp，Streamable HTTP），这是 Coda MCP 的后续版本，点登录在浏览器里授权即可。\n可以列文档和工作区、读页面与表格内容、建表和加行、改单元格与页面结构，适合把会议记录、调研结论直接写进文档。\n授权时可以选择全量访问或只勾部分工作区、文件夹和文档；表格和页面的删除、批量覆盖不可撤销，写之前请确认目标文档和范围。Coda 官方已说明旧 Coda MCP 会逐步下线，新功能只进这个端点。",
+        "en": "Runs against Superhuman Docs' official remote MCP server (https://docs.superhuman.com/apis/mcp, Streamable HTTP), the successor to the Coda MCP. Sign in through the browser.\nList docs and workspaces, read pages and tables, create tables and rows, and update cells and page structure — handy for writing meeting notes and research straight into a doc.\nConsent can grant full access or a subset of workspaces, folders and docs; deleting tables or pages and bulk overwrites cannot be undone, so confirm the target doc and range. Coda notes that the older Coda MCP will be deprecated and new features land on this endpoint only."
+      }
+    }
+  }
+}

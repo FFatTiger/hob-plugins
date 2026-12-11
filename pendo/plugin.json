@@ -1,0 +1,29 @@
+{
+  "name": "pendo",
+  "displayName": "Pendo",
+  "version": "1.0.0",
+  "description": "接入 Pendo 官方托管的远程 MCP 服务，让助手查产品分析、功能采纳、客户健康度与会话回放，也能整理指南和 App 内消息。用浏览器登录 Pendo 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://www.pendo.io/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Pendo",
+      "sourceUrl": "https://github.com/pendo-io/claude-pendo-plugin",
+      "categories": [
+        "data",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查 Pendo 产品分析、功能采纳与会话回放，管理指南和 App 内消息。",
+        "en": "Query Pendo product analytics, feature adoption and session replays; manage guides and in-app messages."
+      },
+      "description": {
+        "zh": "走 Pendo 官方远程 MCP（https://app.pendo.io/mcp/v0/shttp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己申请 API Key。\n能做的事分三块：看分析数据（访问量、功能采纳、留存、客户健康度）、按会话回放排查体验问题、以及整理 Guides 里的引导流程和 App 内消息。\n指南和 App 内消息发布后是给真实终端用户看的，改之前请确认目标受众和触发条件；数据权限跟着你在 Pendo 里的角色和服务端设置走。",
+        "en": "Runs against Pendo's official remote MCP server (https://app.pendo.io/mcp/v0/shttp, Streamable HTTP). Sign in through the browser; no API key to paste.\nThree areas: analytics (visits, feature adoption, retention, account health), session replays for triage, and Guides / in-app messages for onboarding flows.\nGuides and in-app messages reach real end users once published, so confirm the audience and trigger rules first; data access follows your Pendo role and server-side settings."
+      }
+    }
+  }
+}

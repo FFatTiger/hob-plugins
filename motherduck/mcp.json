@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "motherduck": {
+      "url": "https://api.motherduck.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

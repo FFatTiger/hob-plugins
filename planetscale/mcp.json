@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "planetscale": {
+      "url": "https://mcp.pscale.dev/mcp/planetscale",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

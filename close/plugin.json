@@ -1,0 +1,29 @@
+{
+  "name": "close",
+  "displayName": "Close CRM",
+  "version": "1.0.0",
+  "description": "接入 Close 官方托管的远程 MCP 服务，让助手查和改销售线索、联系人、商机与活动记录，跟进邮件和电话记录也能翻。用浏览器登录 Close 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://developer.close.com/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Close",
+      "sourceUrl": "https://developer.close.com/mcp",
+      "categories": [
+        "productivity",
+        "communication"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查改 Close CRM 的线索、联系人、商机与活动，浏览器一键授权。",
+        "en": "Read and edit Close CRM leads, contacts, opportunities and activities with browser sign-in."
+      },
+      "description": {
+        "zh": "走 Close 官方远程 MCP（https://mcp.close.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己生成 API Key。\n可以按条件搜线索和联系人、看商机阶段和金额、翻历史邮件与通话记录、建活动和任务，也能改字段和阶段。\n销售数据是团队共享的，改阶段、写活动、批量更新都会出现在同事的列表和报表里；授权时能选只读的 mcp.read，写权限（mcp.write_safe / mcp.write_destructive）分开给，删除类操作请先确认。",
+        "en": "Runs against Close's official remote MCP server (https://mcp.close.com/mcp, Streamable HTTP). Sign in through the browser; no API key to generate.\nSearch leads and contacts, read opportunity stages and values, look through past emails and calls, create activities and tasks, and update fields or stages.\nSales data is shared, so stage changes, activity writes and bulk updates show up in teammates' lists and reports; the read-only mcp.read scope can be selected alone, write scopes (mcp.write_safe / mcp.write_destructive) are separate, and destructive calls need confirmation."
+      }
+    }
+  }
+}

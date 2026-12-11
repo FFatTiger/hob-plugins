@@ -1,0 +1,29 @@
+{
+  "name": "planetscale",
+  "displayName": "PlanetScale",
+  "version": "1.0.0",
+  "description": "接入 PlanetScale 官方托管的远程 MCP 服务，让助手列出组织、数据库和分支，看表结构与 Insights 查询分析，并在分支上跑 SQL。用浏览器登录 PlanetScale 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://planetscale.com/docs",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "PlanetScale",
+      "sourceUrl": "https://planetscale.com/docs",
+      "categories": [
+        "data",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "管理 PlanetScale 数据库、分支与表结构，看查询分析并在分支上跑 SQL。",
+        "en": "Work with PlanetScale organizations, databases, branches and schemas; run SQL on branches and read query insights."
+      },
+      "description": {
+        "zh": "走 PlanetScale 官方远程 MCP（https://mcp.pscale.dev/mcp/planetscale，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建服务令牌。\n常用的是只读那一套：列组织与数据库、看分支和表结构、跑 SELECT 查数、翻 Insights 里的慢查询。改 schema、动分支、删备份这类操作也能做，但会直接影响线上库结构。\n授权范围按你在 PlanetScale 授权页勾的权限来，写权限要单独给；在生产分支上执行 DDL 或删除操作前，请确认分支名和影响面。",
+        "en": "Runs against PlanetScale's official remote MCP server (https://mcp.pscale.dev/mcp/planetscale, Streamable HTTP). Sign in through the browser; no service token to create.\nMost day-to-day use is read-only: list organizations and databases, inspect branches and schemas, run SELECT queries, and read query insights. Schema changes, branch operations and backup deletion are also exposed and hit real databases.\nScopes follow what you tick on PlanetScale's consent screen, and write access is granted explicitly; confirm the branch and blast radius before DDL or deletes on production."
+      }
+    }
+  }
+}

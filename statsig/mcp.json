@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "statsig": {
+      "url": "https://api.statsig.com/v3/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

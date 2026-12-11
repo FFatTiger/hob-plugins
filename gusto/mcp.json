@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gusto": {
+      "url": "https://mcp.api.gusto.com/",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

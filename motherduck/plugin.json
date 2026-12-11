@@ -1,0 +1,29 @@
+{
+  "name": "motherduck",
+  "displayName": "MotherDuck / DuckDB",
+  "version": "1.0.0",
+  "description": "接入 MotherDuck 官方托管的远程 MCP 服务，让助手在云端的 DuckDB 数据库上跑 SQL 做分析、看表结构、把结果写成新表。用浏览器登录 MotherDuck 完成授权（OAuth 动态注册客户端），不需要 API Key，也不用在本机装任何东西。",
+  "homepage": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/connecting-ai-tools-to-motherduck/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "MotherDuck",
+      "sourceUrl": "https://github.com/motherduckdb/mcp-server-motherduck",
+      "categories": [
+        "data",
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "在 MotherDuck 云端 DuckDB 上跑 SQL、建表查数，浏览器一键授权。",
+        "en": "Run SQL and query tables on MotherDuck's cloud DuckDB with browser sign-in."
+      },
+      "description": {
+        "zh": "走 MotherDuck 官方远程 MCP（https://api.motherduck.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己申请访问令牌，也不用在本机跑 DuckDB。\n它给了两个查询入口：只读的 query 用来跑 SELECT 做分析，query_rw 能改数据和表结构；MotherDuck 也支持把这个服务限制成只读。适合先摸清表结构和口径，再让助手写探索性 SQL、建汇总表。\n授权范围只在 MotherDuck 授权页选中的数据库里；query_rw 执行 CREATE、UPDATE、DELETE、DROP 会真的改云端数据且无法回滚，执行前请确认库名和过滤条件。",
+        "en": "Runs against MotherDuck's official remote MCP server (https://api.motherduck.com/mcp, Streamable HTTP). Sign in through the browser; no access token to create and no local DuckDB to run.\nIt exposes two query tools: read-only `query` for SELECT analysis and `query_rw` for data or schema changes; MotherDuck can also restrict the server to read-only. Good for learning table structure first, then writing exploratory SQL and building summary tables.\nAccess stays inside the databases you pick on MotherDuck's consent screen. `query_rw` CREATE, UPDATE, DELETE and DROP statements change real cloud data with no rollback, so confirm the database and filters first."
+      }
+    }
+  }
+}

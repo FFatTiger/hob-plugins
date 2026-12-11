@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fathom": {
+      "url": "https://api.fathom.ai/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

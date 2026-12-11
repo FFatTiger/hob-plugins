@@ -1,0 +1,28 @@
+{
+  "name": "calendly",
+  "displayName": "Calendly",
+  "version": "1.0.0",
+  "description": "接入 Calendly 官方托管的远程 MCP 服务，让助手查日程与可用时段、按预约类型排会、取消预约、生成一次性预约链接，也能读联系人和会后记录。用浏览器登录 Calendly 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://developer.calendly.com/calendly-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Calendly",
+      "sourceUrl": "https://developer.calendly.com/calendly-mcp-server",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查 Calendly 日程与空闲时段、排会和取消预约、生成一次性链接。",
+        "en": "Read Calendly events and availability, book or cancel meetings and mint single-use links."
+      },
+      "description": {
+        "zh": "走 Calendly 官方远程 MCP（https://mcp.calendly.com/，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建个人访问令牌。\n可以列预约类型、查已排的会和空闲时段、改每周可用时间、按类型新建预约、取消预约、生成一次性预约链接，也能读联系人和 Notetaker 记录。\n预约和取消都会立刻通知参会双方并写进日历；写权限（mcp:scheduling:write）可以在授权页单独控制，动别人的会之前请先确认。",
+        "en": "Runs against Calendly's official remote MCP server (https://mcp.calendly.com/, Streamable HTTP). Sign in through the browser; no personal access token to create.\nList event types, read scheduled events and open slots, edit weekly availability, book by event type, cancel meetings, mint single-use booking links, and read contacts plus Notetaker records.\nBookings and cancellations notify both sides immediately and land on calendars; write scopes (mcp:scheduling:write) are granted separately on the consent screen, so confirm before touching someone else's meeting."
+      }
+    }
+  }
+}

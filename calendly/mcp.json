@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "calendly": {
+      "url": "https://mcp.calendly.com/",
+      "oauth": {}
+    }
+  }
+}

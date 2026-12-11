@@ -1,0 +1,29 @@
+{
+  "name": "brevo",
+  "displayName": "Brevo",
+  "version": "1.0.0",
+  "description": "接入 Brevo 官方托管的远程 MCP 服务，让助手管联系人列表、发事务邮件和营销邮件、查投递统计。用浏览器登录 Brevo 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://developers.brevo.com/docs/mcp-protocol",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Brevo",
+      "sourceUrl": "https://developers.brevo.com/docs/mcp-protocol",
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "管理 Brevo 联系人与邮件营销，发送事务邮件并查投递数据。",
+        "en": "Manage Brevo contacts and email campaigns, send transactional mail and read delivery stats."
+      },
+      "description": {
+        "zh": "走 Brevo 官方远程 MCP（https://mcp.brevo.com/v1/brevo/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建 API Key。\n可以管联系人、列表和属性，建和改营销邮件与模板，发事务邮件、查投递与打开数据。\n发出去的邮件和短信收不回来，群发还会消耗账号额度并影响发信信誉；助手只会先把收件人、模板和正文整理好，真正发送前请逐项确认，正式群发建议先用测试收件人跑一遍。",
+        "en": "Runs against Brevo's official remote MCP server (https://mcp.brevo.com/v1/brevo/mcp, Streamable HTTP). Sign in through the browser; no API key to create.\nManage contacts, lists and attributes, build and edit campaigns and templates, send transactional mail, and read delivery and open stats.\nSent email and SMS cannot be recalled, and bulk sends burn account quota and sender reputation; let the assistant prepare recipients, template and body, then confirm each part before the real send, and rehearse with a test recipient first."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "fireflies",
+  "displayName": "Fireflies.ai",
+  "version": "1.0.0",
+  "description": "接入 Fireflies.ai 官方托管的远程 MCP 服务，让助手搜索历史会议纪要、读逐字稿和摘要，也能用 AskFred 按自然语言问会议内容。用浏览器登录 Fireflies 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.fireflies.ai/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Fireflies.ai",
+      "sourceUrl": "https://docs.fireflies.ai/",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "搜索 Fireflies 会议纪要、逐字稿与摘要，用 AskFred 问会议内容。",
+        "en": "Search Fireflies meeting notes, transcripts and summaries; ask Fred about past meetings."
+      },
+      "description": {
+        "zh": "走 Fireflies.ai 官方远程 MCP（https://api.fireflies.ai/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要自己创建 API Key。\n可以按标题、参会人或时间搜会议、取单场会议的摘要与逐字稿、问 AskFred 具体结论（谁承诺了什么、下一步是什么），也支持上传新录音交给 Fireflies 处理。\n会议纪要含客户和内部讨论的敏感内容，授权范围跟着你在 Fireflies 的团队权限走；上传录音会占用团队转录额度。",
+        "en": "Runs against Fireflies.ai's official remote MCP server (https://api.fireflies.ai/mcp, Streamable HTTP). Sign in through the browser; no API key to create.\nSearch meetings by title, participant or date, pull summaries and transcripts, ask Fred follow-up questions (who committed to what, what happens next), and upload new recordings for processing.\nNotes hold sensitive customer and internal discussion, and access follows your Fireflies team permissions; uploading recordings consumes the team's transcription credits."
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "turso": {
+      "url": "https://mcp.turso.ai/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}
