@@ -339,11 +339,17 @@ export async function startServer({ client, clientSocket, socketPath, serveFd, s
       const current = (await listFolders()).find((entry) => entry.id === existing.folderId);
       folderName = current?.name;
     }
+    // 网址：Hob 存回通行密钥计数、改密码、改两步验证时只给网址字符串，原样带回来的那一项沿用库里设过的匹配方式
+    // （只改个计数不该把用户单独设的「从不」之类冲成默认）；新写的网址只写 uri，和原来一样
+    const storedUris = Array.isArray(existing?.login?.uris) ? existing.login.uris : [];
     const login = {
       ...(existing?.login || {}),
       username: username || "",
       password,
-      uris: (Array.isArray(uris) ? uris : []).map((uri) => ({ uri })),
+      uris: (Array.isArray(uris) ? uris : []).map((uri) => {
+        const match = storedUris.find((entry) => uriText(entry) === uri)?.match;
+        return Number.isInteger(match) && match >= 0 && match <= 5 ? { uri, match } : { uri };
+      }),
     };
     // 两步验证密钥没给（undefined）就沿用上面带过来的原值；给了非空值就覆盖，给了空字符串就删掉 login.totp
     // （PUT /object/item/:id 是整份替换，login 里没有 totp 就等于清空）

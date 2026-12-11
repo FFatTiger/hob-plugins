@@ -58,7 +58,7 @@ function initialDatabase() {
         id: "login-passkey", type: 1, name: "Example 钥匙站", notes: "钥匙站的备注",
         login: {
           username: "lin@example.com", password: "passkey-secret", totp: "otpauth://totp/keysite",
-          uris: [{ uri: "https://passkey.example.org", match: null }],
+          uris: [{ uri: "https://passkey.example.org", match: 1 }],
           fido2Credentials: [
             { credentialId: "a2V5LTE", keyType: "public-key", keyAlgorithm: "ECDSA", keyCurve: "P-256", keyValue: PASSKEY_KEY, rpId: "passkey.example.org", counter: "7", discoverable: "true", creationDate: "2026-11-01T00:00:00.000Z", userHandle: "bGlu", userName: "lin@example.com", rpName: "Example 钥匙站", userDisplayName: "Lin" },
             // 不可发现的钥匙可以没有 userHandle（Bitwarden 的 JSON 里不带这个字段）
@@ -280,10 +280,11 @@ test("credentials_save 接受可选 passkeys：按 credentialId 合并，更新�
     assert.equal(first.discoverable, "true");
     // 没给的字段（creationDate、userName、rpName、userDisplayName、keyType…）原样留着
     for (const key of ["creationDate", "userName", "rpName", "userDisplayName", "keyType", "keyAlgorithm", "keyCurve", "keyValue", "userHandle"]) assert.equal(first[key], before.fido2Credentials[0][key]);
-    // 没提到的钥匙和形状不对的条目都在，密码、两步验证密钥、备注不动
+    // 没提到的钥匙和形状不对的条目都在，密码、两步验证密钥、备注不动；网址原样带回来，单独设过的匹配方式（主机）也留着
     assert.deepEqual(after.fido2Credentials.slice(1), before.fido2Credentials.slice(1));
     assert.equal(after.password, before.password);
     assert.equal(after.totp, before.totp);
+    assert.deepEqual(after.uris, before.uris);
     assert.equal(read("login-passkey").notes, "钥匙站的备注");
 
     // add_passkey 注册的新钥匙：加到后面，补上 creationDate 和 Bitwarden 客户端写死的 keyType / keyAlgorithm / keyCurve
@@ -318,6 +319,11 @@ test("credentials_save 接受可选 passkeys：按 credentialId 合并，更新�
     const stored = read(created.structuredContent.id).login.fido2Credentials;
     assert.equal(stored.length, 1);
     assert.equal(`${stored[0].credentialId} ${stored[0].rpId} ${stored[0].userHandle} ${stored[0].counter} ${stored[0].discoverable} ${stored[0].userName}`, "a2V3 new-pass.example  0 false new@example.com");
+
+    // 网址原样带回来（只给字符串）时沿用库里设过的匹配方式；新写的网址只写 uri
+    await client.callTool({ name: "credentials_save", arguments: { ...base, uris: ["https://passkey.example.org", "https://extra.example"], password: "new-passkey-secret" } });
+    assert.deepEqual(read("login-passkey").login.uris, [{ uri: "https://passkey.example.org", match: 1 }, { uri: "https://extra.example" }]);
+    assert.equal(read("login-passkey").login.fido2Credentials.length, before.fido2Credentials.length + 1);
 
     // 形状不对的直接拒绝（空 credentialId、负数和小数计数、字符串当布尔），不会悄悄写进库
     const count = JSON.parse(readFileSync(db, "utf8")).items.length;
@@ -470,7 +476,8 @@ test("credentials_save 接受可选 totp：新建写入，编辑时省略保留�
     assert.equal(overwritten.login.extraField, "preserve me");
     assert.equal(overwritten.notes, "原来的备注");
     assert.equal(overwritten.folderId, "folder-forum");
-    assert.deepEqual(overwritten.login.uris, [{ uri: "https://forum.example.net/login" }]);
+    // 网址原样带回来，库里设过的匹配方式（主机）留着
+    assert.deepEqual(overwritten.login.uris, [{ uri: "https://forum.example.net/login", match: 1 }]);
 
     // 编辑，给了空字符串：删掉 login.totp；其余不动
     await client.callTool({ name: "credentials_save", arguments: { ...forum, totp: "" } });
