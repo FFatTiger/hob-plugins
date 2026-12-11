@@ -1,0 +1,47 @@
+{
+  "name": "asana",
+  "displayName": "Asana",
+  "version": "1.0.0",
+  "description": "Read and write Asana tasks, projects and workspaces through Asana's official remote MCP server. Asana has no dynamic client registration, so you create an OAuth app in the Asana developer console once and paste its client ID and secret here.",
+  "homepage": "https://developers.asana.com/docs/using-asanas-mcp-server",
+  "userConfig": {
+    "ASANA_CLIENT_ID": {
+      "type": "string",
+      "title": "Asana OAuth 客户端 ID",
+      "description": "在 [Asana 开发者控制台](https://app.asana.com/0/my-apps) 新建一个应用（Asana 的 MCP 服务不支持动态注册客户端）。在应用的 OAuth 设置里把回调地址填成 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，再到 Manage distribution 里允许要用的工作区（选 Specific workspaces 或 Any workspace，不然会报 app is not available to your workspace），最后复制 Client ID。注意授权请求里不能带 scope：Asana 的 MCP 应用不需要 scope，带了会直接报 invalid scope，Hob 不会带。详见 [Asana MCP 集成指引](https://developers.asana.com/docs/integrating-with-asanas-mcp-server)。",
+      "required": true
+    },
+    "ASANA_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Asana OAuth 客户端密钥",
+      "description": "同一个应用里的 Client Secret。Asana 的令牌端点同时接受 client_secret_basic 和 client_secret_post，Hob 会用 basic。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Asana",
+      "sourceUrl": "https://developers.asana.com/docs/using-asanas-mcp-server",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能以你的身份读写 Asana 里的任务与项目：建任务、改负责人和截止日期、改状态、加评论都会立刻影响团队里的其他人，删掉的内容无法撤回。授权范围跟着你的账号权限走，建议用专门的工作区或自己的账号试跑，批量改动前先看一遍参数。",
+        "en": "The assistant acts as your Asana account and can create tasks, reassign work, change due dates and status, and comment — all of which other people in the workspace see immediately, and deleted content cannot be restored. Access follows your account's permissions, so try it in a dedicated workspace or with your own account and review the arguments before bulk changes."
+      },
+      "summary": {
+        "zh": "读写 Asana 的任务、项目与工作区，用 Asana 官方 MCP 服务。",
+        "en": "Read and write Asana tasks, projects and workspaces through Asana's official MCP server."
+      },
+      "description": {
+        "zh": "查自己的工作区和项目、搜任务、看任务详情与评论、建任务和子任务、改负责人和截止日期、更新完成状态、加评论。用的是 Asana 官方托管的 MCP 端点 `https://mcp.asana.com/v2/mcp`（Streamable HTTP）。\nAsana 的 MCP 服务不支持动态注册客户端，所以要先在 Asana 建一个应用，把回调地址填成 Hob 的 OAuth 回调、在 Manage distribution 里放行工作区，再把 Client ID 和 Client Secret 填到插件页。授权请求不能带 scope——Asana 的 MCP 应用不需要 scope，带了会报 invalid scope，本插件没有带。授权时以你自己的 Asana 账号身份生效，能看到和改动的范围就是你这个账号在工作区里的权限。\n改动会同步给同事：建任务、改截止日期、改状态、加评论都会出现在对方的 Asana 里，助手操作前会看到工具参数，建议对批量改动先确认再执行。",
+        "en": "Browse your workspaces and projects, search tasks, read task details and comments, create tasks and subtasks, set assignees and due dates, change completion state and comment. It talks to Asana's hosted MCP endpoint `https://mcp.asana.com/v2/mcp` over streamable HTTP.\nAsana's MCP server does not support dynamic client registration, so create an Asana app first, register Hob's OAuth callback, then paste the client ID and secret into the plugin page. Authorization acts as your own Asana account, so the assistant can only reach what that account can reach.\nChanges are visible to your team: new tasks, new due dates, status changes and comments all show up in Asana for other people, so check the arguments before letting a batch of writes run."
+      }
+    }
+  }
+}

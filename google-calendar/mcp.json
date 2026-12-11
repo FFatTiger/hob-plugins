@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "google-calendar": {
+      "url": "https://calendarmcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "${user_config.GOOGLE_CLIENT_ID}",
+        "clientSecret": "${user_config.GOOGLE_CLIENT_SECRET}",
+        "scope": "https://www.googleapis.com/auth/calendar",
+        "authorizationParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      },
+      "timeout": 60
+    }
+  }
+}

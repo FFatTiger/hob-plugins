@@ -1,0 +1,47 @@
+{
+  "name": "docusign",
+  "displayName": "Docusign",
+  "version": "1.0.0",
+  "description": "Search envelopes and agreements, read their status and work with Docusign CLM and Workflow through Docusign's official remote MCP server. Docusign has no dynamic client registration, so create an integration key in the Docusign developer account and paste it here.",
+  "homepage": "https://developers.docusign.com/platform/mcp-server/",
+  "userConfig": {
+    "DOCUSIGN_INTEGRATION_KEY": {
+      "type": "string",
+      "title": "Docusign Integration Key",
+      "description": "在 [Docusign 开发者账号](https://www.docusign.com/developers/sandbox) 的 My Apps and Keys 里新建 App and Integration Key；在 Authentication 里加 Secret Key，并把这个回调地址加到 Redirect URIs：`https://<你的 Hob 地址>/api/plugins/oauth/callback`。这里填 Integration Key（就是 OAuth 的 client ID）。",
+      "required": true
+    },
+    "DOCUSIGN_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Docusign Secret Key",
+      "description": "同一个应用里生成的 Secret Key（只在生成时显示一次）。Docusign 的令牌端点接受 client_secret_basic，Hob 会用 basic。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Docusign",
+      "sourceUrl": "https://developers.docusign.com/platform/mcp-server/",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能以你的身份搜到你和账号可见范围内的全部信封与合同内容，合同里通常有客户名称、金额和条款；Workflow 与 CLM 工具还能推进流程状态。签名、授权、作废在法律上有效且不能撤回，授权前请确认只授给需要的账号。生产账号还要先把 Integration Key 提交 Docusign 加白名单。",
+        "en": "The assistant acts as your account and can search every envelope and agreement you can see, which usually means customer names, amounts and contract terms, and the Workflow and CLM tools can advance process state. Signing, authorising and voiding are legally binding and cannot be undone, so grant only to the accounts that need it. Production accounts also need the integration key allow-listed by Docusign first."
+      },
+      "summary": {
+        "zh": "查信封与协议状态、读合同内容、走 CLM 与工作流，用 Docusign 官方 MCP 服务。",
+        "en": "Search envelopes and agreements, read their status and work with CLM and workflows through Docusign's official MCP server."
+      },
+      "description": {
+        "zh": "按客户、日期、状态、主题等条件搜信封、看信封详情与收件人进度、读协议内容，也能用 Agreement Manager 和 Workflow Builder 的工具推进流程。用的是 Docusign 官方托管的 MCP 端点 `https://mcp.docusign.com/mcp`（Streamable HTTP）；沙盒环境是 `https://mcp-d.docusign.com/mcp`。\nDocusign 的 MCP 服务不支持动态注册客户端，要用 OAuth Confidential Authorization Code（PKCE）方式接入：在 [Docusign 开发者账号](https://www.docusign.com/developers/sandbox) 里建一个 Integration Key 和 Secret Key，把回调地址填成 Hob 的 OAuth 回调，再把 Integration Key（即 client ID）和 Secret Key 填到插件页。\n两点门槛先说清楚：沙盒（Demo）账号可以直接用；生产账号要让 Docusign 团队把这个 Integration Key 加入 MCP 白名单（[审批表单](https://docusign.co1.qualtrics.com/jfe/form/SV_7ZGKu320DhPkPrw)），没通过之前生产环境的调用会返回「not currently approved for use with Docusign MCP」。签名、授权、作废这类动作在法律上生效，插件只提供工具，具体签名仍由真人在 Docusign 里完成。",
+        "en": "Search envelopes by customer, date, status or subject, read envelope details and recipient progress, read agreement content, and use Agreement Manager and Workflow Builder tools to move processes along. It uses Docusign's hosted MCP endpoint `https://mcp.docusign.com/mcp` over streamable HTTP; the demo environment is `https://mcp-d.docusign.com/mcp`.\nDocusign's MCP server has no dynamic client registration and expects OAuth Confidential Authorization Code with PKCE: in a [Docusign developer account](https://www.docusign.com/developers/sandbox) create an Integration Key and a Secret Key, register Hob's OAuth callback as a redirect URI, then paste the Integration Key (the client ID) and the Secret Key into the plugin page.\nTwo gates up front: demo accounts work immediately, while production accounts need Docusign to allow-list the integration key for MCP (the [approval form](https://docusign.co1.qualtrics.com/jfe/form/SV_7ZGKu320DhPkPrw)); until then production calls return \"not currently approved for use with Docusign MCP\". Signing, authorising and voiding are legally binding, and this plugin only exposes tools — a person still signs in Docusign."
+      }
+    }
+  }
+}

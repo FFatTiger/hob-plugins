@@ -1,0 +1,41 @@
+{
+  "name": "bitrise",
+  "displayName": "Bitrise",
+  "version": "1.0.0",
+  "description": "Inspect apps, builds, artifacts and CI configuration on Bitrise through Bitrise's official remote MCP server, authenticated with a personal access token.",
+  "homepage": "https://github.com/bitrise-io/bitrise-mcp",
+  "userConfig": {
+    "BITRISE_TOKEN": {
+      "type": "string",
+      "title": "Bitrise 个人访问令牌",
+      "description": "在 [Account Settings → Security](https://app.bitrise.io/me/account/security) 建一个 Personal Access Token。插件会以 `Authorization: Bearer <令牌>` 的方式发送；Bitrise 的 remote MCP 支持这种令牌认证，不需要再建 OAuth 应用。建议单独建一个只读令牌用于巡检。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Bitrise",
+      "sourceUrl": "https://github.com/bitrise-io/bitrise-mcp",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "令牌以创建者的身份生效：能读所有可见应用的构建日志与制品，也可能触发、中止构建或改应用配置——中止构建会打断团队正在跑的流水线。日志里常有环境变量片段，填令牌前请确认钩子不会把密钥写进日志，并尽量用只读的专用令牌。",
+        "en": "The token acts as its creator: it can read build logs and artifacts across visible apps and may also start or abort builds and change app settings — aborting a build cuts off a pipeline the team is using. Logs often contain fragments of environment variables, so keep secrets out of logs and prefer a read-only dedicated token."
+      },
+      "summary": {
+        "zh": "查 Bitrise 的构建、日志与制品，定位 CI 失败原因，用个人访问令牌接入。",
+        "en": "Inspect Bitrise builds, logs and artifacts and find out why CI failed, using a personal access token."
+      },
+      "description": {
+        "zh": "列应用、看构建历史和状态、读构建日志和步骤、取制品、看工作流和触发条件，也能触发或中止构建、改应用配置。用的是 Bitrise 官方托管的 MCP 端点 `https://mcp.bitrise.io/mcp`（Streamable HTTP）。\nBitrise 的 MCP 服务支持两种认证：OAuth（基于 Client ID Metadata Document，Hob 暂不支持）和个人访问令牌。这里用令牌：在 [Account Settings → Security](https://app.bitrise.io/me/account/security) 建一个 Personal Access Token，填到插件页，Hob 会把它放在 `Authorization: Bearer` 里。实测带上令牌后 `initialize` 和 `tools/list` 都正常返回。\n令牌权限跟着创建它的账号走，建议按最小权限新建一个只读令牌用于巡检。",
+        "en": "List apps, read build history and status, open build logs and steps, fetch artifacts, inspect workflows and triggers, and also start or abort builds and change app settings. It talks to Bitrise's hosted MCP endpoint `https://mcp.bitrise.io/mcp` over streamable HTTP.\nBitrise's MCP server accepts two kinds of credentials: OAuth (based on Client ID Metadata Documents, which Hob does not support yet) and a personal access token. This plugin uses the token: create a Personal Access Token under [Account Settings → Security](https://app.bitrise.io/me/account/security), paste it into the plugin page, and Hob sends it as `Authorization: Bearer`. A quick probe with a token returns both `initialize` and `tools/list` normally.\nThe token carries its creator's permissions, so create a least-privilege token for monitoring work."
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "xero": {
+      "url": "https://api.xero.com/mcp/v1",
+      "oauth": {
+        "clientId": "${user_config.XERO_CLIENT_ID}",
+        "scope": "offline_access accounting.invoices accounting.contacts accounting.banktransactions accounting.payments accounting.manualjournals accounting.settings accounting.reports.profitandloss.read accounting.reports.balancesheet.read accounting.reports.trialbalance.read accounting.reports.aged.read"
+      },
+      "timeout": 90
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "zoom": {
+      "url": "https://mcp.zoom.us/mcp/zoom/streamable",
+      "oauth": {
+        "clientId": "${user_config.ZOOM_CLIENT_ID}",
+        "clientSecret": "${user_config.ZOOM_CLIENT_SECRET}",
+        "scope": "meeting:read:search meeting:read:assets meeting:write:meeting cloud_recording:read:list_user_recordings cloud_recording:read:content my_notes:read:content agentic_search:read:search agentic_search:read:ask docs:read:export docs:read:list_file_collaborators"
+      },
+      "timeout": 90
+    }
+  }
+}

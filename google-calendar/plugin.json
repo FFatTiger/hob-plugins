@@ -1,0 +1,46 @@
+{
+  "name": "google-calendar",
+  "displayName": "Google Calendar",
+  "version": "1.0.0",
+  "description": "Read calendars, list and create events, and check availability through Google's official Calendar MCP endpoint, signed in with your own Google OAuth client.",
+  "homepage": "https://developers.google.com/workspace/calendar",
+  "userConfig": {
+    "GOOGLE_CLIENT_ID": {
+      "type": "string",
+      "title": "Google OAuth 客户端 ID",
+      "description": "在 [Google Cloud 控制台](https://console.cloud.google.com/apis/credentials) 建一个 Web 应用类型的 OAuth 客户端，授权重定向 URI 填 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，并确认项目里启用了 Google Calendar API。",
+      "required": true
+    },
+    "GOOGLE_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Google OAuth 客户端密钥",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Google",
+      "sourceUrl": "https://developers.google.com/workspace/calendar",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能以你的身份读写日历：建会议会向参与者发出邀请，改时间或删除事件会让所有参与者收到变更通知，而且撤不回。授权时若同意屏还没验证，Google 可能只允许测试用户登录。建议先用只读范围试跑，需要写时再换成读写。",
+        "en": "The assistant can read and write your calendar as you: creating an event invites attendees, and moving or deleting one notifies everyone and cannot be undone. While the consent screen is unverified Google may only allow test users. Try the read-only scope first and switch to read/write when you actually need it."
+      },
+      "summary": {
+        "zh": "列日历和日程、查空闲、建与改事件，OAuth 登录 Google 账号。",
+        "en": "List calendars and events, check availability and create or change events with Google OAuth sign-in."
+      },
+      "description": {
+        "zh": "列日历列表、按时间范围查日程、看事件详情和参与者、查空闲时间、建和改事件。用的是 Google 官方托管的 `https://calendarmcp.googleapis.com/mcp/v1`（Streamable HTTP），和其它 Google Workspace MCP 端点一样，不带令牌握手时会先回一个未授权的空服务。\n需要自己建一个 Google Cloud OAuth 客户端：在 [Google Cloud 控制台](https://console.cloud.google.com/apis/credentials) 建 Web 应用类型的客户端，授权重定向 URI 填 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，并在项目里启用 Google Calendar API。登录时固定带 `access_type=offline` 和 `prompt=consent`，这样才能拿到 refresh token，过一段时间也不会掉线。\n申请的范围是 `https://www.googleapis.com/auth/calendar`，属于读写日历的完整权限。只想读的话，可以在自己的 GCP 项目里把 OAuth 同意屏改成只勾只读范围，再把这个范围的字符串换成 `https://www.googleapis.com/auth/calendar.readonly`——插件里的默认值就是读写。",
+        "en": "List calendars, browse events in a time range, read event details and attendees, check free/busy, and create or change events. It uses Google's hosted endpoint `https://calendarmcp.googleapis.com/mcp/v1` over streamable HTTP; like the other Workspace MCP endpoints it answers an unauthenticated handshake with an empty, unauthorised service.\nYou need your own Google Cloud OAuth client: create a Web application client in the [Google Cloud console](https://console.cloud.google.com/apis/credentials), set the redirect URI to `https://<your Hob address>/api/plugins/oauth/callback`, and enable the Google Calendar API on the project. Sign-in always sends `access_type=offline` and `prompt=consent` so a refresh token is issued and the connection survives token expiry.\nThe requested scope is `https://www.googleapis.com/auth/calendar`, the full read/write calendar scope. For read-only use, restrict the OAuth consent screen to the read-only scope and change the scope string to `https://www.googleapis.com/auth/calendar.readonly`; the plugin ships with read/write."
+      }
+    }
+  }
+}

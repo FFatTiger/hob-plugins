@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "front": {
+      "url": "https://mcp.frontapp.com/mcp",
+      "oauth": {
+        "clientId": "${user_config.FRONT_CLIENT_ID}",
+        "clientSecret": "${user_config.FRONT_CLIENT_SECRET}",
+        "scope": "feature:mcp"
+      },
+      "timeout": 60
+    }
+  }
+}

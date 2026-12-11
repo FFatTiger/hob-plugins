@@ -1,0 +1,47 @@
+{
+  "name": "hubspot",
+  "displayName": "HubSpot",
+  "version": "1.0.0",
+  "description": "Work with HubSpot contacts, companies, deals, tickets and engagements through HubSpot's official remote MCP server. HubSpot has no dynamic client registration, so create an MCP connector in your HubSpot account once and paste its client ID and secret here.",
+  "homepage": "https://developers.hubspot.com/mcp",
+  "userConfig": {
+    "HUBSPOT_CLIENT_ID": {
+      "type": "string",
+      "title": "HubSpot MCP Connector 客户端 ID",
+      "description": "在 HubSpot 账号里打开 Development → MCP Connectors，点 Create MCP connector；建好后就能看到 client ID。如果 HubSpot 要求填回调地址，填 `https://<你的 Hob 地址>/api/plugins/oauth/callback`。",
+      "required": true
+    },
+    "HUBSPOT_CLIENT_SECRET": {
+      "type": "string",
+      "title": "HubSpot MCP Connector 客户端密钥",
+      "description": "同一个 MCP connector 的 client secret。HubSpot 的令牌端点只接受 client_secret_post。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "HubSpot",
+      "sourceUrl": "https://developers.hubspot.com/mcp",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能以你的身份读写 CRM：查客户联系方式、改交易阶段和金额、改记录归属、建工单都会落到团队共用的数据里，其中改归属和改金额会直接影响提成和报表，且大多不能一键撤回。请求的范围不超过你这个 HubSpot 用户的权限，建议先在沙盒或低价值记录上试。",
+        "en": "The assistant acts as your HubSpot user and can read contact details and change deal stages, amounts, record ownership and tickets in shared CRM data. Ownership and amount changes feed commission and reporting, and most are not a one-click undo. The grant never exceeds your own permissions; try it on sandbox or low-value records first."
+      },
+      "summary": {
+        "zh": "查客户、公司、交易和工单，整理 CRM 记录，用 HubSpot 官方 MCP 服务。",
+        "en": "Look up contacts, companies, deals and tickets and work with CRM records through HubSpot's official MCP server."
+      },
+      "description": {
+        "zh": "按条件找客户和公司、看交易阶段与金额、读工单、汇总你名下要跟进的事。用的是 HubSpot 官方托管的 MCP 端点 `https://mcp.hubspot.com`（Streamable HTTP），和 HubSpot 给 Claude、ChatGPT 用的那一台是同一个，权限跟着你的 HubSpot 用户走。\nHubSpot 的 MCP 服务不支持动态注册客户端。在 HubSpot 里打开 Development → MCP Connectors，点 Create MCP connector，会直接给出一组 client ID 和 secret，填到插件页即可；授权走 PKCE，Hob 会带上回调地址完成登录。\n写操作会改到团队共用的 CRM 数据：改交易阶段、改联系人归属、建工单这些动作其他销售和客服都看得到，做之前建议先让助手把要改的记录列出来。",
+        "en": "Find contacts and companies, read deal stages and amounts, open tickets and summarise what you own. It uses HubSpot's hosted MCP endpoint `https://mcp.hubspot.com` over streamable HTTP — the same server behind HubSpot's Claude, ChatGPT and Copilot connectors — and permissions follow your HubSpot user.\nHubSpot's MCP server has no dynamic client registration. In HubSpot open Development → MCP Connectors, click Create MCP connector, and paste the client ID and secret it gives you into the plugin page; sign-in uses PKCE with Hob's OAuth callback.\nWrites land in shared CRM data: moving a deal stage, reassigning a contact or opening a ticket is visible to the rest of the team, so have the assistant list the records first."
+      }
+    }
+  }
+}
