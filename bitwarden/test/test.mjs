@@ -61,7 +61,8 @@ function initialDatabase() {
           uris: [{ uri: "https://passkey.example.org", match: null }],
           fido2Credentials: [
             { credentialId: "a2V5LTE", keyType: "public-key", keyAlgorithm: "ECDSA", keyCurve: "P-256", keyValue: PASSKEY_KEY, rpId: "passkey.example.org", counter: "7", discoverable: "true", creationDate: "2026-11-01T00:00:00.000Z", userHandle: "bGlu", userName: "lin@example.com", rpName: "Example 钥匙站", userDisplayName: "Lin" },
-            { credentialId: "a2V5LTI", keyType: "public-key", keyAlgorithm: "ECDSA", keyCurve: "P-256", keyValue: PASSKEY_KEY_2, rpId: "example.org", counter: "0", discoverable: "false", creationDate: "2026-11-02T00:00:00.000Z", userHandle: "bGlu" },
+            // 不可发现的钥匙可以没有 userHandle（Bitwarden 的 JSON 里不带这个字段）
+            { credentialId: "a2V5LTI", keyType: "public-key", keyAlgorithm: "ECDSA", keyCurve: "P-256", keyValue: PASSKEY_KEY_2, rpId: "example.org", counter: "0", discoverable: "false", creationDate: "2026-11-02T00:00:00.000Z" },
             // 形状不对的（没有私钥、计数不是数字）不算通行密钥，也不交给 Hob
             { credentialId: "broken-no-key", rpId: "passkey.example.org", keyValue: "" },
             { credentialId: "bad-counter", rpId: "passkey.example.org", keyValue: PASSKEY_KEY, counter: "NaN", discoverable: "true" },
@@ -251,7 +252,7 @@ test("credentials_list 标出存了通行密钥的登录（hasPasskey、rpIds）
       notes: "钥匙站的备注",
       passkeys: [
         { credentialId: "a2V5LTE", rpId: "passkey.example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY, counter: 7, discoverable: true, userName: "lin@example.com" },
-        { credentialId: "a2V5LTI", rpId: "example.org", userHandle: "bGlu", keyValue: PASSKEY_KEY_2, counter: 0, discoverable: false },
+        { credentialId: "a2V5LTI", rpId: "example.org", userHandle: "", keyValue: PASSKEY_KEY_2, counter: 0, discoverable: false },
       ],
     });
     // 一把都没有的登录不带 passkeys 字段
