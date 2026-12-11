@@ -1,0 +1,40 @@
+{
+  "name": "xero",
+  "displayName": "Xero",
+  "version": "1.0.0",
+  "description": "Read and write invoices, contacts, bank transactions, payments and reports on your Xero organisations through Xero's Developer Remote MCP server, signed in with your own Xero app using PKCE.",
+  "homepage": "https://developer.xero.com/documentation/guides/remote-mcp/overview",
+  "userConfig": {
+    "XERO_CLIENT_ID": {
+      "type": "string",
+      "title": "Xero OAuth 2.0 Client ID",
+      "description": "在 [Xero 开发者门户](https://developer.xero.com/app/manage) 建一个应用，授权类型选 PKCE（多组织应用）或「Mobile or desktop apps, or AI assistants」（单组织应用），回调地址填 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，再把应用里勾的 scope 与本插件申请的那组对齐，然后复制 Client ID。PKCE 应用不需要 Client Secret。",
+      "required": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Xero",
+      "sourceUrl": "https://developer.xero.com/documentation/guides/remote-mcp/overview",
+      "categories": [
+        "finance"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "这是一套财务数据的读写权限：助手能以你的名义开发票、改联系人、记银行流水和付款，这些会直接进账，影响对账和报表，且大部分操作在 Xero 里要手工冲销才能改正；授权还会把该组织的数据读取权限交给助手，并计入你的 API 限额与数据出站量。只读场景请只勾只读 scope。",
+        "en": "This is read/write access to financial records: the assistant can raise invoices, change contacts, post bank transactions and payments as you, which lands in the books and affects reconciliation and reporting, and most of it needs manual reversal in Xero to fix. Authorising also hands the assistant read access to the organisation's data and counts against your API limits and egress. Tick only the read scopes if that is all you need."
+      },
+      "summary": {
+        "zh": "查和开发票、联系人、银行流水、付款与报表，OAuth 登录你自己的 Xero 应用。",
+        "en": "List and create invoices, contacts, bank transactions, payments and reports, signed in through your own Xero app."
+      },
+      "description": {
+        "zh": "列发票、账单、联系人、银行流水、付款和手工日记账，读利润表、资产负债表、试算平衡和账龄报表，也能建和改发票、联系人、银行流水、付款。每个工具调用都落在某个具体组织上，先让助手列一下已连接的组织再动手。走的是 Xero 官方托管的 Developer Remote MCP 服务 `https://api.xero.com/mcp/v1`（Streamable HTTP），用的是你已经会用的那套 Xero OAuth 2.0。\n在 [Xero 开发者门户](https://developer.xero.com/app/manage) 建一个应用：多组织应用选 PKCE，单组织应用选「Mobile or desktop apps, or AI assistants」。把回调地址填成 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，把 Client ID 填到插件页——PKCE 应用没有 client secret，所以这里不需要密钥。\n本插件申请的 scope 是：`offline_access`、`accounting.invoices`、`accounting.contacts`、`accounting.banktransactions`、`accounting.payments`、`accounting.manualjournals`、`accounting.settings`、`accounting.reports.profitandloss.read`、`accounting.reports.balancesheet.read`、`accounting.reports.trialbalance.read`、`accounting.reports.aged.read`。想只读的话，把应用里的写 scope 去掉，同时把插件里的 scope 换成对应的 `.read` 版本。",
+        "en": "List invoices, bills, contacts, bank transactions, payments and manual journals, read profit and loss, balance sheet, trial balance and aged reports, and also create or update invoices, contacts, bank transactions and payments. Every tool call runs against one specific organisation, so ask the assistant to list connected organisations first. It uses Xero's hosted Developer Remote MCP server at `https://api.xero.com/mcp/v1` over streamable HTTP with the same Xero OAuth 2.0 you already use for the API.\nCreate an app in the [Xero developer portal](https://developer.xero.com/app/manage): pick PKCE for a multi-organisation app, or \"Mobile or desktop apps, or AI assistants\" for a single-organisation app. Set the redirect URL to `https://<your Hob address>/api/plugins/oauth/callback` and paste the Client ID into the plugin page — PKCE apps have no client secret, so no secret is needed here.\nThe scopes requested are `offline_access`, `accounting.invoices`, `accounting.contacts`, `accounting.banktransactions`, `accounting.payments`, `accounting.manualjournals`, `accounting.settings`, `accounting.reports.profitandloss.read`, `accounting.reports.balancesheet.read`, `accounting.reports.trialbalance.read` and `accounting.reports.aged.read`. For a read-only setup remove the write scopes on the app and swap the plugin scopes for their `.read` versions."
+      }
+    }
+  }
+}

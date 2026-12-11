@@ -1,0 +1,46 @@
+{
+  "name": "salesforce",
+  "displayName": "Salesforce",
+  "version": "1.0.0",
+  "description": "Work with records, Apex actions, Flows and prompts on your own org through Salesforce Hosted MCP Servers, registered through the Headless Toolkit App and signed in with OAuth PKCE.",
+  "homepage": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html",
+  "userConfig": {
+    "SALESFORCE_MCP_URL": {
+      "type": "string",
+      "title": "Salesforce MCP 服务地址",
+      "description": "填完整地址，形如 `https://api.salesforce.com/platform/mcp/v1/d/<MY-DOMAIN-NAME>/<SERVER-NAME>`，例如 `https://api.salesforce.com/platform/mcp/v1/d/mycompany/platform/sobject-all`。沙盒是 `.../v1/d/<MY-DOMAIN-NAME>--<SANDBOX-NAME>/sandbox/<SERVER-NAME>`。哪些服务在你的 org 里可用，看 Setup 里的 MCP 激活状态。",
+      "required": true
+    },
+    "SALESFORCE_CONSUMER_KEY": {
+      "type": "string",
+      "title": "External Client App 的 Consumer Key",
+      "description": "在 org 的 Headless Toolkit App 里注册这个 agent，Salesforce 会自动建一个 External Client App；注册详情页里能复制 consumer key（OAuth 的 client ID）。本机运行的 agent 只需要 consumer key，不需要 consumer secret。授权走 PKCE，回调地址用 Hob 的 OAuth 回调。",
+      "required": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Salesforce",
+      "sourceUrl": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手以你的 Salesforce 用户身份操作：能读客户、商机、合同等记录，也能改和删，受字段级安全和共享规则约束但不额外限制；Apex 和 Flow 工具会真的执行 org 里的业务逻辑，比如改订单状态、发通知、触发集成。生产 org 的 MCP 调用按用量计费。授权前请确认这个 consumer key 的应用范围和生产 org 的计费设置。",
+        "en": "The assistant acts as your Salesforce user: it can read customer, opportunity and contract records and also change or delete them, limited only by field-level security and sharing rules, with no extra guardrails. Apex and Flow tools really run the org's business logic — changing order state, sending notifications, triggering integrations. MCP calls on production orgs are usage-billed. Check the app's reach and the org's billing before authorising."
+      },
+      "summary": {
+        "zh": "在你自己 org 上读改记录、调 Apex 与 Flow，用 Salesforce 托管 MCP 服务。",
+        "en": "Read and change records and call Apex and Flows on your own org through Salesforce Hosted MCP Servers."
+      },
+      "description": {
+        "zh": "对 org 里的对象做增删改查（受字段级安全和共享规则约束），把 Apex Invocable Action、Flow、Named Query 当工具调用，也能读 Prompt Builder 模板。端点是 Salesforce 托管的 `https://api.salesforce.com/platform/mcp/v1/d/<MY-DOMAIN-NAME>/<SERVER-NAME>`（Streamable HTTP），每个 org、每个服务各一条地址，所以插件页要填完整 URL；沙盒和 scratch org 的路径规则见 [Find Your Server URL](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/server-urls.html)。\n认证走 OAuth 2.0 + PKCE，且是公开客户端：在 org 里用 Headless Toolkit App 注册这个 agent，它会自动建好 External Client App，把 consumer key 填到插件页即可（在每台用户机器上跑的场景只需要 consumer key，不用 secret）。申请的范围是 `mcp_api`。\n生产 org 上 Salesforce 托管 MCP 服务按用量计费，用之前请确认计费方式；服务本身还要先在 Setup 里激活。",
+        "en": "Create, read, update and delete records on your org subject to field-level security and sharing rules, call Apex Invocable Actions, Flows and Named Queries as tools, and read Prompt Builder templates. The endpoint is Salesforce-hosted: `https://api.salesforce.com/platform/mcp/v1/d/<MY-DOMAIN-NAME>/<SERVER-NAME>` over streamable HTTP, one URL per org and server, so the plugin asks for the full URL; sandbox and scratch org paths are described under [Find Your Server URL](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/server-urls.html).\nSign-in is OAuth 2.0 with PKCE as a public client: register the agent through the Headless Toolkit App, which creates the External Client App for you, and paste its consumer key into the plugin page (an agent running on each user's machine needs only the consumer key). The requested scope is `mcp_api`.\nOn production orgs Salesforce Hosted MCP Servers are usage-based billed, so check the billing terms first, and the server has to be activated in Setup."
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "zoom",
+  "displayName": "Zoom",
+  "version": "1.0.0",
+  "description": "Search meetings, read recordings and transcripts, take notes and schedule meetings through Zoom's official remote MCP server. Zoom only supports manual client registration, so create a General app in the Zoom App Marketplace once and paste its client ID and secret here.",
+  "homepage": "https://developers.zoom.us/docs/mcp/",
+  "userConfig": {
+    "ZOOM_CLIENT_ID": {
+      "type": "string",
+      "title": "Zoom OAuth 客户端 ID",
+      "description": "在 [Zoom App Marketplace](https://marketplace.zoom.us/) 用 General app 建一个应用（Zoom MCP 只支持手动注册，不支持动态注册）。在 Basic Information → OAuth Information 里把 OAuth redirect URL 填成 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，再复制 Client ID。",
+      "required": true
+    },
+    "ZOOM_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Zoom OAuth 客户端密钥",
+      "description": "同一个应用 Basic Information 页的 Client Secret。Zoom 的令牌端点只接受 client_secret_basic，Hob 会自动用 basic。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Zoom",
+      "sourceUrl": "https://developers.zoom.us/docs/mcp/",
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能读你所有的会议录制、转写、纪要和 Zoom Docs 内容，这些材料里常有客户和内部讨论的敏感信息；也能以你的名义建会议并发邀请，参会人会收到通知。权限按你的 Zoom 账号走，授权时建议先确认应用的 scope 清单。",
+        "en": "The assistant can read all of your meeting recordings, transcripts, summaries and Zoom Docs, which often hold customer and internal material, and it can create meetings as you, which notifies invitees. Access follows your Zoom account, so check the app's scope list during sign-in."
+      },
+      "summary": {
+        "zh": "搜会议、读云录制与转写、看笔记、建会议，用 Zoom 官方 MCP 服务。",
+        "en": "Search meetings, read cloud recordings and transcripts, read notes and schedule meetings through Zoom's official MCP server."
+      },
+      "description": {
+        "zh": "按关键词搜你参与过的会议和录制、取会议相关的纪要/转写/白板等资产、读云录制里的转写与摘要、读 Zoom Notes、读 Zoom Docs 的内容，也能建会议。用的是 Zoom 官方托管的 MCP 端点 `https://mcp.zoom.us/mcp/zoom/streamable`（Streamable HTTP），另有澳洲、加拿大、欧盟、印度、沙特、新加坡、美国等区域网关。\nZoom 的 MCP 服务只支持手动注册：在 [Zoom App Marketplace](https://marketplace.zoom.us/) 里 Develop → Build app → General app 建一个应用，把回调地址填成 Hob 的 OAuth 回调，在 Scopes 里勾上本插件申请的权限，再把 Client ID 和 Client Secret 填到插件页。Scope 少勾一个，授权就会报 invalid scope。\n本插件申请的 scope 是：`meeting:read:search`、`meeting:read:assets`、`meeting:write:meeting`、`cloud_recording:read:list_user_recordings`、`cloud_recording:read:content`、`my_notes:read:content`、`agentic_search:read:search`、`agentic_search:read:ask`、`docs:read:export`、`docs:read:list_file_collaborators`。删除会议、改文档协作者、工作流等工具需要另外的 scope，本插件没有申请。",
+        "en": "Search the meetings and recordings you took part in, pull a meeting's summary, transcript, whiteboard and agenda assets, read cloud recording transcripts and summaries, read Zoom Notes and Zoom Docs content, and schedule meetings. It uses Zoom's hosted MCP endpoint `https://mcp.zoom.us/mcp/zoom/streamable` over streamable HTTP, with regional gateways for Australia, Canada, the EU, India, Saudi Arabia, Singapore and the US.\nZoom only supports manual client registration: in the [Zoom App Marketplace](https://marketplace.zoom.us/) open Develop → Build app → General app, set Hob's OAuth callback as the redirect URL, tick this plugin's scopes under Scopes, then paste the client ID and secret into the plugin page. One missing scope makes sign-in fail with an invalid scope error.\nThe scopes requested are `meeting:read:search`, `meeting:read:assets`, `meeting:write:meeting`, `cloud_recording:read:list_user_recordings`, `cloud_recording:read:content`, `my_notes:read:content`, `agentic_search:read:search`, `agentic_search:read:ask`, `docs:read:export` and `docs:read:list_file_collaborators`. Deleting meetings, editing document collaborators and workflow tools need further scopes that this plugin does not ask for."
+      }
+    }
+  }
+}

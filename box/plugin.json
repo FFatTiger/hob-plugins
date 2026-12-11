@@ -1,0 +1,47 @@
+{
+  "name": "box",
+  "displayName": "Box",
+  "version": "1.0.0",
+  "description": "Search, read and edit files, folders, comments and Box AI content through Box's official remote MCP server. Box has no dynamic client registration, so create an integration credential in the Box Admin Console once and paste its client ID and secret here.",
+  "homepage": "https://developer.box.com/guides/box-mcp/remote",
+  "userConfig": {
+    "BOX_CLIENT_ID": {
+      "type": "string",
+      "title": "Box OAuth 客户端 ID",
+      "description": "在 Box Admin Console 的 Box MCP 设置里点「Add Integration Credentials」，把回调地址填成 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，勾上 Access Scopes（至少 root_readwrite 和 ai.readwrite），再复制 Client ID。也可以用自己的 Box 应用，但要把同一个回调地址加进该应用的 OAuth 2.0 重定向 URI。",
+      "required": true
+    },
+    "BOX_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Box OAuth 客户端密钥",
+      "description": "同一组 Integration Credentials 的 Client Secret。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Box",
+      "sourceUrl": "https://developer.box.com/guides/box-mcp/remote",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能以你的身份读取、上传、移动和修改 Box 里的文件，内容可能包含合同、财务和人事材料；授予的 scope 里含写权限，删除与覆盖类操作在 Box 里不都能撤回。Box AI 的问答会把文件内容送到 Box 的模型服务，请按公司的数据合规要求决定能不能开。",
+        "en": "The assistant acts as your Box account and can read, upload, move and modify files, which may include contracts, finance and HR material. The requested scope includes write access, and not every delete or overwrite can be undone in Box. Box AI also sends file content to Box's model service, so check your data policy before enabling it."
+      },
+      "summary": {
+        "zh": "检索和读写 Box 里的文件、文件夹与文档，用 Box 官方 MCP 服务。",
+        "en": "Search and work with Box files, folders and documents through Box's official MCP server."
+      },
+      "description": {
+        "zh": "搜文件、列文件夹、读文件内容、上传和整理文件、看评论，也能用 Box AI 对文档做问答和抽取。用的是 Box 官方托管的 MCP 端点 `https://mcp.box.com/mcp`（Streamable HTTP）。\nBox 的 MCP 服务不支持动态注册客户端。按 [Box 文档](https://developer.box.com/guides/box-mcp/remote) 在 Admin Console 里建一组 Integration Credentials，把回调地址填成 Hob 的 OAuth 回调，勾上要用的 Access Scopes，再把 Client ID 和 Client Secret 填到插件页。本插件申请 `root_readwrite` 和 `ai.readwrite` 两个 scope；用 Box Doc Gen 的话还需要在应用里加上 `docgen.readwrite`（需要 Enterprise Advanced 许可）。\n助手看到的内容不会超过你账号在 Box 里的权限。建 Integration Credentials 一般需要管理员，普通成员请找管理员帮忙。",
+        "en": "Search files, list folders, read file content, upload and reorganise files, and read comments; Box AI can also answer questions over documents. It uses Box's hosted MCP endpoint `https://mcp.box.com/mcp` over streamable HTTP.\nBox's MCP server has no dynamic client registration. Following the [Box guide](https://developer.box.com/guides/box-mcp/remote), create an integration credential in the Box Admin Console, set Hob's OAuth callback as the redirect URI, tick the access scopes you need, then paste the client ID and secret into the plugin page. This plugin requests `root_readwrite` and `ai.readwrite`; add `docgen.readwrite` on the app if you use Box Doc Gen (it needs an Enterprise Advanced license).\nThe assistant never sees more than your Box account can see. Creating integration credentials usually needs an admin, so ask one if you are a regular member."
+      }
+    }
+  }
+}

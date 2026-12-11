@@ -1,0 +1,48 @@
+{
+  "name": "dynatrace",
+  "displayName": "Dynatrace",
+  "version": "1.0.0",
+  "description": "Query logs, metrics and traces, turn questions into DQL and read problems on your own Dynatrace environment through Dynatrace's MCP gateway, using a platform token.",
+  "homepage": "https://docs.dynatrace.com/docs/dynatrace-intelligence/dynatrace-mcp",
+  "userConfig": {
+    "DT_ENVIRONMENT": {
+      "type": "string",
+      "title": "Dynatrace 环境 ID",
+      "description": "只填环境标识，不要带 `https://` 和后面的域名。例如环境地址是 `https://abc12345.apps.dynatrace.com`，这里就填 `abc12345`。插件会拼成 `https://<环境 ID>.apps.dynatrace.com/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp`。",
+      "required": true
+    },
+    "DT_PLATFORM_TOKEN": {
+      "type": "string",
+      "title": "Dynatrace 平台令牌",
+      "description": "在 Dynatrace 里生成一个 Platform token，至少给 `mcp-gateway:servers:invoke`、`mcp-gateway:servers:read`，跑 DQL 再加 `storage:buckets:read`，用自然语言生成 DQL 再加 `davis-copilot:nl2dql:execute`。插件以 `Authorization: Bearer` 发送。建议单独建一个只给 MCP 用的令牌，用完可以随时吊销。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Dynatrace",
+      "sourceUrl": "https://docs.dynatrace.com/docs/dynatrace-intelligence/dynatrace-mcp",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "令牌能读你环境里的日志、指标、追踪和问题记录，日志中常含用户标识与内部地址；跑 DQL 会消耗 Grail 查询额度（按 DDU 计费），大范围查询可能产生实际费用。令牌和用户是一层层取交集，建议单独建一个只给 MCP 用的令牌并限制到最低权限，不用时吊销。",
+        "en": "The token can read logs, metrics, traces and problem records in your environment, and logs often contain user identifiers and internal addresses. DQL queries consume Grail query volume billed in DDU, so wide queries can cost real money. Token and user permissions intersect, so create a dedicated least-privilege token for MCP and revoke it when done."
+      },
+      "summary": {
+        "zh": "在你自己的 Dynatrace 环境里跑 DQL、查日志与问题，用平台令牌接入。",
+        "en": "Run DQL, query logs and read problems on your own Dynatrace environment with a platform token."
+      },
+      "description": {
+        "zh": "把自然语言问题变成 DQL 并解释既有 DQL、对 Grail 跑查询取回结果、搜 Dynatrace 的文档与社区内容。走 Dynatrace 的 MCP 网关 `https://<环境 ID>.apps.dynatrace.com/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp`（Streamable HTTP），所以要先填自己的环境 ID——Dynatrace 没有统一的公共 SaaS 端点。\n认证用平台令牌：在 Dynatrace 里生成一个 Platform token（也可以用 OAuth 客户端换令牌，但那种令牌很短命，插件里更推荐平台令牌），填到插件页，Hob 会把它放在 `Authorization: Bearer` 里。令牌和用户都要有 `mcp-gateway:servers:invoke`、`mcp-gateway:servers:read` 权限，具体工具还需要各自的权限，比如 `storage:buckets:read`（跑 DQL）和 `davis-copilot:nl2dql:execute`。\nDynatrace 明确说明它的 MCP 服务不支持 CIMD、公共 OAuth 客户端和动态注册，所以令牌是这里唯一能走通的路。",
+        "en": "Turn a plain-language question into DQL, explain existing DQL, run queries against Grail and search Dynatrace documentation and community content. It goes through Dynatrace's MCP gateway at `https://<environment-id>.apps.dynatrace.com/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp` over streamable HTTP, so you fill in your own environment ID first — Dynatrace has no single public SaaS endpoint.\nAuthentication uses a platform token: create a Platform token in Dynatrace (an OAuth client can also mint tokens, but those are short-lived and awkward in a plugin) and paste it into the plugin page; Hob sends it as `Authorization: Bearer`. Both the token and the user need `mcp-gateway:servers:invoke` and `mcp-gateway:servers:read`, plus per-tool permissions such as `storage:buckets:read` to run DQL and `davis-copilot:nl2dql:execute`. Dynatrace states its MCP server does not support CIMD, public OAuth clients or dynamic registration, so a token is the only path that works here."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "snowflake",
+  "displayName": "Snowflake",
+  "version": "1.0.0",
+  "description": "Call tools on a Snowflake-managed MCP server — Cortex Analyst, Cortex Search and SQL you expose as tools — using a programmatic access token and your own account URL.",
+  "homepage": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+  "userConfig": {
+    "SNOWFLAKE_MCP_URL": {
+      "type": "string",
+      "title": "Snowflake MCP 服务地址",
+      "description": "填完整地址：`https://<account_url>/api/v2/databases/<database>/schemas/<schema>/mcp-servers/<name>`。账号 URL 用组织名加账号名组成，账号名里的下划线换成连字符，例如 `https://acme-marketing-test-account.snowflakecomputing.com/api/v2/databases/ANALYTICS/schemas/PUBLIC/mcp-servers/analyst`。",
+      "required": true
+    },
+    "SNOWFLAKE_PAT": {
+      "type": "string",
+      "title": "Snowflake 程序化访问令牌（PAT）",
+      "description": "在 Snowflake 里为某个角色创建 PAT（`ALTER USER ... ADD PROGRAMMATIC ACCESS TOKEN`）。插件以 `Authorization: Bearer` 发送，并带上 `X-Snowflake-Authorization-Token-Type: PROGRAMMATIC_ACCESS_TOKEN`。建议用具最小权限的角色，并设置有效期。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Snowflake",
+      "sourceUrl": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+      "categories": [
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "令牌以它绑定的角色生效：能跑服务上暴露的 SQL、读表数据，仓库算力按秒计费，一条大查询就可能花掉实际费用；查回来的明细也会进入对话上下文并转发给你配置的模型服务。建议给 PAT 一个只读的最小角色并设置过期时间。",
+        "en": "The token acts as its bound role: it can run the SQL exposed by the server and read table data, and warehouse compute is billed per second, so one heavy query can cost real money. Results also enter the conversation and go to your configured model provider. Give the PAT a least-privilege read-only role and an expiry."
+      },
+      "summary": {
+        "zh": "连你自己的 Snowflake MCP 服务，用 Cortex Analyst、Cortex Search 和 SQL 工具查数仓。",
+        "en": "Connect to your own Snowflake MCP server and use Cortex Analyst, Cortex Search and SQL tools against your warehouse."
+      },
+      "description": {
+        "zh": "调用你在 Snowflake 里建好的托管 MCP 服务上暴露的工具：Cortex Analyst 问答、Cortex Search 检索，以及你自己包装成工具的 SQL。端点形如 `https://<account_url>/api/v2/databases/<database>/schemas/<schema>/mcp-servers/<name>`（Streamable HTTP），每个服务都要在 Snowflake 里创建并授权，没有统一的公共端点，所以插件页要填完整地址。\n认证用程序化访问令牌（PAT）：在 Snowflake 里给一个角色建 PAT，填到插件页，Hob 会发 `Authorization: Bearer <令牌>` 和 `X-Snowflake-Authorization-Token-Type: PROGRAMMATIC_ACCESS_TOKEN`。Snowflake 官方也支持 OAuth，但 OAuth 需要在账号里配置 Security Integration 并走浏览器流程，脚本式和插件式接入用 PAT 更直接。\n注意账号 URL 里如果账号名带下划线，要换成连字符，否则部分客户端连不上（Snowflake 会自动接受连字符写法）。",
+        "en": "Call the tools exposed by a managed MCP server you created in Snowflake: Cortex Analyst questions, Cortex Search retrieval, and SQL you have wrapped as tools. The endpoint looks like `https://<account_url>/api/v2/databases/<database>/schemas/<schema>/mcp-servers/<name>` over streamable HTTP; every server is created and granted inside Snowflake and there is no shared public endpoint, so the plugin asks for the full URL.\nAuthentication uses a programmatic access token (PAT): create one for a role in Snowflake and paste it into the plugin page; Hob sends `Authorization: Bearer <token>` plus `X-Snowflake-Authorization-Token-Type: PROGRAMMATIC_ACCESS_TOKEN`. Snowflake also supports OAuth, but that needs a security integration and a browser flow, while a PAT is the direct route for plugin and script use.\nIf your account name contains underscores, use hyphens in the account URL; some clients cannot resolve the underscore form and Snowflake accepts the hyphenated one automatically."
+      }
+    }
+  }
+}

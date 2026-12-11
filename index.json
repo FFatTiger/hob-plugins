@@ -1774,6 +1774,123 @@
         "package.json",
         "plugin.json"
       ]
+    },
+    {
+      "id": "asana",
+      "path": "asana",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "bitrise",
+      "path": "bitrise",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "box",
+      "path": "box",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "docusign",
+      "path": "docusign",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "dynatrace",
+      "path": "dynatrace",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "front",
+      "path": "front",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "google-calendar",
+      "path": "google-calendar",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "hubspot",
+      "path": "hubspot",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "metabase",
+      "path": "metabase",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "salesforce",
+      "path": "salesforce",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "snowflake",
+      "path": "snowflake",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "xero",
+      "path": "xero",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "zoom",
+      "path": "zoom",
+      "files": [
+        "icon.svg",
+        "mcp.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [

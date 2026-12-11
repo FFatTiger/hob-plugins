@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "asana": {
+      "url": "https://mcp.asana.com/v2/mcp",
+      "oauth": {
+        "clientId": "${user_config.ASANA_CLIENT_ID}",
+        "clientSecret": "${user_config.ASANA_CLIENT_SECRET}"
+      },
+      "timeout": 60
+    }
+  }
+}

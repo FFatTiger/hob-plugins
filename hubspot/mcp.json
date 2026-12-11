@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hubspot": {
+      "url": "https://mcp.hubspot.com",
+      "oauth": {
+        "clientId": "${user_config.HUBSPOT_CLIENT_ID}",
+        "clientSecret": "${user_config.HUBSPOT_CLIENT_SECRET}"
+      },
+      "timeout": 60
+    }
+  }
+}

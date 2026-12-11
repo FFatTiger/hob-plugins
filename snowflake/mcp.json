@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "snowflake": {
+      "url": "${user_config.SNOWFLAKE_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${user_config.SNOWFLAKE_PAT}",
+        "X-Snowflake-Authorization-Token-Type": "PROGRAMMATIC_ACCESS_TOKEN"
+      },
+      "timeout": 120
+    }
+  }
+}

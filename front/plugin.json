@@ -1,0 +1,48 @@
+{
+  "name": "front",
+  "displayName": "Front",
+  "version": "1.0.0",
+  "description": "Search and act on Front conversations, inboxes, contacts and tags through Front's official remote MCP server. Front has no dynamic client registration, so create a Front developer app with the Front MCP feature once and paste its client ID and secret here.",
+  "homepage": "https://dev.frontapp.com/docs/mcp-server",
+  "userConfig": {
+    "FRONT_CLIENT_ID": {
+      "type": "string",
+      "title": "Front OAuth 客户端 ID",
+      "description": "在 Front 的 Settings → Company → Developer 里建 developer app，Add feature 选 Front MCP，把回调地址填成 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，再复制 Client ID。Front 不支持动态注册，必须自己建这个应用。",
+      "required": true
+    },
+    "FRONT_CLIENT_SECRET": {
+      "type": "string",
+      "title": "Front OAuth 客户端密钥",
+      "description": "同一个 developer app 的 Client secret。Front 的令牌端点接受 client_secret_basic 和 client_secret_post。",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Front",
+      "sourceUrl": "https://dev.frontapp.com/docs/mcp-server",
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "risk": {
+        "zh": "助手能读公司收件箱里的大量客户往来邮件与内部评论，这些内容通常包含客户个人信息和商务条款；勾了 send 权限后它还能以你的名义直接回信给客户，发出后撤不回来。建议只授予 read，确有必要再单独开一个带 write/send 的应用。",
+        "en": "The assistant can read customer email and internal comments across shared inboxes, which usually means personal data and commercial terms. With the send permission it can also reply to customers as you, and a sent message cannot be recalled. Grant read only where possible, and create a separate app with write/send if you really need it."
+      },
+      "summary": {
+        "zh": "搜收到的会话、读消息时间线、回消息和整理工单，用 Front 官方 MCP 服务。",
+        "en": "Search conversations, read message timelines and reply or triage through Front's official MCP server."
+      },
+      "description": {
+        "zh": "全文搜会话、按收件箱和状态筛工单、读会话的时间线（消息、评论、标签、指派记录）、看联系人信息，也能回消息和改状态。用的是 Front 官方托管的 MCP 端点 `https://mcp.frontapp.com/mcp`（Streamable HTTP），每次工具调用都算在某位真实 Front 成员名下。\nFront 明确不支持动态注册客户端，要求客户端能带 client ID 和 secret：在 Front 的 Settings → Company → Developer 里建一个 developer app，点 Add feature 选 Front MCP，记下 Client ID 和 Secret，加上回调地址 `https://<你的 Hob 地址>/api/plugins/oauth/callback`，并在 Resource permissions 里勾上要给助手的 read / write / send（只读场景就只给 read）。\n本插件申请的 scope 是 `feature:mcp`；能做什么由你在应用里勾的 Resource permissions 决定，重新调整权限后要断开再重新授权一次才生效。",
+        "en": "Full-text search conversations, filter tickets by inbox and status, read a conversation's timeline (messages, comments, tags, assignments), read contact details, and reply or change status. It uses Front's hosted MCP endpoint `https://mcp.frontapp.com/mcp` over streamable HTTP, and every tool call is attributed to a real Front teammate.\nFront does not support dynamic client registration and requires a client that carries an OAuth client ID and secret: in Front open Settings → Company → Developer, create a developer app, click Add feature and pick Front MCP, note the client ID and secret, add `https://<your Hob address>/api/plugins/oauth/callback` as a redirect URL, and tick the read / write / send resource permissions you want to hand over (read only is enough for research agents).\nThe scope requested is `feature:mcp`; what the assistant may do follows from the app's resource permissions, and after changing them you must disconnect and authorise again."
+      }
+    }
+  }
+}

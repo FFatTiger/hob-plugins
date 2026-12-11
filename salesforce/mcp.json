@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "salesforce": {
+      "url": "${user_config.SALESFORCE_MCP_URL}",
+      "oauth": {
+        "clientId": "${user_config.SALESFORCE_CONSUMER_KEY}",
+        "scope": "mcp_api refresh_token"
+      },
+      "timeout": 90
+    }
+  }
+}

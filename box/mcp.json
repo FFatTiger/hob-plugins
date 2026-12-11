@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "box": {
+      "url": "https://mcp.box.com/mcp",
+      "oauth": {
+        "clientId": "${user_config.BOX_CLIENT_ID}",
+        "clientSecret": "${user_config.BOX_CLIENT_SECRET}",
+        "scope": "root_readwrite ai.readwrite"
+      },
+      "timeout": 60
+    }
+  }
+}

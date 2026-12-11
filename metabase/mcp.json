@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "metabase": {
+      "url": "${user_config.METABASE_URL}/api/metabase-mcp",
+      "oauth": {},
+      "timeout": 120
+    }
+  }
+}
