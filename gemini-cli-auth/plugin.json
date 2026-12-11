@@ -1,0 +1,190 @@
+{
+  "name": "gemini-cli-auth",
+  "displayName": "Gemini CLI 账号登录",
+  "version": "1.0.0",
+  "description": "用 Google 账号（Gemini CLI 同款 OAuth）或 API Key 使用 Gemini 模型，请求经 Gemini Code Assist 接口发出，可自动准备 Google Cloud 项目。",
+  "homepage": "https://github.com/jenslys/opencode-gemini-auth",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "jenslys",
+      "sourceUrl": "https://github.com/jenslys/opencode-gemini-auth",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "2.0.1",
+      "summary": {
+        "zh": "Gemini CLI 同款的 Google 账号 OAuth 登录，用 Gemini Code Assist 额度调用 Gemini 模型，或填 API Key。",
+        "en": "Sign in with the Gemini CLI's Google OAuth to use Gemini models on the Gemini Code Assist quota, or enter an API key."
+      },
+      "description": {
+        "zh": "接入 Google 的 Gemini 模型。两种登录方式：「OAuth with Google (Gemini CLI)」是 Gemini CLI 同款的 Google OAuth（PKCE），打开 Google 授权页确认后回到运行 Hob 机器上的 localhost:8085（远程使用 Hob 时把浏览器最终停住的地址或授权码粘贴回来）；「Manually enter API Key」填 Google AI Studio 的 Gemini API Key。OAuth 登录后插件自动准备 Gemini Code Assist：没有可用项目时会在你的 Google Cloud 账号下创建一个免费层项目，之后把 Gemini API 格式的请求改写后发到 Gemini Code Assist 接口（cloudcode-pa.googleapis.com），用账号的 Code Assist 额度而不是 API Key 额度；429 限流时带退避重试，并提示预览功能需要在 Google 页面开通。模型清单由 Hob 预置（Gemini 3 / 2.5 的 Pro 与 Flash 系列，Gemini 3 用思考等级、2.5 用思考预算），实际能用哪些取决于账号。",
+        "en": "Connect Google's Gemini models. Sign in with \"OAuth with Google (Gemini CLI)\", the Gemini CLI's own Google OAuth (PKCE): approve Google's consent page and the browser returns to localhost:8085 on the Hob host (paste the final address or the code when Hob runs remotely); or choose \"Manually enter API Key\" for a Gemini API key from AI Studio. After the OAuth sign-in the plugin sets up Gemini Code Assist itself: when no usable project exists it creates a free-tier project under your Google Cloud account, and it then rewrites Gemini-API-shaped requests to the Gemini Code Assist endpoint (cloudcode-pa.googleapis.com), using the account's Code Assist quota rather than API-key quota; a 429 is retried with backoff, and preview models are reported with the Google page where preview access is granted. The model list is preset by Hob (the Gemini 3 and 2.5 Pro and Flash tiers, thinking levels for Gemini 3 and thinking budgets for 2.5); which ones work depends on the account."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Google 无关。用 Gemini CLI 的客户端凭据走 Gemini Code Assist 接口属于非官方接入，可能违反 Google 的条款并导致账号被限流或风控；请求以 Gemini CLI 的 User-Agent 发送。插件会调用 Google Cloud 资源管理接口在你的账号下查找或创建项目（创建是写操作），向 oauth2.googleapis.com、cloudcode-pa.googleapis.com 与 cloudresourcemanager 等域名发送请求；浏览器登录会在运行 Hob 的机器上监听 8085 端口。上游包除插件函数外还导出了两个登录辅助函数，Hob 加载时会把它们一并当作插件调用：每次启动供应商宿主会向 oauth2.googleapis.com 发出一次注定失败的令牌请求并丢弃一对临时 PKCE 参数，不带任何凭据，也不影响登录。登录令牌与 API Key 保存在 Hob 的本机凭据库。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Google. Driving Gemini Code Assist with the Gemini CLI's client credentials is unofficial access, which may violate Google's terms and risk throttling or account checks; requests carry the Gemini CLI's User-Agent. The plugin calls Google Cloud's resource-manager endpoints to find or create a project under your account (creating one is a write), and sends requests to oauth2.googleapis.com, cloudcode-pa.googleapis.com, cloudresourcemanager and related hosts; the browser sign-in listens on local port 8085 on the Hob host. Besides the plugin function the upstream package exports two sign-in helpers, which Hob also invokes as plugins while loading: each start of the provider host sends one doomed token request to oauth2.googleapis.com and discards a throwaway PKCE pair, with no credentials and no effect on sign-in. Tokens and API keys are stored in Hob's local secret store."
+      },
+      "permissions": [
+        "network",
+        "bun_runtime"
+      ],
+      "providerConfig": {
+        "google": {
+          "name": "Google (Gemini CLI OAuth)",
+          "npm": "@ai-sdk/google",
+          "models": {
+            "gemini-3-pro-preview": {
+              "name": "Gemini 3 Pro Preview",
+              "tool_call": true,
+              "attachment": true,
+              "reasoning": true,
+              "limit": {
+                "context": 1048576,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video",
+                  "audio",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "options": {
+                "thinkingConfig": {
+                  "thinkingLevel": "high",
+                  "includeThoughts": true
+                }
+              }
+            },
+            "gemini-3-flash-preview": {
+              "name": "Gemini 3 Flash Preview",
+              "tool_call": true,
+              "attachment": true,
+              "reasoning": true,
+              "limit": {
+                "context": 1048576,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video",
+                  "audio",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "options": {
+                "thinkingConfig": {
+                  "thinkingLevel": "high",
+                  "includeThoughts": true
+                }
+              }
+            },
+            "gemini-2.5-pro": {
+              "name": "Gemini 2.5 Pro",
+              "tool_call": true,
+              "attachment": true,
+              "reasoning": true,
+              "limit": {
+                "context": 1048576,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video",
+                  "audio",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "options": {
+                "thinkingConfig": {
+                  "thinkingBudget": 8192,
+                  "includeThoughts": true
+                }
+              }
+            },
+            "gemini-2.5-flash": {
+              "name": "Gemini 2.5 Flash",
+              "tool_call": true,
+              "attachment": true,
+              "reasoning": true,
+              "limit": {
+                "context": 1048576,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video",
+                  "audio",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "options": {
+                "thinkingConfig": {
+                  "thinkingBudget": 8192,
+                  "includeThoughts": true
+                }
+              }
+            },
+            "gemini-2.5-flash-lite": {
+              "name": "Gemini 2.5 Flash-Lite",
+              "tool_call": true,
+              "attachment": true,
+              "reasoning": true,
+              "limit": {
+                "context": 1048576,
+                "output": 65536
+              },
+              "modalities": {
+                "input": [
+                  "text",
+                  "image",
+                  "video",
+                  "audio",
+                  "pdf"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "options": {
+                "thinkingConfig": {
+                  "thinkingBudget": 8192,
+                  "includeThoughts": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "providers": [
+        {
+          "package": "opencode-gemini-auth",
+          "version": "2.0.1",
+          "integrity": "sha512-txV23q60qvdFLa6SEH4jzqUt7NvsjzhP5SIGwut44dUkGKrt13IFtcn60037pUcvyEdHvFRvf11pUzBy2gifFQ=="
+        }
+      ]
+    }
+  }
+}
