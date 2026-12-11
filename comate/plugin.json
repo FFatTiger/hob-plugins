@@ -1,0 +1,38 @@
+{
+  "name": "comate",
+  "displayName": "文心快码 Comate",
+  "version": "1.0.0",
+  "description": "接入百度文心快码 Comate：官网设备授权、读取本机 Comate 客户端 License 或粘贴 License / Cookie 登录，登录后获取账号可用模型并显示积分。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/comate",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/comate",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.4",
+      "summary": {
+        "zh": "接入百度文心快码 Comate，官网设备授权或粘贴 License 登录，登录后获取模型与积分。",
+        "en": "Connect Baidu Comate (文心快码) with its site's device authorization or a pasted License; models and points are read from the account."
+      },
+      "description": {
+        "zh": "接入百度文心快码 Comate（comate.baidu.com），只用你自己的账号。四种登录方式：「官网一键设备授权」打开文心快码登录页，登录并确认授权这台设备后自动完成，最长等 3 分钟；「自动读取本机 Comate 客户端 License」只读检测运行 Hob 机器上 Comate 客户端或 VS Code 设置里的 baidu.comate.license / Comate.license，不修改原文件；「手动粘贴 Comate License」把个人中心里的 License UUID 粘贴进来；「粘贴百度网页 Cookie」从浏览器开发者工具复制含 BDUSS 的完整 Cookie，同时解锁积分卡片。登录后从账号拉取可用模型（含上下文窗口、倍率、是否支持图片与思考档位），请求走 Comate 的 OpenAI 兼容桥接，工具调用通过 XML 文本约定桥接。",
+        "en": "Connect Baidu Comate (文心快码, comate.baidu.com) with your own account only. Four sign-ins: the site's device authorization opens the Comate sign-in page and finishes once you approve this device (it waits up to 3 minutes); the local License sign-in looks for baidu.comate.license / Comate.license in the Comate client or VS Code settings on the Hob host machine, read-only; or paste the License UUID from the Comate profile page; or paste the browser's Baidu Cookie containing BDUSS, which also unlocks the points card. After sign-in the account's models are read live (context window, rate multiplier, image and thinking support), requests go through Comate's OpenAI-compatible bridge, and tool calls ride on an XML text convention."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与百度无关。它直连 comate.baidu.com 的非公开接口，可能违反厂商条款并导致限流或封号。插件会向 comate.baidu.com 发送设备授权轮询、模型、对话与用量请求；「自动读取本机 Comate 客户端 License」会读取运行 Hob 机器上 Comate / VS Code 的 settings.json 和 ~/.comate/config.json；「粘贴 Cookie」方式会把整段百度 Cookie 存进 Hob 的本机凭据库。多轮对话默认复用 Comate 服务端会话以节省额度。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Baidu. It calls comate.baidu.com's unpublished endpoints, which may violate vendor terms and risk throttling or suspension. It sends device-authorization polls, model, chat and usage requests to comate.baidu.com; the local License sign-in reads the Comate / VS Code settings.json and ~/.comate/config.json on the Hob host machine, and the Cookie sign-in stores the whole Baidu Cookie in Hob's local secret store. Multi-turn conversations reuse Comate's server-side session by default to save quota."
+      },
+      "permissions": ["network", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-comate-auth",
+          "version": "0.1.4",
+          "integrity": "sha512-RKVnEQ5eag7wGDkbIpUaZStajJCKdvi8G6nM7IJVYz/8XNWh3Zs6klER0+PfXqRN2QWLLu42baaUJZr+ibHKjw==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.4.tgz"
+        }
+      ]
+    }
+  }
+}

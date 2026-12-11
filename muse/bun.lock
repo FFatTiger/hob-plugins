@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-muse",
+      "dependencies": {
+        "magpie-muse-auth": "0.1.14",
+      },
+    },
+  },
+  "packages": {
+    "magpie-muse-auth": ["magpie-muse-auth@0.1.14", "", {}, "sha512-K2+3dxe9Poq2W5tTysm9BALNQZNvNeS+rdMXkd/ARlnPiyETRxbcApvfmpQsqhTTczazhOek2dWYW9gPuxegzw=="],
+  }
+}

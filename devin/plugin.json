@@ -1,0 +1,37 @@
+{
+  "name": "devin",
+  "displayName": "Devin",
+  "version": "1.0.0",
+  "description": "用 Devin 订阅账号使用 Devin 的模型（Claude、GPT、Gemini、SWE 系列等），浏览器登录、复用 devin CLI 登录或 API Key，可看额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/devin",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/devin",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.53",
+      "summary": {
+        "zh": "通过 Devin 订阅使用 Claude、GPT、Gemini、SWE 等模型，浏览器登录、devin CLI 登录复用或 API Key。",
+        "en": "Use Devin's models (Claude, GPT, Gemini, SWE and more) on a Devin subscription, with browser sign-in, the devin CLI's sign-in, or an API key."
+      },
+      "description": {
+        "zh": "接入 app.devin.ai 的 Devin 订阅账号。三种登录方式：「Devin (browser)」是 devin CLI 同款 PKCE 登录，页面回调运行 Hob 机器上的 127.0.0.1（远程使用 Hob 时把浏览器最终停住的地址粘贴回来）；「Devin CLI's sign-in」只读复用运行 Hob 机器上 devin auth login 的登录（~/.local/share/devin/credentials.toml）；或填写 Devin API Key（cog_…）。登录令牌不按时间过期。请求发往 Devin 的服务端（server.codeium.com）：Claude 模型用 Anthropic Messages，其他模型用 Chat Completions，由插件转成 Devin 的请求格式，支持流式、工具调用与图片。模型清单登录后从 Devin 获取，按模型家族列出，思考档位作为变体，拿不到时用内置快照。账号卡片显示套餐、每日与每周额度。",
+        "en": "Connect a Devin subscription from app.devin.ai. Sign in with \"Devin (browser)\", the devin CLI's own PKCE sign-in; the page calls back to 127.0.0.1 on the Hob host, so paste the final address when Hob runs remotely. Or reuse the devin auth login account on the Hob host machine (~/.local/share/devin/credentials.toml, read only), or enter a Devin API key (cog_…). The token does not expire on a schedule. Requests go to Devin's server (server.codeium.com): Claude models speak Anthropic Messages, the others Chat Completions, reshaped by the plugin into Devin's request format with streaming, tool calls and images. After sign-in the model list comes from Devin, one entry per model family with thinking efforts as variants, and falls back to the bundled snapshot. The account card shows the plan and its daily and weekly quotas."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Cognition / Devin 无关。通过第三方宿主使用订阅可能违反厂商条款并导致限流或封号。浏览器登录会在运行 Hob 的机器上短暂监听 127.0.0.1 随机端口；「Devin CLI's sign-in」会读取运行 Hob 机器上 devin CLI 的 credentials.toml，只读不改。当向 Devin 查询账号信息失败，或机器上装有 devin 命令行时，插件会把该账号的令牌副本写到 ~/.cache/opencode-devin-auth/<哈希>/devin/credentials.toml（权限 0600）；装有 devin 命令行时还会运行 devin auth status 与 devin models list 子进程来读取账号名和模型，不会改动 devin CLI 自己的登录。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Cognition or Devin. Using a subscription through a third-party host may violate vendor terms and risk throttling or suspension. The browser sign-in briefly listens on a random 127.0.0.1 port on the Hob host; \"Devin CLI's sign-in\" reads the devin CLI's credentials.toml on the Hob host machine, read only. When Devin cannot be asked about the account, or the devin CLI is installed, the plugin writes a copy of that account's token to ~/.cache/opencode-devin-auth/<hash>/devin/credentials.toml (mode 0600); with the CLI installed it also runs devin auth status and devin models list as subprocesses to learn the account name and models. The devin CLI's own sign-in is never changed."
+      },
+      "permissions": ["network", "subprocess", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-devin-auth",
+          "version": "0.1.53",
+          "integrity": "sha512-DtLKa9NlLCIm4UXFoqNEtjrY6reQdFxU9ncVdQwxDiWRnder+VbBsD0s86To2NCIpJz1SjBhPSd8VysEzYQgng=="
+        }
+      ]
+    }
+  }
+}

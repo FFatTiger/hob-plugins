@@ -1584,6 +1584,106 @@
         "mcp.json",
         "plugin.json"
       ]
+    },
+    {
+      "id": "aws-quick",
+      "path": "aws-quick",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "cline",
+      "path": "cline",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "comate",
+      "path": "comate",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "commandcode",
+      "path": "commandcode",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "devin",
+      "path": "devin",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "junie",
+      "path": "junie",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "muse",
+      "path": "muse",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "nous",
+      "path": "nous",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "v0",
+      "path": "v0",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "warp",
+      "path": "warp",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [

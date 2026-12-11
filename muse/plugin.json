@@ -1,0 +1,37 @@
+{
+  "name": "muse",
+  "displayName": "Muse (Meta)",
+  "version": "1.0.0",
+  "description": "用 Meta Muse 订阅使用 Muse Wonder / Spark 模型，设备码登录或导入 CLIProxyAPI 的 Meta 登录文件，可看额度。",
+  "homepage": "https://github.com/sonvivu/magpie-muse-auth",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "sonvivu",
+      "sourceUrl": "https://github.com/sonvivu/magpie-muse-auth",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.14",
+      "summary": {
+        "zh": "用 Meta Muse 订阅使用 Muse Wonder / Spark 模型，设备码登录或导入 CLIProxyAPI 的 Meta 登录文件。",
+        "en": "Use the Muse Wonder and Spark models on a Meta Muse subscription, with device-code sign-in or an imported CLIProxyAPI Meta auth file."
+      },
+      "description": {
+        "zh": "接入 Meta Muse（api.meta.ai），提供 5 个静态模型：Muse Wonder 1.0、Muse Wonder Full 1.0、Muse Spark 1.3 / 1.2 / 1.1，除 Spark 1.1 外各有对应的 Contributor 版本，思考档位可选。两种登录方式：「Muse (Meta) — device code」打开 Meta 的页面、确认设备码后自动完成，插件用换到的凭据签发一把 API Key；「Import CLIProxyAPI auth file」把 CLIProxyAPI 的 Meta 登录文件（整段 JSON，或其中的 dca_token）粘贴进输入框，插件用它签发一把新的 API Key，不会让原文件失效。请求走 OpenAI Responses 接口。账号卡片的 5 小时与每周额度来自 responses 流里的订阅用量事件，首次请求之后才显示。",
+        "en": "Connect Meta Muse (api.meta.ai) with five static models: Muse Wonder 1.0, Muse Wonder Full 1.0 and Muse Spark 1.3 / 1.2 / 1.1, each but Spark 1.1 also as a Contributor variant, with selectable thinking efforts. Two sign-ins: \"Muse (Meta) — device code\" opens Meta's page and finishes once you confirm the code, and the plugin mints an API key from the grant; \"Import CLIProxyAPI auth file\" takes a CLIProxyAPI Meta auth file (the whole JSON, or just its dca_token) in a prompt and mints a fresh API key from it without invalidating the file. Requests use the OpenAI Responses API. The account card's 5-hour and weekly limits come from subscription-usage events in the response stream and appear after the first request."
+      },
+      "risk": {
+        "zh": "第三方社区插件，与 Meta 无关。它用 Muse Code CLI 自己的 OAuth 客户端在 CLI 之外登录，并直接调用 Meta 的模型接口，请求带着 Muse Code 客户端的标识；Meta 条款规定 Muse Code 订阅只供 Muse Code CLI 使用，这样用可能被拒绝（例如 client_attestation_denied）或导致账号被处置。带「Contributor」的模型走 Meta 的贡献者通道，数据可能被用于训练，不要把不希望被训练的代码发给它们。",
+        "en": "Third-party community plugin, not affiliated with Meta. It signs in with the Muse Code CLI's own OAuth client outside the CLI and calls Meta's model API directly, with the Muse Code client identity on each request; Meta's terms say a Muse Code subscription is for use with the Muse Code CLI, so this can be refused (for example with client_attestation_denied) or lead to action on the account. The Contributor variants bill through Meta's Contributor lane, where data may be used for training, so do not send them code you would not want trained on."
+      },
+      "permissions": ["network", "bun_runtime"],
+      "providers": [
+        {
+          "package": "magpie-muse-auth",
+          "version": "0.1.14",
+          "integrity": "sha512-K2+3dxe9Poq2W5tTysm9BALNQZNvNeS+rdMXkd/ARlnPiyETRxbcApvfmpQsqhTTczazhOek2dWYW9gPuxegzw=="
+        }
+      ]
+    }
+  }
+}

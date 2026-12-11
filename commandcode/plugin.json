@@ -1,0 +1,37 @@
+{
+  "name": "commandcode",
+  "displayName": "Command Code",
+  "version": "1.0.0",
+  "description": "用 Command Code 套餐（Pro / GOAT / Max / Ultra / Go / Teams Pro）的 API Key 使用 Claude、GPT、DeepSeek 等多家族模型，浏览器登录、复用 Command Code CLI 登录或 API Key，可看额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/commandcode",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/commandcode",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.30",
+      "summary": {
+        "zh": "通过 Command Code 套餐使用 Claude、GPT、DeepSeek 等多家族模型，浏览器登录、CLI 登录复用或 API Key。",
+        "en": "Use Claude, GPT, DeepSeek and more through a Command Code plan, with browser sign-in, the Command Code CLI's sign-in, or an API key."
+      },
+      "description": {
+        "zh": "接入 commandcode.ai 的 Command Code 套餐，一个账号就是一把 Command Code API Key。三种登录方式：「Command Code (browser)」是 Command Code CLI 同款登录，在 Command Code Studio 为这台机器批准一把 Key，页面回调运行 Hob 机器上的 127.0.0.1（远程使用 Hob 时把浏览器最终停住的地址粘贴回来）；「Command Code CLI's sign-in」只读复用运行 Hob 机器上 ~/.commandcode/auth.json 里 commandcode login 登录的账号；或直接粘贴在 commandcode.ai/settings/keys 创建的 API Key。Key 不会过期。除 Go 外的套餐走 Provider API，每个模型用 Command Code 目录里它支持的接口：Claude 用 Anthropic Messages，部分模型用 OpenAI Responses，其余用 Chat Completions；Go 套餐走 CLI 使用的 /alpha/generate。模型清单登录后按套餐从 Command Code 的目录筛出，账号卡片显示套餐、5 小时与每周额度窗口及已购额度。",
+        "en": "Connect a Command Code plan from commandcode.ai; an account is a Command Code API key. Sign in with \"Command Code (browser)\", the Command Code CLI's own sign-in: approve a key for this machine in Command Code Studio, and the page calls back to 127.0.0.1 on the Hob host (paste the final address when Hob runs remotely). Or reuse the account the Command Code CLI on the Hob host machine is signed in to (~/.commandcode/auth.json, read only), or paste an API key created at commandcode.ai/settings/keys. Keys do not expire. Every plan but Go uses the Provider API, with each model speaking an API its Command Code catalog entry lists: Claude on Anthropic Messages, some models on OpenAI Responses, the rest on Chat Completions; the Go plan uses /alpha/generate as the CLI does. After sign-in the model list is Command Code's catalog filtered to the plan, and the account card shows the plan, its 5-hour and weekly windows and any bought credits."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Command Code 无关。通过第三方宿主使用套餐可能违反厂商条款并导致限流或封号。浏览器登录会在运行 Hob 的机器上短暂监听 127.0.0.1 随机端口；「Command Code CLI's sign-in」会读取运行 Hob 机器上 ~/.commandcode/auth.json，只读不改，之后每次请求仍会重读其中的 Key。模型清单里的 Jev 是 TypeSafe 的决策模型，只回答带概率的分类问题、不进行对话，不适合当聊天模型用。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Command Code. Using a plan through a third-party host may violate vendor terms and risk throttling or suspension. The browser sign-in briefly listens on a random 127.0.0.1 port on the Hob host; \"Command Code CLI's sign-in\" reads ~/.commandcode/auth.json on the Hob host machine, read only, and re-reads its key for each request. The Jev entry in the model list is TypeSafe's decision model: it answers typed questions with probabilities and holds no conversation, so it is not a chat model."
+      },
+      "permissions": ["network", "local_credentials", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-commandcode-auth",
+          "version": "0.1.30",
+          "integrity": "sha512-GKujbqAqOr8I9mX6Mg/bZVmDrAGr5rhjOe45TGQjyKMfeS+7QdviauhLka1KdLryVbzkpdyy180Pe191vOFLeg=="
+        }
+      ]
+    }
+  }
+}

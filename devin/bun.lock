@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-devin",
+      "dependencies": {
+        "@magpie-community/opencode-devin-auth": "0.1.53",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-devin-auth": ["@magpie-community/opencode-devin-auth@0.1.53", "", {}, "sha512-DtLKa9NlLCIm4UXFoqNEtjrY6reQdFxU9ncVdQwxDiWRnder+VbBsD0s86To2NCIpJz1SjBhPSd8VysEzYQgng=="],
+  }
+}
