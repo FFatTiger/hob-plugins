@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ms-365": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 360,
+      "timeout": 60,
+      "env": {
+        "HOB_MS365_DATA": "${hob.plugin_data}",
+        "HOB_MS365_READ_ONLY": "${user_config.READ_ONLY}"
+      }
+    }
+  }
+}

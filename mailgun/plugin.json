@@ -1,0 +1,58 @@
+{
+  "name": "mailgun",
+  "displayName": "Mailgun",
+  "version": "1.0.0",
+  "description": "Mailgun email through Mailgun's official MCP server: send messages, inspect delivery events and suppressors, check domains, validate addresses and manage templates and webhooks. Sending really delivers mail and may be billed. Node.js 20 or newer is required; npx downloads the pinned 2.4.0 release on first start with install scripts disabled, and the API key stays in the child process environment.",
+  "homepage": "https://github.com/mailgun/mailgun-mcp-server",
+  "userConfig": {
+    "MAILGUN_API_KEY": {
+      "type": "string",
+      "title": "Mailgun API Key",
+      "description": "Mailgun 控制台 Settings → API security 里签发的私钥，通常以 key- 开头。建议为助手单独建一个受限的 API Key，只给它需要的域名。",
+      "required": true,
+      "sensitive": true
+    },
+    "REGION": {
+      "type": "string",
+      "title": "API 区域",
+      "description": "账号所在区域。默认 us（api.mailgun.net）；账号在欧盟则选 eu（api.eu.mailgun.net）。",
+      "options": [
+        "us",
+        "eu"
+      ],
+      "default": "us"
+    },
+    "TOOLSETS": {
+      "type": "string",
+      "title": "启用的工具组（可选）",
+      "description": "留空则加载全部工具。填逗号分隔的工具组或标签可以只暴露一部分，例如 validate,inspect 只留地址校验与查询诊断；填 dynamic 则先只给核心工具、其余按需加载。只想排查问题时建议收窄。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Mailgun",
+      "sourceUrl": "https://github.com/mailgun/mailgun-mcp-server",
+      "categories": [
+        "communication"
+      ],
+      "reviewedVersion": "2.4.0",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "用 Mailgun 官方 MCP 发信、查投递与退信、验证地址，发信会真发并计费。",
+        "en": "Send and diagnose email through Mailgun's official MCP server. Sending delivers real mail and may be billed."
+      },
+      "description": {
+        "zh": "通过 Mailgun 官方的 mailgun-mcp-server 接入你的 Mailgun 账号：发信、查投递事件与退信、看域名与统计、校验邮箱地址、管理模板与 webhook。\n首次启动时由 npx 下载固定版本 @mailgun/mcp-server@2.4.0 并禁用安装脚本，之后复用本机缓存，不会自动升级。需要本机 Node.js ≥ 20。\n它在本机用你填的 API Key 直接调用 Mailgun API：发信会真的发出去并计入账单，且发出后无法撤回；删除模板、清空退信抑制名单这类操作同样不可撤销。只想排查投递问题时，把「启用的工具组」填成 validate,inspect，就只保留校验与查询类工具。API Key 只以环境变量交给这个本机子进程，不进命令行、不写进任何文件。",
+        "en": "Connects your Mailgun account through Mailgun's official mailgun-mcp-server: send messages, inspect delivery events and suppressors, review domains and stats, validate addresses, and manage templates and webhooks.\nOn first start npx downloads the pinned @mailgun/mcp-server@2.4.0 with install scripts disabled, then reuses the local cache without auto-updating. Node.js 20 or newer is required on this machine.\nIt calls the Mailgun API from this machine with the API key you provide: sending really delivers mail, counts towards your bill and cannot be recalled, and operations such as deleting templates or clearing the bounce suppression list cannot be undone either. To investigate deliverability only, set the toolset field to validate,inspect so just validation and read tools are loaded. The API key is handed to that local child process as an environment variable only — never on a command line and never written to a file."
+      },
+      "risk": {
+        "zh": "Mailgun 官方实现，但仍是在本机以子进程运行的第三方代码：首次启动会用 npx 从 npm 下载依赖，需要 Node.js ≥ 20，API Key 以环境变量交给这个子进程，本机同用户的其它进程仍可能读到它。助手以你的账号身份调用 Mailgun API，发信会真实投递并产生费用且不可撤回。建议使用单独的受限 API Key，并先用 validate,inspect 工具组试用。",
+        "en": "Mailgun's own implementation, but it still runs as a third-party child process on this machine: the first start downloads dependencies from npm through npx, Node.js 20 or newer is required, and the API key is passed to that child process as an environment variable, which other processes of the same user could still read. Assistants act as your account, and sending delivers real mail that is billed and cannot be recalled. Prefer a dedicated scoped API key, and start with the validate,inspect toolset."
+      }
+    }
+  }
+}

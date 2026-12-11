@@ -1,0 +1,82 @@
+{
+  "name": "aws",
+  "displayName": "AWS",
+  "version": "1.0.0",
+  "description": "AWS documentation, region and service knowledge, plus API work through the AWS MCP Server, signed with your own local AWS credentials by AWS' official mcp-proxy-for-aws 2.0.1, run locally with uv (uv must be installed; it fetches Python 3.12 itself). Read-only by default; the tools that run AWS API calls only appear after you turn read-only off. It reads ~/.aws or the keys you paste, so check your credentials with Hob's own approval rules.",
+  "homepage": "https://github.com/aws/mcp-proxy-for-aws",
+  "userConfig": {
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认开启：只暴露查文档、列区域、查服务可用性这类工具，不出现 run_script 和预签名 URL。关掉后助手可以用你的 AWS 身份执行 API 调用（含创建和删除资源）。",
+      "default": true
+    },
+    "REGION": {
+      "type": "string",
+      "title": "签名区域（可选）",
+      "description": "形如 us-east-1。留空则用本机 AWS 配置里的区域（~/.aws/config 或环境变量）。",
+      "required": false
+    },
+    "PROFILE": {
+      "type": "string",
+      "title": "AWS 配置档案（可选）",
+      "description": "用 ~/.aws/credentials 里的哪个 profile，例如 readonly。留空则用默认 profile。建议单独建一个只读的 IAM 用户或角色。",
+      "required": false
+    },
+    "ACCESS_KEY_ID": {
+      "type": "string",
+      "title": "Access Key ID（可选）",
+      "description": "填了就优先用这组密钥，不再读 ~/.aws。和 Secret 必须成对填；都不想填就留空，改用本机凭据或上面的 profile。",
+      "required": false,
+      "sensitive": true
+    },
+    "SECRET_ACCESS_KEY": {
+      "type": "string",
+      "title": "Secret Access Key（可选）",
+      "description": "和 Access Key ID 成对出现。建议用临时密钥，权限按需最小化。",
+      "required": false,
+      "sensitive": true
+    },
+    "SESSION_TOKEN": {
+      "type": "string",
+      "title": "Session Token（可选）",
+      "description": "用 STS 临时密钥时需要；长期密钥留空。",
+      "required": false,
+      "sensitive": true
+    },
+    "ENDPOINT": {
+      "type": "string",
+      "title": "MCP 端点（一般不用改）",
+      "description": "默认 https://aws-mcp.us-east-1.api.aws/mcp，也就是 AWS 官方的 AWS MCP Server。只有用自建或其它区域的端点时再改。",
+      "default": "https://aws-mcp.us-east-1.api.aws/mcp"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "AWS",
+      "sourceUrl": "https://github.com/aws/mcp-proxy-for-aws",
+      "categories": [
+        "development"
+      ],
+      "reviewedVersion": "2.0.1",
+      "permissions": [
+        "network",
+        "subprocess",
+        "local_credentials"
+      ],
+      "summary": {
+        "zh": "AWS 官方 MCP：查 AWS 文档与区域，按需用你的凭据执行 API 调用，默认只读。",
+        "en": "AWS' official MCP: AWS docs, regions and on-demand API calls signed with your credentials. Read-only by default."
+      },
+      "description": {
+        "zh": "通过 AWS 官方的 mcp-proxy-for-aws 2.0.1（Apache-2.0）接入 AWS MCP Server：查 AWS 文档、列区域、查服务在某区域是否可用、检索 AWS 技能，关掉只读后还能用运行脚本的方式调用 boto3 接口、生成 S3 预签名 URL。\n代理在本机用 uvx 跑固定版本，需要本机安装 uv；uv 会自己准备 Python 3.12 环境，缓存和 Python 都装在插件数据目录里，首次启动要下载 boto3 等依赖。代理用你的凭据给每个请求做 SigV4 签名，再转发到 https://aws-mcp.us-east-1.api.aws/mcp。\n凭据来源二选一：填 Access Key / Secret（建议 STS 临时密钥），或者留空读本机 ~/.aws（配合上面的 profile）。默认只读：run_script 和预签名 URL 这两个能动云上资源的工具不会出现；关掉只读后助手就能以你的身份创建、修改和删除资源。请务必用权限最小化的 IAM 用户或角色，例如只读策略加你确实需要的少数写权限。",
+        "en": "Connects the AWS MCP Server through AWS' official mcp-proxy-for-aws 2.0.1 (Apache-2.0): read AWS documentation, list regions, check whether a service exists in a region, look up AWS skills, and — with read-only off — run sandboxed boto3 calls and generate S3 presigned URLs.\nThe proxy runs the pinned release on this machine through uvx, so uv must be installed; uv prepares its own Python 3.12, and both the uv cache and that Python live in the plugin data folder. The first start downloads boto3 and friends. The proxy SigV4-signs every request with your credentials and forwards it to https://aws-mcp.us-east-1.api.aws/mcp.\nCredentials come from one of two places: the access key / secret you paste (STS temporary keys preferred), or your local ~/.aws profile when those fields are empty. Read-only is the default: run_script and presigned URLs — the two tools that can change cloud resources — are hidden; with read-only off the assistant acts as your identity and can create, modify and delete resources. Always use a least-privilege IAM user or role, for example read-only policies plus only the few write permissions you really want."
+      },
+      "risk": {
+        "zh": "AWS 官方实现，但代理和它调用的 MCP 端点都是第三方代码与外部服务：插件在本机用 uvx 启动代理（需要 uv，首次下载依赖），会读你填的密钥或本机 ~/.aws 凭据，并把请求连到 AWS 的 MCP 端点。关掉只读后，助手可以用你的身份调用 AWS API：建资源、改配置、删数据都可能发生且撤不回来，还会产生费用；能做什么完全取决于这组凭据的 IAM 权限。默认只读能挡掉最常见的两条写路径，但不是权限边界——真正的边界请用只读 IAM 策略和权限边界来卡。密钥以环境变量交给子进程，本机同用户的进程仍可能读到。",
+        "en": "AWS' own implementation, but the proxy and the MCP endpoint it talks to are third-party code and an external service: the plugin starts the proxy with uvx on this machine (uv required, dependencies download on first start), reads either the keys you paste or your local ~/.aws credentials, and sends requests to the AWS MCP endpoint. With read-only off the assistant can call AWS APIs as you: creating resources, changing configuration and deleting data are all possible, cannot be undone and cost money, and what it can do depends entirely on the IAM permissions behind those credentials. The default read-only mode blocks the two most common write paths but is not a permission boundary — use read-only IAM policies and permission boundaries for that. Keys are passed to the child process as environment variables, which other processes of the same user could still read."
+      }
+    }
+  }
+}

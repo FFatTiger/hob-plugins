@@ -1,0 +1,44 @@
+{
+  "name": "ms-365",
+  "displayName": "Microsoft 365",
+  "version": "1.0.0",
+  "description": "Outlook mail and calendar, OneDrive and SharePoint files, Teams chats and Excel through the community @softeria/ms-365-mcp-server 0.204.1, signed in to your own Microsoft account with a device code. Read-only by default. Node.js 20 or newer is required; npx downloads the pinned release on first start with install scripts disabled, and the sign-in tokens stay in the plugin data folder instead of your home directory.",
+  "homepage": "https://github.com/Softeria/ms-365-mcp-server",
+  "userConfig": {
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认开启：只暴露查询类工具，不发邮件、不改日历、不写文件。关掉后助手可以用你的身份发信、改日程、上传和删除文件。",
+      "default": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Softeria",
+      "sourceUrl": "https://github.com/Softeria/ms-365-mcp-server",
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.204.1",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "用你自己的微软账号读 Outlook 邮件日历、OneDrive/SharePoint 文件、Teams 聊天和 Excel，默认只读。",
+        "en": "Outlook mail and calendar, OneDrive/SharePoint, Teams chats and Excel with your own Microsoft account, read-only by default."
+      },
+      "description": {
+        "zh": "通过社区项目 @softeria/ms-365-mcp-server 0.204.1（MIT）接入 Microsoft Graph：读 Outlook 邮件和日历、列 OneDrive 与 SharePoint 文件、看 Teams 聊天、读写 Excel 工作簿，工具很多，按需调用。\n首次启动时由 npx 下载固定版本并禁用安装脚本，之后复用本机缓存，不会自动升级。需要本机 Node.js ≥ 20。\n第一次使用要登录：让助手调用 login 工具，它会给出一个微软登录网址和一次性代码，你在浏览器里打开、输入代码、用公司或个人账号登录，再让助手调用 verify-login 确认。登录令牌（含刷新令牌）和解密密钥都写在插件数据目录，不写家目录的凭据存储；卸载插件时随数据目录一起清掉。\n默认只读：只给查询类工具，不发信、不改日程、不写文件。要发信或改文件，得在插件设置里自己关掉只读。企业账号常常需要管理员同意 Graph 权限才能登录；免费个人账号功能有限。",
+        "en": "Connects Microsoft Graph through the community project @softeria/ms-365-mcp-server 0.204.1 (MIT): read Outlook mail and calendar, list OneDrive and SharePoint files, follow Teams chats, and read or write Excel workbooks.\nOn first start npx downloads the pinned release with install scripts disabled, then reuses the local cache without auto-updating. Node.js 20 or newer is required on this machine.\nThe first use needs a sign-in: ask the assistant to call the login tool, open the Microsoft URL it returns, type the one-time code, sign in with your work or personal account, then have the assistant call verify-login. The token cache (refresh tokens included) and its encryption key live in the plugin data folder, not in your home credential store, and go away with the data folder when you remove the plugin.\nRead-only is on by default: only read tools are exposed, so nothing is mailed, rescheduled or written. To send mail or change files, turn read-only off in the plugin settings. Work accounts often need an administrator to consent to the Graph permissions before sign-in works, and free personal accounts have fewer features."
+      },
+      "risk": {
+        "zh": "非官方接入：不是微软第一方项目，这个插件封装的是个人开发者的 @softeria/ms-365-mcp-server 0.204.1（MIT），我们审过这个版本，不随上游自动升级。它在本机用 npx 拉起子进程（需要 Node.js ≥ 20，首次启动下载依赖），登录后以你的身份调用 Microsoft Graph：关掉只读后可以代你发邮件、改日历、上传或删除文件，外发内容和删除操作通常撤不回来；能碰到的范围取决于账号本身（企业租户还受管理员策略限制）。登录令牌缓存在插件数据目录里，本机同用户的进程仍可能读到；device code 登录时请确认浏览器地址是 microsoft.com。",
+        "en": "Unofficial integration: this is not a Microsoft first-party project but the community @softeria/ms-365-mcp-server 0.204.1 (MIT), maintained by an individual developer and reviewed at this exact version with no auto-upgrade. It starts a child process through npx on this machine (Node.js 20 or newer, dependencies download on first start) and, once signed in, calls Microsoft Graph as you: with read-only off it can send mail for you, change your calendar, upload or delete files, and sent messages or deleted files usually cannot be taken back. What it can reach depends on the account itself, and work tenants are further limited by administrator policy. The token cache sits in the plugin data folder and other processes of the same user could still read it; during the device-code sign-in, check that the browser is on microsoft.com."
+      }
+    }
+  }
+}

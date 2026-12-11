@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "aliyun-dms-rds-tablestore": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 420,
+      "timeout": 120,
+      "env": {
+        "HOB_DMS_DATA": "${hob.plugin_data}",
+        "HOB_DMS_ACCESS_KEY_ID": "${user_config.ACCESS_KEY_ID}",
+        "HOB_DMS_ACCESS_KEY_SECRET": "${user_config.ACCESS_KEY_SECRET}",
+        "HOB_DMS_SECURITY_TOKEN": "${user_config.SECURITY_TOKEN}",
+        "HOB_DMS_ENDPOINT": "${user_config.ENDPOINT}",
+        "HOB_DMS_UID": "${user_config.UID}",
+        "HOB_DMS_REAL_LOGIN_UID": "${user_config.REAL_LOGIN_UID}"
+      }
+    }
+  }
+}

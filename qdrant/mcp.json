@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "qdrant": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 420,
+      "timeout": 120,
+      "env": {
+        "HOB_QDRANT_DATA": "${hob.plugin_data}",
+        "HOB_QDRANT_COLLECTION": "${user_config.COLLECTION_NAME}",
+        "HOB_QDRANT_URL": "${user_config.QDRANT_URL}",
+        "HOB_QDRANT_LOCAL_PATH": "${user_config.QDRANT_LOCAL_PATH}",
+        "HOB_QDRANT_API_KEY": "${user_config.QDRANT_API_KEY}",
+        "HOB_QDRANT_READ_ONLY": "${user_config.READ_ONLY}",
+        "HOB_QDRANT_SEARCH_LIMIT": "${user_config.SEARCH_LIMIT}"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "discord",
+  "displayName": "Discord",
+  "version": "1.0.0",
+  "description": "Run your Discord bot from the assistant: read channels and threads, search messages, summarise a server, and — when you turn read-only off — post, moderate, manage roles, channels and events. There is no official Discord MCP server, so this wraps the community @pasympa/discord-mcp 2.7.1. Read-only is on by default (37 read tools). Node.js 22 or newer is required; npx downloads the pinned release on first start with install scripts disabled, and the bot token stays in the child process environment.",
+  "homepage": "https://github.com/PaSympa/discord-mcp",
+  "userConfig": {
+    "TOKEN": {
+      "type": "string",
+      "title": "Bot Token",
+      "description": "Discord Developer Portal → 你的应用 → Bot → Reset Token 后复制。同一个页面把 Server Members Intent 和 Message Content Intent 打开，否则读不到成员和消息内容。",
+      "required": true,
+      "sensitive": true
+    },
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认开启：只暴露标了只读的工具（约 37 个），发消息、删消息、改频道和角色这类写操作根本不会出现在工具列表里。关掉后助手可以真的在服务器里发言和改动。",
+      "default": true
+    },
+    "ALLOWED_GUILDS": {
+      "type": "string",
+      "title": "限定服务器 ID（可选）",
+      "description": "填了以后所有调用只能落在这些服务器里，别处一律拒绝；多个用逗号分隔。服务器 ID 在 Discord 里右键服务器 → 复制服务器 ID（需要先打开开发者模式）。"
+    },
+    "TOOLSETS": {
+      "type": "string",
+      "title": "启用的工具组（可选）",
+      "description": "留空则加载全部工具（108 个，约 44k tokens 上下文）。填逗号分隔的工具组名可以只暴露需要的那部分，例如 discovery,messages；填 all 等同留空。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "PaSympa",
+      "sourceUrl": "https://github.com/PaSympa/discord-mcp",
+      "categories": [
+        "communication"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "2.7.1",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "用你自己的 Discord Bot 读频道、搜消息、整理服务器；默认只读，关掉后可以发消息和做管理。",
+        "en": "Drive your own Discord bot: read channels, search messages and summarise a server. Read-only by default; writes and moderation when you turn it off."
+      },
+      "description": {
+        "zh": "用你在 Discord Developer Portal 建的 Bot 令牌接入 Discord：列服务器和频道、读消息和子区、搜历史消息、看权限覆盖、整理成员，也可以在关掉只读后发消息、删消息、建频道、改角色和排活动。Discord 官方没有 MCP 服务，这个插件封装的是社区项目 @pasympa/discord-mcp 2.7.1（MIT）。\n首次启动时由 npx 下载固定版本并禁用安装脚本，之后复用本机缓存，不会自动升级。需要本机 Node.js ≥ 22。\n默认只读：插件只把标了 readOnlyHint 的约 37 个工具交给助手，发消息和管理类工具不会出现。要发消息或做管理，得在插件设置里自己关掉只读。另外两项可选收紧：填「限定服务器 ID」后所有调用只能落在这些服务器；填「启用的工具组」只暴露需要的部分（全部 108 个工具约占 44k tokens 上下文）。Bot 令牌只以环境变量交给这个本机子进程，不进命令行、不写进任何文件。",
+        "en": "Connects Discord through a bot you create in the Developer Portal: list guilds and channels, read messages and threads, search history, inspect permission overwrites and tidy members — and, with read-only turned off, post messages, delete them, create channels, change roles and schedule events. Discord has no official MCP server, so this wraps the community project @pasympa/discord-mcp 2.7.1 (MIT).\nOn first start npx downloads the pinned release with install scripts disabled, then reuses the local cache without auto-updating. Node.js 22 or newer is required on this machine.\nRead-only is on by default: only the roughly 37 tools annotated readOnlyHint reach the assistant, so posting and management tools never appear. To post or moderate you must turn read-only off in the plugin settings. Two more optional limits: filling in guild IDs rejects every call outside them, and choosing toolsets exposes only what you need (all 108 tools take about 44k tokens of context). The bot token is handed to that local child process as an environment variable only — never on a command line and never written to a file."
+      },
+      "risk": {
+        "zh": "非官方接入：Discord 没有官方 MCP，这个插件封装的是个人维护的社区项目 @pasympa/discord-mcp 2.7.1（MIT），我们审过这个版本，不随上游自动升级。它在本机用 npx 拉起子进程（需要 Node.js ≥ 22，首次启动下载依赖），Bot 令牌以环境变量交给这个子进程，本机同用户的其它进程仍可能读到。助手以这个 Bot 的身份动你的服务器：关掉只读后它可以发消息、删消息、改频道和角色，删掉的消息和改过的权限通常撤不回来；Bot 能看到的频道取决于你邀请它时给的权限。建议先用只读模式跑一段时间，确认行为符合预期再考虑放开。",
+        "en": "Unofficial integration: Discord has no official MCP server, so this wraps the community project @pasympa/discord-mcp 2.7.1 (MIT), maintained by an individual and reviewed at this exact version with no auto-upgrade. It starts a child process on this machine through npx (Node.js 22 or newer, dependencies download on first start); the bot token is passed to that child as an environment variable, which other processes of the same user could still read. The assistant acts as that bot inside your server: with read-only off it can post, delete messages, change channels and roles, and deleted messages or changed permissions usually cannot be restored. What the bot can see depends on the permissions you granted when inviting it. Run in read-only mode first and only loosen it once the behaviour looks right."
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "hob-plugin-dbhub-pinned",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned dependency tree for the Hob dbhub plugin: @bytebase/dbhub@2.2.0 plus the PostgreSQL, MySQL, MariaDB and SQL Server drivers DBHub declares as optional. Edited by hand only when the plugin bumps its reviewed version.",
+  "dependencies": {
+    "@bytebase/dbhub": "2.2.0",
+    "mariadb": "3.5.5",
+    "mssql": "12.8.4",
+    "mysql2": "3.26.6",
+    "pg": "8.23.1"
+  }
+}

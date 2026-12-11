@@ -1,0 +1,75 @@
+{
+  "name": "aliyun-dms-rds-tablestore",
+  "displayName": "阿里云数据库 DMS",
+  "version": "1.0.0",
+  "description": "Reach the databases already registered in Alibaba Cloud DMS — RDS, PolarDB, Lindorm and Tablestore among them — through Alibaba Cloud's official alibabacloud-dms-mcp-server 0.1.24: list instances, browse databases, tables and columns, run SQL scripts and open or approve data-change tickets. It runs locally with uv (uv must be installed; it fetches Python 3.12 itself) and needs a RAM AccessKey. executeScript really runs SQL, so give the plugin a least-privilege RAM user.",
+  "homepage": "https://github.com/aliyun/alibabacloud-dms-mcp-server",
+  "userConfig": {
+    "ACCESS_KEY_ID": {
+      "type": "string",
+      "title": "RAM 用户 AccessKey ID",
+      "description": "建议专门建一个 RAM 用户给这个插件用，只授 DMS 需要的权限（例如 AliyunDMSFullAccess 里你实际要用的部分，或者更细的自定义策略）。",
+      "required": true,
+      "sensitive": true
+    },
+    "ACCESS_KEY_SECRET": {
+      "type": "string",
+      "title": "RAM 用户 AccessKey Secret",
+      "description": "和上面的 AccessKey ID 配套的密钥。",
+      "required": true,
+      "sensitive": true
+    },
+    "SECURITY_TOKEN": {
+      "type": "string",
+      "title": "STS 临时凭证 Token（可选）",
+      "description": "用 STS 临时凭证时填这里；长期 AccessKey 留空。",
+      "required": false,
+      "sensitive": true
+    },
+    "ENDPOINT": {
+      "type": "string",
+      "title": "DMS 接入点",
+      "description": "默认 dms-enterprise.aliyuncs.com。只有用非默认地域的接入点时才需要改。",
+      "default": "dms-enterprise.aliyuncs.com"
+    },
+    "UID": {
+      "type": "string",
+      "title": "阿里云账号 ID（可选）",
+      "description": "主账号 UID。多账号场景下 DMS 要用它定位实例；不确定就留空。",
+      "required": false
+    },
+    "REAL_LOGIN_UID": {
+      "type": "string",
+      "title": "真实登录账号 ID（可选）",
+      "description": "子账号代主账号操作时填主账号 UID；一般留空。",
+      "required": false
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Aliyun",
+      "sourceUrl": "https://github.com/aliyun/alibabacloud-dms-mcp-server",
+      "categories": [
+        "data"
+      ],
+      "reviewedVersion": "0.1.24",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "阿里云官方 DMS MCP：在已录入 DMS 的 RDS/PolarDB/Lindorm/Tablestore 上查库表、跑 SQL、走变更工单。",
+        "en": "Alibaba Cloud's official DMS MCP: browse databases and tables, run SQL and use change tickets on instances already registered in DMS."
+      },
+      "description": {
+        "zh": "通过阿里云官方的 alibabacloud-dms-mcp-server 0.1.24（Apache-2.0）操作已经录入 DMS 的数据库：列实例、看实例和库的信息、搜库表、看字段详情、执行 SQL 脚本，以及发起、提交、审批数据变更工单。RDS、PolarDB、Lindorm、Tablestore 这些库都是通过 DMS 纳管后访问的，所以先在 DMS 里把实例录入好。\n用 uvx 在本机跑固定版本，需要本机安装 uv；uv 会自己准备 Python 3.12 环境，缓存和 Python 都装在插件数据目录里。\n上游没有只读开关：executeScript 会真的在你指定的库上执行 SQL，createDataChangeOrder / submitOrderApproval / approveOrder 会真的走变更流程。真正的护栏在云端：用 RAM 子账号限制权限（例如只给只读或只给工单权限）、在 DMS 里配置安全规则和审批流。AccessKey 只以环境变量交给本机子进程，不进命令行、不写进任何文件。",
+        "en": "Drives the databases already registered in DMS through Alibaba Cloud's official alibabacloud-dms-mcp-server 0.1.24 (Apache-2.0): list instances, inspect instances and databases, search databases and tables, read column details, run SQL scripts, and open, submit or approve data-change tickets. RDS, PolarDB, Lindorm and Tablestore are all reached through DMS, so register the instances there first.\nIt runs the pinned release locally through uvx, so uv must be installed; uv prepares its own Python 3.12, and both the uv cache and that Python live in the plugin data folder.\nThere is no read-only switch upstream: executeScript really runs SQL against the database you point it at, and createDataChangeOrder / submitOrderApproval / approveOrder really move the change workflow along. The real guardrails live in the cloud: use a least-privilege RAM sub-account (read-only, or only the ticket permissions) and configure DMS security rules and approval flows. The AccessKey travels to the local child process as environment variables only — never on a command line and never written to a file."
+      },
+      "risk": {
+        "zh": "阿里云官方实现，但仍是本机跑的第三方代码：插件用 uvx 启动固定版本（需要 uv，首次下载依赖），用你填的 AccessKey 从本机调用 DMS 开放接口。上游没有只读模式，executeScript 会在真实库上执行 SQL（可能改数据、改结构），变更工单也会真的提交和审批，这些操作通常撤不回来，还可能影响线上业务。请务必用权限最小化的 RAM 子账号，并在 DMS 里配好安全规则和审批；AccessKey 以环境变量交给子进程，本机同用户的进程仍可能读到。",
+        "en": "Alibaba Cloud's own implementation, but it is still third-party code on this machine: the plugin starts the pinned release with uvx (uv required, dependencies download on first start) and calls the DMS OpenAPI from this machine with the AccessKey you provide. There is no read-only mode upstream — executeScript runs SQL against a real database (it can change data and schema) and the change tickets really get submitted and approved; those actions usually cannot be undone and may affect production. Use a least-privilege RAM sub-account and configure DMS security rules and approvals; the AccessKey is passed to the child process as environment variables, which other processes of the same user could still read."
+      }
+    }
+  }
+}
