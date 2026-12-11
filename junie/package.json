@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-junie",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "magpie-junie-auth": "0.3.0"
+  }
+}

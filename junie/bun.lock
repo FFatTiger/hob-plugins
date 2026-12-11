@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-junie",
+      "dependencies": {
+        "magpie-junie-auth": "0.3.0",
+      },
+    },
+  },
+  "packages": {
+    "magpie-junie-auth": ["magpie-junie-auth@0.3.0", "", { "bin": { "magpie-junie-auth-bridge": "bridge-server.mjs" } }, "sha512-2uoC/rfV5/ibuDg8wifqdy3Y3bwPpy762bGepVU9UAeXWLin9Tr3x4LxABDm9O5zAvvrFNEal2XbRxqAXRPI0Q=="],
+  }
+}
