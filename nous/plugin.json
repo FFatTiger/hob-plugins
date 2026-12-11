@@ -1,0 +1,38 @@
+{
+  "name": "nous",
+  "displayName": "Nous Portal",
+  "version": "1.0.0",
+  "description": "用 Nous Portal 账号（设备码登录）使用 Nous Research 的开源模型，登录后获取账号的模型列表。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/nous",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/nous",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.5",
+      "summary": {
+        "zh": "用 Nous Portal 账号的设备码登录使用 Nous Research 的模型，登录后获取账号的模型列表。",
+        "en": "Use Nous Research's models on a Nous Portal account with device-code sign-in; the account's model list is read after sign-in."
+      },
+      "description": {
+        "zh": "接入 Nous Portal（portal.nousresearch.com）。登录方式是 Nous Portal 的设备码授权：打开页面、登录并确认设备码后自动完成，浏览器里的验证码需要你自己完成，不需要安装 Hermes Agent。请求走 Nous 推理接口（inference-api.nousresearch.com）的 OpenAI 兼容 Chat Completions。登录后用账号的实时模型列表替换内置的 Hermes-4-70B 引导项；模型是否可用、如何计费由账号决定。该插件不提供额度查询。",
+        "en": "Connect Nous Portal (portal.nousresearch.com). Sign-in is Nous Portal's device authorization: open the page, sign in and approve the code, and it finishes by itself; any CAPTCHA in the browser is yours to complete, and Hermes Agent does not need to be installed. Requests use the OpenAI-compatible Chat Completions endpoint of Nous's inference API (inference-api.nousresearch.com). After sign-in the account's live model list replaces the bundled Hermes-4-70B bootstrap entry; which models are available and how they are billed is up to the account. The plugin does not report usage."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Nous Research 无关。登录复用 Hermes Agent CLI 的公开 OAuth 客户端（hermes-cli）走 Nous Portal 的设备码授权，Nous 尚未确认是否允许第三方客户端使用这个客户端 ID。推理令牌与刷新令牌保存在 Hob 的本机凭据库；Nous 的刷新令牌只能用一次，同一个账号不要同时在多个宿主里登录，否则可能互相使会话失效。插件不读取也不写入 ~/.hermes/auth.json。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Nous Research. Sign-in reuses the Hermes Agent CLI's public OAuth client (hermes-cli) for Nous Portal's device authorization, and Nous has not confirmed whether third-party clients may use that client ID. The inference and refresh tokens are stored in Hob's local secret store; Nous refresh tokens are single-use, so do not keep the same account signed in on several hosts at once or they can invalidate each other. The plugin neither reads nor writes ~/.hermes/auth.json."
+      },
+      "permissions": ["network", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-nous-auth",
+          "version": "0.1.5",
+          "integrity": "sha512-47qYzgfDwwU/yISLkgPJl++YjUqe/E3rONQB9rAfPdGzVtHrXmbyQXqhgNCnBkYYgJ2YGkI7R6k5vHHUnD4WyA==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-nous-auth-0.1.5.tgz"
+        }
+      ]
+    }
+  }
+}

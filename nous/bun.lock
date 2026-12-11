@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-nous",
+      "dependencies": {
+        "@magpie-community/opencode-nous-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-nous-auth-0.1.5.tgz",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-nous-auth": ["@magpie-community/opencode-nous-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-nous-auth-0.1.5.tgz", {}, "sha512-47qYzgfDwwU/yISLkgPJl++YjUqe/E3rONQB9rAfPdGzVtHrXmbyQXqhgNCnBkYYgJ2YGkI7R6k5vHHUnD4WyA=="],
+  }
+}

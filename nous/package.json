@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-nous",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-nous-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-nous-auth-0.1.5.tgz"
+  }
+}
