@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-cline",
+      "dependencies": {
+        "@magpie-community/opencode-cline-auth": "0.1.18",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-cline-auth": ["@magpie-community/opencode-cline-auth@0.1.18", "", {}, "sha512-PWp7gP1f0GTuB9zyF4wX7E7llgZE6qjJJScbRFUm9G7p7pOP7xVMd4aQZmQhkp5wfHDlZ8LtxjZMRbKq+5cA4A=="],
+  }
+}

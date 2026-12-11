@@ -1,0 +1,37 @@
+{
+  "name": "cline",
+  "displayName": "Cline",
+  "version": "1.0.0",
+  "description": "用你的 Cline 账号使用 Cline 网关的模型（按量计费模型、ClinePass 与免费模型），设备码登录或 API Key，可看余额与额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/cline",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/cline",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.18",
+      "summary": {
+        "zh": "通过 Cline 账号使用 Cline 网关的模型，设备码登录或 API Key，可看余额与 ClinePass 额度。",
+        "en": "Use the models Cline's gateway serves on your own Cline account, with device-code sign-in or an API key, plus balance and ClinePass limits."
+      },
+      "description": {
+        "zh": "接入 cline.bot 的 Cline 账号。两种登录方式：「Sign in to Cline (browser)」是 Cline 客户端同款设备码登录，打开页面、确认设备码后自动完成；或填写在 app.cline.bot → Settings → API Keys 创建的 API Key。模型清单来自 Cline 自己的推荐模型与云端目录（按量计费模型、cline-pass/ 前缀的 ClinePass 模型和标注 free 的免费模型），登录后按账号更新；聊天请求发往 api.cline.bot 的 OpenAI 兼容接口。账号卡片显示 Credits 余额，有 ClinePass 的账号还会显示 5 小时、每周、每月三个额度窗口。",
+        "en": "Connect a Cline account from cline.bot. Sign in with \"Sign in to Cline (browser)\", the same device-code flow Cline's own client runs: open the page, approve the code, and it finishes by itself. Or enter an API key created at app.cline.bot → Settings → API Keys. The model list comes from Cline's own recommended-models feed and cloud catalog (usage-billed models, the cline-pass/ ClinePass models and the models marked free) and refreshes per account after sign-in; chat requests go to api.cline.bot's OpenAI-compatible endpoint. The account card shows the Credits balance and, for a ClinePass account, its 5-hour, weekly and monthly limit windows."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Cline 无关。通过第三方宿主使用账号可能违反厂商条款并导致限流或封号。插件以 Cline 官方命令行客户端的身份标识（固定的版本号与请求头）发送请求，免费模型的可用性依赖这道校验，Cline 收紧校验后这些模型可能消失；ClinePass 模型需要相应订阅，其余模型按账号的 Credits 余额计费。令牌和 API Key 保存在 Hob 的本机凭据库。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Cline. Using an account through a third-party host may violate vendor terms and risk throttling or suspension. Requests identify as Cline's official CLI (a pinned version and header set); the free models depend on that check and may disappear if Cline tightens it. ClinePass models need that subscription and the remaining models are billed against the account's credits. Tokens and API keys are stored in Hob's local secret store."
+      },
+      "permissions": ["network", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-cline-auth",
+          "version": "0.1.18",
+          "integrity": "sha512-PWp7gP1f0GTuB9zyF4wX7E7llgZE6qjJJScbRFUm9G7p7pOP7xVMd4aQZmQhkp5wfHDlZ8LtxjZMRbKq+5cA4A=="
+        }
+      ]
+    }
+  }
+}
