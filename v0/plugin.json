@@ -1,0 +1,38 @@
+{
+  "name": "v0",
+  "displayName": "Vercel v0",
+  "version": "1.0.0",
+  "description": "用 v0 Platform API Key 使用 v0 Mini / Pro / Max 模型，只支持文本对话，可看额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/v0",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/v0",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.1.3",
+      "summary": {
+        "zh": "用 v0 Platform API Key 使用 v0 Mini / Pro / Max 模型，仅文本对话，可看额度。",
+        "en": "Use the v0 Mini, Pro and Max models with a v0 Platform API key; text chat only, with the allowance shown."
+      },
+      "description": {
+        "zh": "接入 Vercel v0 的官方 Platform API。登录时填写在 v0.app 创建的 v0 Platform API Key，走的是官方接口，不需要浏览器登录。提供四个模型：v0 Mini、v0 Pro、v0 Max、v0 Max Fast。只支持文本：不支持图片和工具调用，带工具调用记录的请求会被拒绝，所以适合不做工具调用的纯对话；多轮对话会把带角色的文字记录作为新对话的输入。每次请求都会在你的 v0 账号里新建一个私有聊天，v0 会保存它并按 API 计费。生成较慢，可能超过首字等待时间。账号卡片显示每月额度与重置时间，以及单独的赠金额度。",
+        "en": "Connect Vercel v0's official Platform API. Sign in with a v0 Platform API key created at v0.app; it is the official endpoint, no browser sign-in. Four models are offered: v0 Mini, v0 Pro, v0 Max and v0 Max Fast. Text only: images and tool calls are not supported, and a request that replays tool calls is refused, so it suits plain conversation without tools; multi-turn input is passed to a new chat as a role-labelled text transcript. Every request creates a private chat in your v0 account, which v0 stores and bills to the API key. Generation is slow and can exceed a first-token timeout. The account card shows the monthly allowance with its reset time and the separate gift balance."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Vercel 无关；它调用的是 v0 官方 Platform API，按 v0 API 的价格计费，不是订阅逆向。每次对话都会在你的 v0 账号里新建并保存一个私有聊天，内容受 v0 的数据条款约束。API Key 保存在 Hob 的本机凭据库。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Vercel; it calls v0's official Platform API, billed at v0's API prices rather than through a subscription. Each request creates and stores a private chat in your v0 account, and its content is subject to v0's data terms. The API key is stored in Hob's local secret store."
+      },
+      "permissions": ["network", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-v0-auth",
+          "version": "0.1.3",
+          "integrity": "sha512-A6pWXEV5DW2W98ux027tCb/8ATh4Dz0nAR/dY6Rvae8uagSrF0VXAqpdj0Tmp3olihxqot6utZYbLBfxdbDYQw==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-v0-auth-0.1.3.tgz"
+        }
+      ]
+    }
+  }
+}

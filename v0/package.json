@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-v0",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-v0-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-v0-auth-0.1.3.tgz"
+  }
+}
