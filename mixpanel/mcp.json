@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mixpanel": {
+      "url": "https://${user_config.MIXPANEL_HOST}/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

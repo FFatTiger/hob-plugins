@@ -1,0 +1,28 @@
+{
+  "name": "openrouter",
+  "displayName": "OpenRouter",
+  "version": "1.0.0",
+  "description": "查询 OpenRouter 上的模型信息：上下文窗口、价格、在线可用性与账号余额、用量。使用 OAuth 登录 OpenRouter，不用手动申请密钥。",
+  "homepage": "https://openrouter.ai/docs/guides/overview/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/docs/guides/overview/mcp-server",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查模型价格、上下文与可用性，OAuth 登录 OpenRouter。",
+        "en": "Look up model prices, context windows and availability with OpenRouter OAuth sign-in."
+      },
+      "description": {
+        "zh": "查 OpenRouter 上模型的价格、上下文窗口与当前是否可用，也能看账号的余额和用量，挑模型或估算成本时不用对着网页翻表格。\n用 OAuth 登录 OpenRouter 账号，不用手动申请密钥。这里只查信息，真正调模型还是走 Hob 自己的供应商配置。",
+        "en": "Look up model prices, context windows and current availability on OpenRouter, and check the account balance and usage instead of reading pricing tables in the browser.\nSigns in with OAuth against OpenRouter, so no key has to be created by hand. This is for looking things up; calling models still goes through Hob's own provider settings."
+      }
+    }
+  }
+}

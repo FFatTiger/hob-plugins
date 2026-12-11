@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cockroachdb": {
+      "url": "https://cockroachlabs.cloud/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

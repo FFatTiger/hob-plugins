@@ -1,0 +1,28 @@
+{
+  "name": "netlify",
+  "displayName": "Netlify",
+  "version": "1.0.0",
+  "description": "查看和管理 Netlify 站点：站点列表、部署记录与构建状态、环境变量与站点配置。使用 OAuth 登录 Netlify 账号，不用手动申请个人访问令牌。",
+  "homepage": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Netlify",
+      "sourceUrl": "https://github.com/netlify/context-and-tools",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查站点部署、环境变量与配置，OAuth 登录 Netlify。",
+        "en": "Inspect site deploys, environment variables and settings with Netlify OAuth sign-in."
+      },
+      "description": {
+        "zh": "在 Netlify 上查看站点、部署历史与构建状态，读写环境变量，处理站点与团队配置，改完一处不用再切回控制台。\n用 OAuth 登录 Netlify 账号，能做什么跟着你自己的 Netlify 权限走，不用手动申请个人访问令牌。改环境变量或触发部署这类动作会动到线上站点，动手前助手会先说清改的是哪个站点、改什么。",
+        "en": "Look at Netlify sites, deploy history and build status, read and write environment variables, and work with site and team settings without switching back to the dashboard.\nSigns in with OAuth against your Netlify account, so access follows your own permissions and no personal access token has to be created by hand. Changes such as environment variables or deploys affect live sites, so the assistant says which site it is about to change first."
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "axiom": {
+      "url": "https://mcp.${user_config.AXIOM_HOST}/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

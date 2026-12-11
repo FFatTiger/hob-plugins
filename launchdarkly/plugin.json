@@ -1,0 +1,29 @@
+{
+  "name": "launchdarkly",
+  "displayName": "LaunchDarkly",
+  "version": "1.0.0",
+  "description": "管理 LaunchDarkly 的 Feature Flag、目标规则与实验：查开关状态、看某个环境的配置、调整放量规则。使用 OAuth 登录 LaunchDarkly。",
+  "homepage": "https://launchdarkly.com/how-it-works/agent-integrations/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "LaunchDarkly",
+      "sourceUrl": "https://github.com/launchdarkly/ai-tooling",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查与改 Feature Flag 和目标规则，OAuth 登录 LaunchDarkly。",
+        "en": "Inspect and change feature flags and targeting with LaunchDarkly OAuth sign-in."
+      },
+      "description": {
+        "zh": "查 LaunchDarkly 项目的 Feature Flag 状态、各环境的配置和目标规则，看实验进度，清理过期开关，调放量比例和用户定向。\n用 OAuth 登录 LaunchDarkly 账号，能改什么跟着你的角色和环境权限走，不用手动申请 API Token。开关和规则直接影响线上功能，动之前助手会先说清是哪个项目、哪个环境、哪个 flag，以及改完谁会受影响。",
+        "en": "Review feature flag status, per-environment configuration and targeting rules, follow experiment progress, clean up stale flags, and adjust rollout percentages and targeting.\nSigns in with OAuth against LaunchDarkly, so what you can change follows your role and environment permissions and no API token has to be created by hand. Flags and rules change live behavior, so the assistant says which project, environment and flag it touches, and who is affected, before changing anything."
+      }
+    }
+  }
+}

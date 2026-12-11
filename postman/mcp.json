@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "postman": {
+      "url": "https://mcp.postman.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "porkbun",
+  "displayName": "Porkbun",
+  "version": "1.0.0",
+  "description": "管理 Porkbun 上注册的域名与 DNS 解析：看域名清单与到期时间、查改 DNS 记录、看 SSL 状态。使用 OAuth 登录 Porkbun，不用手动申请 API Key。",
+  "homepage": "https://porkbun.com/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Porkbun",
+      "sourceUrl": "https://porkbun.com/mcp",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查域名、改 DNS 解析与 SSL 状态，OAuth 登录 Porkbun。",
+        "en": "Manage Porkbun domains, DNS records and SSL status with OAuth sign-in."
+      },
+      "description": {
+        "zh": "看 Porkbun 上的域名清单、到期时间和 DNS 解析记录，改解析、查 SSL 证书状态，配域名时不用来回切控制台。\n用 OAuth 登录 Porkbun 账号，权限跟着你的账号走，不用手动申请 API Key。DNS 记录、域名和证书都直接影响线上服务：改一条解析就可能是整站不可用，动手前助手会把域名、记录和要改的值说清楚，确认了再改。",
+        "en": "List registered domains with expiry dates and DNS records, change records, and check SSL certificate status without going back to the dashboard.\nSigns in with OAuth against Porkbun, so no API key has to be created by hand. DNS records, domains and certificates affect live services directly: one changed record can take a site down, so the assistant states the domain, the record and the new value before changing anything."
+      }
+    }
+  }
+}

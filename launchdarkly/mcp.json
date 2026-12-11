@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "launchdarkly": {
+      "url": "https://mcp.launchdarkly.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "workos",
+  "displayName": "WorkOS",
+  "version": "1.0.0",
+  "description": "接入 WorkOS 的企业能力：SSO 连接、SCIM 目录同步、AuthKit 登录与用户管理。使用 OAuth 登录 WorkOS，不用手动申请密钥。",
+  "homepage": "https://workos.com/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "WorkOS",
+      "sourceUrl": "https://workos.com/docs/mcp",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "配 SSO、SCIM 目录与 AuthKit，OAuth 登录 WorkOS。",
+        "en": "Set up SSO, SCIM directories and AuthKit with WorkOS OAuth sign-in."
+      },
+      "description": {
+        "zh": "查和配 WorkOS 上的企业能力：SSO 连接与身份提供商配置、SCIM 目录同步状态、AuthKit 登录方式与组织用户，做企业客户接入时不用来回切后台。\n用 OAuth 登录 WorkOS 账号，权限跟着你的账号走，不用手动申请密钥。身份配置直接影响客户能不能登录，改动前助手会先说清动的是哪个环境和哪个组织。",
+        "en": "Look at and configure WorkOS enterprise features: SSO connections and identity provider settings, SCIM directory sync status, AuthKit sign-in methods and organization users, without switching back to the dashboard while onboarding an enterprise customer.\nSigns in with OAuth against WorkOS, so access follows your own permissions and no key has to be created by hand. Identity settings decide whether customers can sign in at all, so the assistant says which environment and organization it is about to change first."
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sonatype": {
+      "url": "https://mcp.guide.sonatype.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.SONATYPE_GUIDE_TOKEN}"
+      },
+      "timeout": 60
+    }
+  }
+}

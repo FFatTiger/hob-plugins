@@ -1,0 +1,28 @@
+{
+  "name": "fullstory",
+  "displayName": "Fullstory",
+  "version": "1.0.0",
+  "description": "看 Fullstory 的用户行为数据与会话回放：定位体验问题、比较不同版本的表现、找出卡住的步骤。使用 OAuth 登录 Fullstory。",
+  "homepage": "https://www.fullstory.com/platform/mcp/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Fullstory",
+      "sourceUrl": "https://www.fullstory.com/platform/mcp/",
+      "categories": [
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "查会话回放与行为数据，OAuth 登录 Fullstory。",
+        "en": "Review session replay and behavioral data with Fullstory OAuth sign-in."
+      },
+      "description": {
+        "zh": "查 Fullstory 里的会话回放和行为数据，找出用户在哪个步骤卡住、某次改动前后表现差在哪，把体验问题定位到具体页面和操作。\n用 OAuth 登录 Fullstory 账号，能看什么跟着你的 Fullstory 权限走，不用手动申请密钥。回放里可能录到用户输入的内容，注意按公司的隐私规范使用，别把敏感信息带进结论。",
+        "en": "Review session replays and behavioral data, find where users get stuck and how behavior changed across a release, and pin experience problems to a page and an action.\nSigns in with OAuth against Fullstory, so visibility follows your own Fullstory permissions and no key has to be created by hand. Replays can capture what users typed, so follow your privacy rules and keep sensitive values out of conclusions."
+      }
+    }
+  }
+}
