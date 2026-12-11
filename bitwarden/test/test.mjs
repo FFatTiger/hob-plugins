@@ -101,7 +101,8 @@ async function startFakeServeUnix(sockPath, env) {
 async function withClient(options, callback) {
   const root = mkdtempSync(join(process.env.TMPDIR || "/tmp", "bitwarden-plugin-test-"));
   const db = join(root, "vault.json");
-  writeFileSync(db, `${JSON.stringify(initialDatabase(), null, 2)}\n`);
+  // database 可以换一份初始密码库（比如几百条登录），默认用 initialDatabase()
+  writeFileSync(db, `${JSON.stringify((options?.database ?? initialDatabase)(), null, 2)}\n`);
   const baseEnv = {
     ...process.env,
     BW_CLI_PATH: fixture,
@@ -884,6 +885,35 @@ test("握手临时目录 0700、socket 文件 0600，握手后立即删除不残
     clientSocket.destroy();
     serverSocket.destroy();
   }
+});
+
+test("list_logins 最多列 50 条，多出来的提示用 search 缩小范围", async () => {
+  // 不带 search 时整个库都会回到模型手里（实测有人 400 多条）：照自带密码库的做法截到 50 条
+  const bulk = (count) => () => ({
+    folders: [],
+    items: Array.from({ length: count }, (_, index) => ({ id: `login-bulk-${index + 1}`, type: 1, name: `批量登录 ${index + 1}`, login: { username: `user${index + 1}@example.com`, password: `bulk-secret-${index + 1}`, uris: [{ uri: `https://bulk${index + 1}.example.com` }] } })),
+  });
+  await withClient({ database: bulk(60) }, async (client) => {
+    const result = await client.callTool({ name: "list_logins", arguments: {} });
+    const lines = result.content[0].text.split("\n");
+    assert.equal(lines.length, 52);
+    assert.equal(lines[0], "共 60 条");
+    assert.match(lines[1], /^批量登录 1 · user1@example\.com · https:\/\/bulk1\.example\.com · 无文件夹 · 存了：密码$/);
+    assert.match(lines[50], /^批量登录 50 · /);
+    assert.equal(lines[51], "还有 10 条，用 search 缩小范围");
+    assert.ok(!resultJson(result).includes("bulk-secret"));
+    // 用 search 缩小范围以后就不截
+    const searched = await client.callTool({ name: "list_logins", arguments: { search: "user5@" } });
+    assert.match(searched.content[0].text, /^共 1 条\n批量登录 5 · /);
+    // 截的只是给模型的文字；界面的 credentials_list 还是全部
+    assert.equal((await client.callTool({ name: "credentials_list", arguments: {} })).structuredContent.logins.length, 60);
+  });
+  // 正好 50 条不出提示
+  await withClient({ database: bulk(50) }, async (client) => {
+    const lines = (await client.callTool({ name: "list_logins", arguments: {} })).content[0].text.split("\n");
+    assert.equal(lines.length, 51);
+    assert.equal(lines.at(-1).startsWith("还有"), false);
+  });
 });
 
 test("常驻 serve 下连续 20 次 list_logins 正常完成", async (t) => {
