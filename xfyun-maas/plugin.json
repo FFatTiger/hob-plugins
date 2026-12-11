@@ -1,0 +1,42 @@
+{
+  "name": "xfyun-maas",
+  "displayName": "讯飞星辰 MaaS",
+  "version": "1.0.0",
+  "description": "用讯飞星辰 MaaS 的 API Key 使用星火、GLM、DeepSeek、Kimi、Qwen 等模型，按量付费、Coding Plan 与 Token Plan 三种套餐各算一个供应商，可按键读取实际可用的模型。",
+  "homepage": "https://github.com/linjicong/opencode-xfyun-maas-auth",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "linjicong",
+      "sourceUrl": "https://github.com/linjicong/opencode-xfyun-maas-auth",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.1.1",
+      "summary": {
+        "zh": "讯飞星辰 MaaS 的按量付费、Coding Plan 与 Token Plan 三种 API Key 接入，覆盖星火、GLM、DeepSeek、Kimi、Qwen。",
+        "en": "Use iFlytek Xfyun MaaS with a pay-as-you-go, Coding Plan or Token Plan API key: Spark, GLM, DeepSeek, Kimi, Qwen and more."
+      },
+      "description": {
+        "zh": "接入讯飞星辰 MaaS（maas.xfyun.cn）。包里是三个供应商，各用各的 API Key（控制台生成的 ak-… 开头密钥）：「讯飞星辰 MaaS」按量付费，「讯飞 Coding Plan」与「讯飞 Token Plan」对应两种订阅套餐，请求分别发往三个套餐各自的接口地址。模型表来自讯飞官方文档（星火 x2/x2.5、GLM、DeepSeek、Kimi、Qwen 等），登录后插件会按这把 Key 向网关查询实际授权的模型，只保留能用的；请求经 OpenAI 兼容接口发出，插件会把 max_tokens 改写成网关要求的 max_completion_tokens，并按模型家族转换思考开关参数。Coding Plan 声明最多 4 路并发。",
+        "en": "Connect iFlytek Xfyun MaaS (maas.xfyun.cn). The package carries three providers, each with its own API key (the ak-… keys made in the console): Xfyun MaaS is pay-as-you-go, while Xfyun Coding Plan and Xfyun Token Plan are the two subscription plans, and requests go to each plan's own endpoint. The model tables come from Xfyun's docs (Spark x2/x2.5, GLM, DeepSeek, Kimi, Qwen and more); after sign-in the plugin asks the gateway which models the key may use and keeps only those. Requests use the OpenAI-compatible API, with max_tokens rewritten to the gateway's max_completion_tokens and the thinking switch translated per model family. The Coding Plan declares at most 4 concurrent requests."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与科大讯飞无关。插件向讯飞的三个接口域名（maas-api / maas-coding-api / maas-token-api.cn-huabei-1.xf-yun.com）发送模型列表与对话请求，模型与套餐按讯飞自己的规则计费；API Key 保存在 Hob 的本机凭据库。Hob 不执行插件声明的并发上限，Coding Plan 高并发时可能被网关拒绝。",
+        "en": "Unofficial community-maintained plugin, not affiliated with iFlytek. It sends model-list and chat requests to Xfyun's three endpoints (maas-api / maas-coding-api / maas-token-api.cn-huabei-1.xf-yun.com), billed by Xfyun under the plan in use; API keys are stored in Hob's local secret store. Hob does not enforce the plugin's concurrency cap, so the Coding Plan may be refused under heavy parallel use."
+      },
+      "permissions": [
+        "network",
+        "bun_runtime"
+      ],
+      "providers": [
+        {
+          "package": "opencode-xfyun-maas-auth",
+          "version": "0.1.1",
+          "integrity": "sha512-O+Pg74Kr8a0tVvbgZiBkyD65IJpXujac0ZWvbSUiO9cBfULlkF0WzsbzwN/p6gZbS5E8BwnuaVoFRoR7HStnCw=="
+        }
+      ]
+    }
+  }
+}

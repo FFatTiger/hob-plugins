@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-xfyun-maas",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "opencode-xfyun-maas-auth": "0.1.1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-xfyun-maas",
+      "dependencies": {
+        "opencode-xfyun-maas-auth": "0.1.1",
+      },
+    },
+  },
+  "packages": {
+    "opencode-xfyun-maas-auth": ["opencode-xfyun-maas-auth@0.1.1", "", {}, "sha512-O+Pg74Kr8a0tVvbgZiBkyD65IJpXujac0ZWvbSUiO9cBfULlkF0WzsbzwN/p6gZbS5E8BwnuaVoFRoR7HStnCw=="],
+  }
+}
