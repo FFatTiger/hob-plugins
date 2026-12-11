@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-codearts",
+      "dependencies": {
+        "@magpie-community/opencode-codearts-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-codearts-auth-0.3.35.tgz",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-codearts-auth": ["@magpie-community/opencode-codearts-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-codearts-auth-0.3.35.tgz", {}, "sha512-GhsLWf+JAglmPLKsGqMnX/4XKyvryHkZA5/UzaZFqtVQhzW90FHlp3cGw9CzijgzX0Clx0r25X8xu3mlr0gpAw=="],
+  }
+}

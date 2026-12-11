@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-codearts",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-codearts-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-codearts-auth-0.3.35.tgz"
+  }
+}

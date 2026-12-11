@@ -1,0 +1,44 @@
+{
+  "name": "codearts",
+  "displayName": "华为云 CodeArts / OfficeAce",
+  "version": "1.0.0",
+  "description": "用华为云账号接入 CodeArts（码道）编码套餐与 OfficeAce（AgentArts）的 GLM、DeepSeek、盘古等模型，浏览器 OAuth 或读取本机 CodeArts 客户端登录，可看积分与签到。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/codearts",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/codearts",
+      "categories": [
+        "providers"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.3.35",
+      "summary": {
+        "zh": "华为云账号登录使用 CodeArts 码道与 OfficeAce 的模型，浏览器 OAuth 或复用本机 CodeArts 客户端登录，可看积分与签到。",
+        "en": "Use Huawei Cloud CodeArts and OfficeAce models with a Huawei Cloud sign-in, by browser OAuth or the local CodeArts client's sign-in, with credits and check-in."
+      },
+      "description": {
+        "zh": "接入华为云的 CodeArts（码道，编码套餐：试用、个人与企业积分套餐）与 OfficeAce（AgentArts / MaaS）。包里是两个供应商，各用各的华为云登录：「Sign in with Huawei Cloud」打开华为云授权页，插件在本机 127.0.0.1 监听回调，用 PKCE + DPoP 向华为云 STS 换取临时 AK/SK，每个请求按华为云 SDK-HMAC-SHA256 签名；还有国际站登录。装有 CodeArts Agent（IDE）或 CodeArts Desktop 并在本机登录过时，会多出「Use the CodeArts Agent / Desktop on this machine」，直接读取它们的登录（只读），由它们自己续期。模型清单登录后从账号读取（GLM、DeepSeek、openPangu、Qwen、Kimi 等），显示每个模型的积分倍率与免费额度，每日「领取」由插件代点；对话始终以流式发送，账号最多 3 路并发，超出时排队。",
+        "en": "Connect Huawei Cloud's CodeArts (码道 coding plans: trial, personal and enterprise credit plans) and OfficeAce (AgentArts / MaaS). The package carries two providers, each with its own Huawei Cloud sign-in: \"Sign in with Huawei Cloud\" opens Huawei Cloud's consent page, the plugin listens for the callback on 127.0.0.1, exchanges the code at Huawei Cloud STS with PKCE + DPoP for temporary AK/SK credentials, and signs every request with Huawei Cloud's SDK-HMAC-SHA256; there is an international-station sign-in too. When the CodeArts Agent IDE or CodeArts Desktop is installed and signed in on the machine, \"Use the CodeArts Agent / Desktop on this machine\" appears and reads that sign-in instead (read only), renewed by those apps. The model list is read from the account after sign-in (GLM, DeepSeek, openPangu, Qwen, Kimi and more) with each model's credit rate and free allowance, and the plugin presses the daily claim for you; chats always stream, an account allows 3 concurrent requests and the rest queue."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与华为、华为云、CodeArts 无关。它调用 CodeArts 客户端使用的非公开接口并以该客户端的身份标识发送请求（包括代点每日领取），可能违反华为云服务条款并导致账号受限；这些接口可能随时变化。插件向华为云的 snap-access、opengw、STS 与 IAM 接口发送请求，其中 IAM 只用于读取账号手机号作为卡片名称；浏览器登录会在运行 Hob 的机器上短暂监听 127.0.0.1 端口。「读取本机客户端登录」会读取 CodeArts Agent 的 state.vscdb 与 CodeArts Desktop 的加密存储（复制到临时目录后读取，不改原文件）；签到记录写在 ~/.config/magpie/codearts-checkins.json。令牌与临时密钥保存在 Hob 的本机凭据库。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Huawei, Huawei Cloud or CodeArts. It calls the unpublished endpoints the CodeArts client uses and identifies as that client (including pressing the daily claim), which may violate Huawei Cloud's terms and risk restrictions on the account; those endpoints may change at any time. It sends requests to Huawei Cloud's snap-access, opengw, STS and IAM endpoints, IAM only to read the account's phone number for the card name; the browser sign-in briefly listens on a 127.0.0.1 port on the Hob host. The local-client sign-ins read the CodeArts Agent's state.vscdb and the CodeArts Desktop's encrypted store (copied to a temp folder and read, the originals untouched); the check-in ledger is written to ~/.config/magpie/codearts-checkins.json. Tokens and temporary keys are stored in Hob's local secret store."
+      },
+      "permissions": [
+        "network",
+        "local_credentials",
+        "bun_runtime"
+      ],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-codearts-auth",
+          "version": "0.3.35",
+          "integrity": "sha512-GhsLWf+JAglmPLKsGqMnX/4XKyvryHkZA5/UzaZFqtVQhzW90FHlp3cGw9CzijgzX0Clx0r25X8xu3mlr0gpAw==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-codearts-auth-0.3.35.tgz"
+        }
+      ]
+    }
+  }
+}
