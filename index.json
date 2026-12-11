@@ -991,6 +991,26 @@
         "package.json",
         "plugin.json"
       ]
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "path": "cloudflare-workers-ai",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
+    },
+    {
+      "id": "sap-aicore",
+      "path": "sap-aicore",
+      "files": [
+        "bun.lock",
+        "icon.svg",
+        "package.json",
+        "plugin.json"
+      ]
     }
   ],
   "apps": [
