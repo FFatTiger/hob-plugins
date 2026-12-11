@@ -1,0 +1,28 @@
+{
+  "name": "webflow",
+  "displayName": "Webflow",
+  "version": "1.0.0",
+  "description": "接入 Webflow 官方托管的远程 MCP 服务，让助手读站点与 CMS 结构、批量增改内容集合、调整页面与样式、发布站点。用浏览器登录 Webflow 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://developers.webflow.com/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Webflow",
+      "sourceUrl": "https://github.com/webflow/webflow-skills",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Webflow 官方远程 MCP：读站点与 CMS 结构、批量改内容、调页面与样式、发布站点，浏览器一键授权。",
+        "en": "Connect Webflow's official remote MCP server to read sites and CMS structure, bulk-edit content, adjust pages and styles and publish. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Webflow 官方远程 MCP（https://mcp.webflow.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不用自己建 API Token。\n能列站点、看 CMS 集合与字段、批量写条目、改页面元素与样式、管理资源和自定义代码，最后发布。发布和批量改集合会直接影响线上站点，执行前先确认站点、环境和集合。",
+        "en": "Runs against Webflow's official remote MCP server (https://mcp.webflow.com/mcp, Streamable HTTP). Sign in through the browser; no API token to create.\nLists sites, inspects CMS collections and fields, writes items in bulk, edits page elements and styles, manages assets and custom code, and publishes. Publishing or bulk-writing a collection changes the live site, so confirm site, environment and collection first."
+      }
+    }
+  }
+}

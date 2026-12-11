@@ -1,0 +1,28 @@
+{
+  "name": "klaviyo",
+  "displayName": "Klaviyo",
+  "version": "1.0.0",
+  "description": "接入 Klaviyo 官方托管的远程 MCP 服务，让助手查账号数据、分析活动与流程表现、创建和编辑营销邮件、管理人群与模板。用浏览器登录 Klaviyo 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Klaviyo",
+      "sourceUrl": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Klaviyo 官方远程 MCP：查活动与流程表现、创建营销邮件、管理人群和模板，浏览器一键授权，无需 API Key。",
+        "en": "Connect Klaviyo's official remote MCP server to review campaign and flow performance, build marketing emails, and manage audiences and templates. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Klaviyo 官方远程 MCP（https://mcp.klaviyo.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不用自己建私有应用换 API Key。\n能读活动、流程、人群、事件与转化数据，也能起草并创建营销邮件、套用模板、批量改配置。官方文档说这个远程服务挂了 300 多个工具，Hob 工具数超过 10 个会自动切成「搜索工具」模式，按关键词找具体工具。写操作会真的改动你账号里的活动和流程，触发发送还可能真的发信给客户——执行前先确认对象和内容。官方远程服务还支持在端点后加 ?read-only=true 只读接入、?core-tools-only=true 只装载核心工具集，需要时可以自己改 mcp.json。",
+        "en": "Runs against Klaviyo's official remote MCP server (https://mcp.klaviyo.com/mcp, Streamable HTTP). Sign in through the browser; no private app or API key to create.\nReads campaigns, flows, audiences, events and conversion data, and can draft and create marketing emails, apply templates and bulk-edit settings. Klaviyo documents 300+ tools on the remote server; Hob switches to tool search once a plugin exposes more than 10 tools, so ask for the capability by name. Writes change real campaigns and flows, and a triggered send can reach real customers — confirm the target and the content first. The remote server also accepts ?read-only=true and ?core-tools-only=true in mcp.json if you want a narrower surface."
+      }
+    }
+  }
+}

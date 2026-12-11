@@ -1,0 +1,28 @@
+{
+  "name": "readwise",
+  "displayName": "Readwise",
+  "version": "1.0.0",
+  "description": "接入 Readwise 官方托管的远程 MCP 服务，让助手检索划线笔记与 Reader 文档库、用你的阅读史回答问题、把文章收进 Reader。用浏览器登录 Readwise 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.readwise.io/tools/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Readwise",
+      "sourceUrl": "https://docs.readwise.io/tools/mcp",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Readwise 官方远程 MCP：检索划线与 Reader 文档、用阅读史回答问题、往 Reader 收文章，浏览器一键授权。",
+        "en": "Connect Readwise's official remote MCP server to search highlights and Reader documents, answer from your reading history, and save articles to Reader. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Readwise 官方远程 MCP（https://mcp2.readwise.io/mcp，Streamable HTTP），点登录在浏览器里授权即可。\n能按主题或书名翻你的划线、把多本书的观点拼在一起回答、检索 Reader 里存过的文章，也能往 Reader 加文档、改归档和标签。改动会同步到你自己的 Readwise 账号，批量归档前先确认范围。",
+        "en": "Runs against Readwise's official remote MCP server (https://mcp2.readwise.io/mcp, Streamable HTTP). Sign in through the browser.\nSearches your highlights by topic or book, answers questions by combining several sources, searches documents saved in Reader, and can add documents to Reader or change their archive state and tags. Changes land in your own Readwise account, so confirm the scope before bulk archiving."
+      }
+    }
+  }
+}

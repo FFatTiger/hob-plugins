@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spline">
+  <defs>
+    <linearGradient id="spline" x1="18" y1="12" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC23D"/>
+      <stop offset="0.2" stop-color="#FF3FA4"/>
+      <stop offset="0.38" stop-color="#3BE3C4"/>
+      <stop offset="0.58" stop-color="#3B6BFF"/>
+      <stop offset="0.82" stop-color="#3B6BFF"/>
+      <stop offset="1" stop-color="#FF2FD0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="18" fill="url(#spline)"/>
+</svg>

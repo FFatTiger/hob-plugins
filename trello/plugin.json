@@ -1,0 +1,28 @@
+{
+  "name": "trello",
+  "displayName": "Trello",
+  "version": "1.0.0",
+  "description": "接入 Atlassian 官方托管的 Trello 远程 MCP 服务，让助手查看看板、列表和卡片、新建卡片、移动卡片、补 checklist 与评论。用浏览器登录 Atlassian 账号完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://github.com/atlassian/trello-mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Atlassian",
+      "sourceUrl": "https://github.com/atlassian/trello-mcp-server",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Trello 官方远程 MCP：查看看板、列表与卡片，建卡、移卡、加 checklist 和评论，浏览器登录授权。",
+        "en": "Connect the official Trello remote MCP server to read boards, lists and cards, create and move cards, and add checklists and comments. Browser sign-in with Atlassian."
+      },
+      "description": {
+        "zh": "走 Atlassian 官方托管的 Trello 远程 MCP（https://mcp.trello.com/v1，Streamable HTTP），登录走 Atlassian 统一授权，点登录在浏览器里选账号即可。\n能按人、按标签、按截止日期筛卡片，整理过期的任务，批量建卡或把卡片挪进另一个列表，也能在卡片下留评论。移动、归档和改状态会直接改团队共用的看板，批量操作前先确认是哪块板、哪个列表。",
+        "en": "Runs against the official Trello remote MCP server hosted by Atlassian (https://mcp.trello.com/v1, Streamable HTTP); sign-in goes through the Atlassian identity flow in the browser.\nFilters cards by member, label or due date, surfaces overdue work, creates cards in bulk or moves them between lists, and comments on cards. Moves, archives and status changes hit a board your team shares, so confirm the board and list before bulk edits."
+      }
+    }
+  }
+}

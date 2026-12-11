@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "runway": {
+      "url": "https://mcp.runwayml.com/mcp",
+      "oauth": {},
+      "timeout": 90
+    }
+  }
+}

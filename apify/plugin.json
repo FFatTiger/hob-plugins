@@ -1,0 +1,29 @@
+{
+  "name": "apify",
+  "displayName": "Apify",
+  "version": "1.0.0",
+  "description": "接入 Apify 官方托管的远程 MCP 服务，让助手在平台上找 Actor、跑爬虫与自动化、取回数据集结果。用浏览器登录 Apify 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://docs.apify.com/platform/integrations/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Apify",
+      "sourceUrl": "https://github.com/apify/apify-cursor-plugin",
+      "categories": [
+        "search",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Apify 官方远程 MCP：找并运行平台上的 Actor、抓取数据、读数据集结果，浏览器一键授权，无需 Token。",
+        "en": "Connect Apify's official remote MCP server to find and run Actors, scrape data and read dataset results. Browser sign-in with OAuth, no API token."
+      },
+      "description": {
+        "zh": "走 Apify 官方远程 MCP（https://mcp.apify.com，Streamable HTTP），点登录在浏览器里授权即可，不用自己复制 API Token。\n能在 Actor 商店里按用途找现成的爬虫（社媒、地图、电商、招聘等）、用参数跑起来、等它跑完再从数据集里取结果，也能查历史运行和用量。授权范围含 full_api_access，等于以你的账号身份调用平台；跑付费 Actor 会消耗 Apify 额度和第三方 Actor 的付费额度，跑之前先确认为哪个 Actor、多少条数据。抓取公开数据也要自己确认符合目标站点的条款。",
+        "en": "Runs against Apify's official remote MCP server (https://mcp.apify.com, Streamable HTTP). Sign in through the browser; no API token to copy around.\nFinds ready-made scrapers in the Actor store by purpose (social, maps, e-commerce, jobs), runs them with parameters, waits for completion, and reads results from the dataset, along with past runs and usage. The granted scope includes full_api_access, so calls act as your own account; running paid Actors burns Apify credits and the Actor author's paid usage, so confirm which Actor and how many results first. Scraping public data is still your call on whether it fits the target site's terms."
+      }
+    }
+  }
+}

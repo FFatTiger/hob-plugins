@@ -1,0 +1,28 @@
+{
+  "name": "sanity",
+  "displayName": "Sanity",
+  "version": "1.0.0",
+  "description": "接入 Sanity 官方托管的远程 MCP 服务，让助手用 GROQ 查项目数据、读写文档、看 schema、处理资源与部署。用浏览器登录 Sanity 完成授权（OAuth 动态注册客户端），不需要 API Token。",
+  "homepage": "https://github.com/sanity-io/agent-toolkit",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Sanity",
+      "sourceUrl": "https://github.com/sanity-io/agent-toolkit",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Sanity 官方远程 MCP：用 GROQ 查数据、读写文档、查看 schema、管理资源，浏览器一键授权，无需 Token。",
+        "en": "Connect Sanity's official remote MCP server to query datasets with GROQ, read and write documents, inspect schemas and manage assets. Browser sign-in with OAuth."
+      },
+      "description": {
+        "zh": "走 Sanity 官方远程 MCP（https://mcp.sanity.io/mcp，Streamable HTTP），点登录在浏览器里授权即可，不用发 API Token。\n能给项目列表、按 GROQ 查数据集、看和改 schema、读写文档、管理资源文件与 URL。写入会直接改数据集里的内容，发布后就是线上内容；批量改文档前先确认项目、数据集和文档 ID。",
+        "en": "Runs against Sanity's official remote MCP server (https://mcp.sanity.io/mcp, Streamable HTTP). Sign in through the browser; no API token to hand out.\nLists projects, queries datasets with GROQ, inspects and edits schemas, reads and writes documents, and manages assets and asset URLs. Writes change the dataset itself, which is what the production site reads; confirm project, dataset and document IDs before bulk edits."
+      }
+    }
+  }
+}

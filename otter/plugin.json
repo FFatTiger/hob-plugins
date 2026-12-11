@@ -1,0 +1,28 @@
+{
+  "name": "otter",
+  "displayName": "Otter.ai",
+  "version": "1.0.0",
+  "description": "接入 Otter.ai 官方托管的远程 MCP 服务，让助手检索会议记录与转写内容、按主题找历史会议、整理纪要与待办。用浏览器登录 Otter 账号完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Otter.ai",
+      "sourceUrl": "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Otter.ai 官方远程 MCP：检索会议转写、找历史会议、整理纪要，浏览器一键授权，无需 API Key。",
+        "en": "Connect Otter.ai's official remote MCP server to search meeting transcripts, find past conversations and pull together notes. Browser sign-in with OAuth, no API key."
+      },
+      "description": {
+        "zh": "走 Otter.ai 官方远程 MCP（https://mcp.otter.ai/mcp，Streamable HTTP），点登录在浏览器里授权自己的 Otter 账号。\n适合按关键词或时间找某场会的转写、摘出决定和待办、把多场会议的内容并起来看。服务端公告的授权范围只有 profile:read 和 conversations:read，也就是只读，暂时改不了会议内容。转写里常带客户名、报价这类敏感内容，问的时候注意范围。",
+        "en": "Runs against Otter.ai's official remote MCP server (https://mcp.otter.ai/mcp, Streamable HTTP). Sign in with your own Otter account through the browser.\nUseful for finding a meeting transcript by keyword or date, pulling out decisions and action items, and reading several meetings together. The published scopes are profile:read and conversations:read, so access is read-only and cannot change meeting content. Transcripts often carry customer names and pricing, so keep queries narrow."
+      }
+    }
+  }
+}

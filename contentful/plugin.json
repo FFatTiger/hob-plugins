@@ -1,0 +1,28 @@
+{
+  "name": "contentful",
+  "displayName": "Contentful",
+  "version": "1.0.0",
+  "description": "接入 Contentful 官方托管的远程 MCP 服务，让助手查内容模型、检索条目、上传和发布资源、批量改内容。用浏览器登录 Contentful 完成授权（OAuth 动态注册客户端），不需要管理令牌。",
+  "homepage": "https://www.contentful.com/developers/docs/tools/mcp-server/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Contentful",
+      "sourceUrl": "https://www.contentful.com/developers/docs/tools/mcp-server/",
+      "categories": [
+        "design"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Contentful 官方远程 MCP：查内容模型、检索与增改条目、上传发布资源，浏览器一键授权，无需管理令牌。",
+        "en": "Connect Contentful's official remote MCP server to read content models, search and edit entries and publish assets. Browser sign-in with OAuth, no management token."
+      },
+      "description": {
+        "zh": "走 Contentful 官方远程 MCP（https://mcp.contentful.com/mcp，Streamable HTTP），点登录在浏览器里授权，不用自己建 Management API 令牌。\n官方给的工具覆盖三类：条目（搜索、语义搜索、读、建、改、发布/取消发布、归档、删、取版本快照、解析引用）、内容模型（列和读、建和改、发布、删字段等字段级改动）、资源（上传、查、更新、发布、归档）。\n两个前提要知道：一是空间/环境里得先装好 Contentful MCP app 并按环境配好可用的工具类别和「只读/读写」，没配的工具调不动；二是登录后要选这次会话能访问哪些空间和环境，范围由你的账号权限和这份配置共同决定。EU 组织要把端点换成 https://mcp.eu.contentful.com/mcp，别用全球端点。发布条目和改模型会直接改线上内容，执行前确认空间、环境和条目 ID。",
+        "en": "Runs against Contentful's official remote MCP server (https://mcp.contentful.com/mcp, Streamable HTTP). Sign in through the browser; no Management API token to mint.\nThe published tools cover three groups: entries (search, semantic search, get, create, update, publish/unpublish, archive, delete, version snapshots, reference resolution), content types (list, get, create, update, publish/unpublish, delete, field-level changes) and assets (upload, list, get, update, publish, archive).\nTwo preconditions matter. The Contentful MCP app must be installed in a space/environment and configured with the allowed tool categories and read-only vs read/write, otherwise those tools are rejected. After sign-in you also pick which spaces and environments this session may use, so the surface is the intersection of your own permissions and that configuration. EU organisations must switch the endpoint to https://mcp.eu.contentful.com/mcp. Publishing entries or changing a model changes live content, so confirm space, environment and entry ID first."
+      }
+    }
+  }
+}

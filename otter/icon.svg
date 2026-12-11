@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Otter.ai">
+  <rect width="64" height="64" rx="16" fill="#007AFF"/>
+  <g transform="translate(14 14) scale(1.5)"><circle cx="4.725" cy="11.925" r="3.525" fill="none" stroke-width="2.550" stroke="#ffffff"/><rect x="10.500" y="7.200" width="2.700" height="9.600" rx="1.350" fill="#ffffff"/><rect x="14.100" y="7.200" width="2.700" height="9.600" rx="1.350" fill="#ffffff"/><rect x="17.700" y="10.200" width="2.700" height="3.600" rx="1.350" fill="#ffffff"/><rect x="21.300" y="9.000" width="2.700" height="6.000" rx="1.350" fill="#ffffff"/></g>
+</svg>

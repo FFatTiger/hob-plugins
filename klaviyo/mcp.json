@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "klaviyo": {
+      "url": "https://mcp.klaviyo.com/mcp",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}
