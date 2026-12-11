@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-comate",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-comate-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.4.tgz"
+  }
+}
