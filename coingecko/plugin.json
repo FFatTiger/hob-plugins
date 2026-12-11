@@ -1,0 +1,29 @@
+{
+  "name": "coingecko",
+  "displayName": "CoinGecko",
+  "version": "1.0.0",
+  "description": "接入 CoinGecko 官方托管的远程 MCP 服务，查加密资产实时与历史行情、市值和历史数据：助手先查 CoinGecko 的 SDK 文档，再在 CoinGecko 服务器上执行 TypeScript 调用取数。公共端点免登录、免密钥。",
+  "homepage": "https://docs.coingecko.com/docs/mcp-server",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "CoinGecko",
+      "sourceUrl": "https://github.com/coingecko/coingecko-typescript",
+      "categories": [
+        "finance",
+        "data"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 CoinGecko 官方远程 MCP：加密资产行情、市值与历史数据，免登录免密钥，公共端点限流。",
+        "en": "Connect CoinGecko's official remote MCP server for crypto quotes, market caps and history. No login, no key; the public endpoint is rate limited."
+      },
+      "description": {
+        "zh": "走 CoinGecko 官方远程 MCP（https://mcp.api.coingecko.com/mcp，Streamable HTTP），公共端点，不需要登录也不需要 API Key。\n可以查币种行情、市值、历史数据这类基础信息。它有两个工具：一个是查 SDK 文档，另一个 `execute` 会把你（助手）写的 TypeScript 代码送到 CoinGecko 服务器上，用一个已经鉴权好的 SDK 客户端跑起来——**代码是在对方服务器执行的**，不是在这台机器上，写进去的内容也就发出去了。\n公共端点对所有匿名用户共用一套速率限制，高频调用会被限流；数据是 CoinGecko 的行情，不构成投资建议。",
+        "en": "Runs against CoinGecko's official remote MCP server (https://mcp.api.coingecko.com/mcp, Streamable HTTP). It is a public endpoint: no sign-in and no key.\nYou get coin quotes, market caps and historical series. It exposes two tools: one searches the SDK docs, and `execute` ships the TypeScript the assistant writes to CoinGecko's servers and runs it against a pre-authenticated SDK client — **the code runs on their side**, not on this machine, so anything in it leaves home.\nThe public endpoint shares one rate limit across all anonymous callers, so bursts get throttled. The numbers are market data, not investment advice."
+      }
+    }
+  }
+}

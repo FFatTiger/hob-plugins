@@ -1,0 +1,28 @@
+{
+  "name": "ramp",
+  "displayName": "Ramp",
+  "version": "1.0.0",
+  "description": "接入 Ramp 官方托管的远程 MCP 服务，让助手查公司卡、交易、报销、账单、预算与审批，并在授权作用域内写报销、账单、审批等记录。用浏览器登录 Ramp 完成授权（OAuth 动态注册客户端），不需要 API Key。",
+  "homepage": "https://docs.ramp.com",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Ramp",
+      "sourceUrl": "https://github.com/ramp-public/cursor-plugin",
+      "categories": [
+        "finance"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Ramp 官方远程 MCP：查公司卡、交易、报销、账单、预算与审批，发起报销和账单操作。浏览器授权，涉及企业资金。",
+        "en": "Connect Ramp's official remote MCP server: cards, transactions, reimbursements, bills, budgets and approvals, plus creating reimbursement and bill actions. OAuth sign-in; company funds."
+      },
+      "description": {
+        "zh": "走 Ramp 官方远程 MCP（https://mcp.ramp.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要 API Key。\n**这是公司卡与支出管理接口**：除了查卡、交易、报销单、账单、预算和审批流，它还有一批写作用域（报销、账单、审批、卡片、资金、供应商、采购单、行程），能改动真实的公司支出。授权时 Ramp 按账号下发读写作用域，本插件不额外收窄。\n审批、付款和账单这类动作会推到财务流程里并通知同事，多数不可撤销。涉及金额、收款方和审批链的调用，先让助手把内容列出来给你确认；不确定就先在 Ramp 的测试环境里跑。",
+        "en": "Runs against Ramp's official remote MCP server (https://mcp.ramp.com/mcp, Streamable HTTP). Sign in through the browser; no API key.\n**This is company-card and spend management.** Beyond reading cards, transactions, reimbursements, bills, budgets and approvals, it carries write scopes for reimbursements, bills, approvals, cards, funds, vendors, purchase orders and trips, so it can change real company spend. Ramp issues the read and write scopes for your account and this plugin does not narrow them.\nApprovals, payments and bills push into finance workflows and notify colleagues, and most of it cannot be undone from here. Have the assistant list the exact change before anything touching amounts, payees or approval chains, and rehearse in Ramp's test environment first."
+      }
+    }
+  }
+}

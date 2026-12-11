@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "airwallex": {
+      "url": "https://mcp.sandbox.airwallex.com/developer",
+      "oauth": {},
+      "timeout": 45
+    }
+  }
+}

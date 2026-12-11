@@ -1,0 +1,29 @@
+{
+  "name": "wolfram",
+  "displayName": "Wolfram Alpha",
+  "version": "1.0.0",
+  "description": "接入 Wolfram 官方托管的 agenttools MCP 服务：自然语言问 Wolfram Alpha、跑 Wolfram Language 求值、检索 Wolfram 知识。公共端点免登录、免密钥，按 Wolfram 的限流使用。",
+  "homepage": "https://agenttools.wolfram.com/",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Wolfram Research",
+      "sourceUrl": "https://www.wolfram.com/artificial-intelligence/",
+      "categories": [
+        "data",
+        "other"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Wolfram 官方 agenttools MCP：算式、单位、物理常数、方程与数据求解，免登录免密钥，公共端点限流。",
+        "en": "Connect Wolfram's official agenttools MCP server for math, units, physical constants, equations and data. No login or key; a rate-limited public endpoint."
+      },
+      "description": {
+        "zh": "走 Wolfram 官方托管的 agenttools MCP（https://agenttools.wolfram.com/mcp，Streamable HTTP），公共端点，不需要登录也不需要密钥，装好就能用。\n三个工具分别是 Wolfram Alpha（自然语言问答）、Wolfram Language 求值（精确计算、符号求解、单位换算）和 Wolfram 上下文检索。适合让助手算准、查准物理常数和公式，而不是凭印象给数字。\n公共调用共用 Wolfram 的限流，复杂查询会慢一些甚至被排队拒绝；你问的每个问题都会发到 Wolfram 服务器，涉密数据不要往里贴。",
+        "en": "Runs against Wolfram's hosted agenttools MCP server (https://agenttools.wolfram.com/mcp, Streamable HTTP). It is public: no sign-in and no key, so it works as soon as it is installed.\nThree tools: Wolfram Alpha for natural-language questions, Wolfram Language evaluation for exact arithmetic, symbolic solving and unit conversion, and Wolfram context retrieval. It keeps an assistant from inventing constants and formulas.\nPublic traffic shares Wolfram's rate limits, so heavy queries queue or get refused, and every question leaves for Wolfram's servers — keep confidential material out of it."
+      }
+    }
+  }
+}

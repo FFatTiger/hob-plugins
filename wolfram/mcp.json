@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wolfram": {
+      "url": "https://agenttools.wolfram.com/mcp",
+      "timeout": 60
+    }
+  }
+}

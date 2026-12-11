@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "make": {
+      "url": "https://mcp.make.com/v2",
+      "oauth": {},
+      "timeout": 60
+    }
+  }
+}

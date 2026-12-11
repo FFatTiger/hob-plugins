@@ -1,0 +1,28 @@
+{
+  "name": "square",
+  "displayName": "Square",
+  "version": "1.0.0",
+  "description": "接入 Square 官方托管的远程 MCP 服务，让助手查商品目录、库存、订单、支付与商户信息，按授权还能改商品目录。用浏览器登录 Square 完成授权（OAuth 动态注册客户端），不需要 Access Token。",
+  "homepage": "https://developer.squareup.com/docs/mcp",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Square",
+      "sourceUrl": "https://github.com/square/square-mcp-server",
+      "categories": [
+        "finance"
+      ],
+      "permissions": [
+        "network"
+      ],
+      "summary": {
+        "zh": "接入 Square 官方远程 MCP：查商品目录、库存、订单、支付与商户信息，改目录和上下架。浏览器授权，涉及真实商户数据。",
+        "en": "Connect Square's official remote MCP server: catalog, inventory, orders, payments and merchant data, plus catalog edits. OAuth sign-in; real merchant account data."
+      },
+      "description": {
+        "zh": "走 Square 官方远程 MCP（https://mcp.squareup.com/mcp，Streamable HTTP），点登录在浏览器里授权即可，不需要 Access Token。\n**这是真实商户的经营数据**：商品与目录、库存、订单、支付记录和商户设置都能读，部分目录类操作还能写，改动会直接影响 POS 上卖什么、库存对不上就对不上。\n授权按你登录的 Square 账号下发，能做什么取决于账号权限；如果用的是生产账号，改价、上下架、退款这类操作会动到真实生意。先在沙箱账号上跑通常规流程，生产上的写操作逐个确认。",
+        "en": "Runs against Square's official remote MCP server (https://mcp.squareup.com/mcp, Streamable HTTP). Sign in through the browser; no access token.\n**This is a real merchant's books.** Catalog and items, inventory, orders, payments and merchant settings are readable, and some catalog operations are writable, which changes what your POS sells.\nAccess follows the Square account you sign in with. On a production account, price changes, item visibility and refunds affect the actual business; rehearse in a sandbox account and confirm production writes one by one."
+      }
+    }
+  }
+}

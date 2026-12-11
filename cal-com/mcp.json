@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cal-com": {
+      "url": "https://mcp.cal.com/mcp",
+      "oauth": {},
+      "timeout": 45
+    }
+  }
+}

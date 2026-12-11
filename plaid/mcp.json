@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "plaid": {
+      "url": "https://mcp.plaid.com/mcp",
+      "oauth": {},
+      "timeout": 45
+    }
+  }
+}
