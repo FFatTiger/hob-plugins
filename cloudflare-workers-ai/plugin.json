@@ -1,0 +1,38 @@
+{
+  "name": "cloudflare-workers-ai",
+  "displayName": "Cloudflare Workers AI",
+  "version": "1.0.0",
+  "description": "用 Cloudflare API Token 调用 Workers AI 的模型，模型目录来自 models.dev，可看每日免费 Neurons 额度。",
+  "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/cloudflare-workers-ai",
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "magpie-community",
+      "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/cloudflare-workers-ai",
+      "categories": ["providers"],
+      "unofficial": true,
+      "reviewedVersion": "0.0.8",
+      "summary": {
+        "zh": "用 Cloudflare API Token 调用 Workers AI 的模型，目录来自 models.dev，可看每日免费 Neurons 额度。",
+        "en": "Call Workers AI models with a Cloudflare API token; the catalog comes from models.dev and the daily free Neurons allowance is shown."
+      },
+      "description": {
+        "zh": "接入 Cloudflare Workers AI 的 OpenAI 兼容接口，用的是 Cloudflare 官方 API，不需要浏览器登录。登录时填写两样东西：带 Workers AI:Edit 权限的 Cloudflare API Token，以及 32 位十六进制的 Account ID。模型目录来自公开的 models.dev，其中部分模型标注「Paid」，需要 Workers 付费套餐或 AI Gateway 额度才能调用。账号卡片显示当日 Neurons 用量与每日 10,000 的免费额度，要看到准确用量需给 Token 加上 Account Analytics:Read 权限。",
+        "en": "Connect Cloudflare Workers AI's OpenAI-compatible endpoint through Cloudflare's official API, with no browser sign-in. Sign-in asks for two things: a Cloudflare API token with the Workers AI:Edit permission, and the 32-character hex Account ID. The model catalog comes from the public models.dev; the models marked \"Paid\" need the Workers Paid plan or AI Gateway credits. The account card shows today's Neurons usage against the free 10,000 a day; an exact reading needs the Account Analytics:Read permission on the token."
+      },
+      "risk": {
+        "zh": "非官方社区维护插件，与 Cloudflare 无关。它调用的是 Cloudflare 官方 API：Free 套餐每天 10,000 Neurons 免费，超出部分以及标注「Paid」的模型需要 Workers 付费套餐并按 Cloudflare 的价格计费。API Token 与 Account ID 保存在 Hob 的本机凭据库。模型清单依赖第三方公开目录 models.dev，可能滞后于 Cloudflare 的实际目录；Hob 不执行插件声明的并发上限，高并发下可能触发 Cloudflare 的 429。本插件采用带多字段提问框的 API 登录（Token 与 Account ID 分开填写），需搭配 2026-12-11 之后的新版 Hob（含 api + prompts 登录界面支持，commit 0adbaac0 及以后）才能在界面完成登录；更早的版本只有一个 API Key 输入框，登录会提示「API Token required」。",
+        "en": "Unofficial community-maintained plugin, not affiliated with Cloudflare. It calls Cloudflare's official API: the Free plan includes 10,000 Neurons a day, and usage beyond that, plus the models marked \"Paid\", needs the Workers Paid plan and is billed by Cloudflare. The API token and Account ID are stored in Hob's local secret store. The model list depends on the third-party models.dev catalog and may lag Cloudflare's real catalog; Hob does not enforce the concurrency limit the plugin declares, so heavy parallel use can hit Cloudflare's 429. Sign-in is an API sign-in with a multi-field prompt (token and Account ID entered separately), so it needs a Hob release newer than 2026-12-11 with api + prompts sign-in screen support (commit 0adbaac0 or later) to complete sign-in in the interface; older versions show a single API key box and sign-in fails with \"API Token required\"."
+      },
+      "permissions": ["network", "bun_runtime"],
+      "providers": [
+        {
+          "package": "@magpie-community/opencode-cloudflare-workers-ai-auth",
+          "version": "0.0.8",
+          "integrity": "sha512-cLH7aKuxifpdLCnW1LkT5ewJBG10yBoQi9/zp4v3KWdGprZWypNESdJvUCfQVH6hN0k2KMNf6ExNLom7KbhBnQ==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-cloudflare-workers-ai-auth-0.0.8.tgz"
+        }
+      ]
+    }
+  }
+}

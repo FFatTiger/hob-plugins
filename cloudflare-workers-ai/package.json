@@ -1,0 +1,8 @@
+{
+  "name": "hob-plugin-cloudflare-workers-ai",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@magpie-community/opencode-cloudflare-workers-ai-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-cloudflare-workers-ai-auth-0.0.8.tgz"
+  }
+}

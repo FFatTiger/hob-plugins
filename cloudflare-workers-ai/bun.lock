@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "hob-plugin-cloudflare-workers-ai",
+      "dependencies": {
+        "@magpie-community/opencode-cloudflare-workers-ai-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-cloudflare-workers-ai-auth-0.0.8.tgz",
+      },
+    },
+  },
+  "packages": {
+    "@magpie-community/opencode-cloudflare-workers-ai-auth": ["@magpie-community/opencode-cloudflare-workers-ai-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-cloudflare-workers-ai-auth-0.0.8.tgz", {}, "sha512-cLH7aKuxifpdLCnW1LkT5ewJBG10yBoQi9/zp4v3KWdGprZWypNESdJvUCfQVH6hN0k2KMNf6ExNLom7KbhBnQ=="],
+  }
+}
