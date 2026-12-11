@@ -1,15 +1,17 @@
 // qweather 启动器的离线单测：不联网、不执行真的上游包，只验证 argv、环境隔离和失败路径。
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { chmodSync, readFileSync } from "node:fs";
+import { generateKeyPairSync } from "node:crypto";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildChildEnv, buildSpawnSpec, readConfig } from "../launcher.mjs";
+import { PRIVATE_KEY_FILENAME, buildChildEnv, buildSpawnSpec, readConfig, writePrivateKey } from "../launcher.mjs";
 
 const LAUNCHER = fileURLToPath(new URL("../launcher.mjs", import.meta.url));
+const EPHEMERAL_ED25519_PEM = generateKeyPairSync("ed25519").privateKey.export({ type: "pkcs8", format: "pem" }).toString();
 
 // 用户正常填写的配置，相当于 mcp.json 展开后的 HOB_* 环境变量。
 const VALID = {
@@ -160,17 +162,128 @@ process.stderr.write("READY\\n");
   assert.equal(result.code, 3);
 });
 
-test("JWT 三项必须齐全，齐全时优先用 JWT", () => {
+test("JWT 三项必须齐全，齐全时优先用 JWT（兼容宿主机绝对路径）", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "qweather-host-key-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const keyFile = join(dir, "ed25519.pem");
+  writeFileSync(keyFile, EPHEMERAL_ED25519_PEM, { mode: 0o600 });
+
   assert.throws(() => readConfig({ HOB_QWEATHER_PROJECT_ID: "p", HOB_QWEATHER_KEY_ID: "k" }), /三项一起填/);
-  const jwt = readConfig({
+  assert.throws(() => readConfig({
     HOB_QWEATHER_PROJECT_ID: "P123",
     HOB_QWEATHER_KEY_ID: "K123",
-    HOB_QWEATHER_PRIVATE_KEY_PATH: "/home/probe/ed25519.pem",
+    HOB_QWEATHER_PRIVATE_KEY_PATH: "relative/ed25519.pem",
+  }), /绝对路径/);
+  assert.throws(() => readConfig({
+    HOB_QWEATHER_PROJECT_ID: "P123",
+    HOB_QWEATHER_KEY_ID: "K123",
+    HOB_QWEATHER_PRIVATE_KEY_PATH: join(dir, "missing.pem"),
+  }), /找不到/);
+
+  const jwt = readConfig({
+    HOB_QWEATHER_API_KEY: "placeholder-ignored-in-jwt-mode",
+    HOB_QWEATHER_PROJECT_ID: "P123",
+    HOB_QWEATHER_KEY_ID: "K123",
+    HOB_QWEATHER_PRIVATE_KEY_PATH: keyFile,
   });
   const env = buildChildEnv(jwt, { PATH: HOST.PATH });
   assert.equal(env.QWEATHER_PROJECT_ID, "P123");
-  assert.equal(env.QWEATHER_PRIVATE_KEY_PATH, "/home/probe/ed25519.pem");
+  assert.equal(env.QWEATHER_KEY_ID, "K123");
+  assert.equal(env.QWEATHER_PRIVATE_KEY_PATH, keyFile);
   assert.equal(Object.hasOwn(env, "QWEATHER_API_KEY"), false, "JWT 模式下不该再带 API Key");
+});
+
+test("上传多行 Ed25519 PEM 正文：0700 目录 + 0600 落盘、路径进环境变量、正文不进 argv", (t) => {
+  const parent = mkdtempSync(join(tmpdir(), "qweather-pem-upload-"));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  const dataRoot = join(parent, "plugin-data");
+  const pemCrlf = EPHEMERAL_ED25519_PEM.replace(/\n/g, "\r\n");
+
+  const spec = buildSpawnSpec({
+    HOB_QWEATHER_DATA: dataRoot,
+    HOB_QWEATHER_PROJECT_ID: "P999",
+    HOB_QWEATHER_KEY_ID: "K999",
+    HOB_QWEATHER_PRIVATE_KEY_PATH: pemCrlf,
+    HOB_QWEATHER_DEVELOPER_ID: "DEV9",
+    PATH: HOST.PATH,
+    AWS_SECRET_ACCESS_KEY: "host-aws",
+  }, "linux");
+
+  const expectedFile = join(dataRoot, PRIVATE_KEY_FILENAME);
+  assert.equal(spec.env.QWEATHER_PROJECT_ID, "P999");
+  assert.equal(spec.env.QWEATHER_KEY_ID, "K999");
+  assert.equal(spec.env.QWEATHER_DEVELOPER_ID, "DEV9");
+  assert.equal(spec.env.QWEATHER_PRIVATE_KEY_PATH, expectedFile);
+  assert.equal(Object.hasOwn(spec.env, "QWEATHER_API_KEY"), false);
+  assert.equal(Object.hasOwn(spec.env, "AWS_SECRET_ACCESS_KEY"), false);
+  for (const key of Object.keys(spec.env)) assert.ok(!key.startsWith("HOB_"), key + " 不应泄露给子进程");
+
+  assert.equal(statSync(dataRoot).mode & 0o777, 0o700, "数据目录应为 0700");
+  assert.equal(statSync(expectedFile).mode & 0o777, 0o600, "私钥文件应为 0600");
+  assert.equal(readFileSync(expectedFile, "utf8"), EPHEMERAL_ED25519_PEM.trim() + "\n");
+
+  const joinedArgs = spec.args.join(" ");
+  const pemBodyLine = EPHEMERAL_ED25519_PEM.trim().split("\n")[1];
+  assert.ok(!joinedArgs.includes(pemBodyLine), "私钥正文绝不能进入 argv");
+  assert.ok(!Object.values(spec.env).some((v) => String(v).includes(pemBodyLine)), "私钥正文绝不能进入子进程 env");
+});
+
+test("上传无效 PEM、空字符或缺少数据目录时拒绝，且报错不回显私钥内容", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "qweather-bad-pem-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const sentinel = "SUPERSECRETBYTES1234567890";
+  const publicPem = generateKeyPairSync("ed25519").publicKey.export({ type: "spki", format: "pem" }).toString();
+
+  for (const bad of [
+    "line1\n" + sentinel,
+    "-----BEGIN " + "PRIVATE KEY-----\nnot*valid*base64!\n-----END " + "PRIVATE KEY-----",
+    "-----BEGIN " + "PRIVATE KEY-----\n" + sentinel,
+    publicPem,
+    EPHEMERAL_ED25519_PEM + "\0" + sentinel,
+  ]) {
+    assert.throws(
+      () => readConfig({
+        HOB_QWEATHER_DATA: dir,
+        HOB_QWEATHER_PROJECT_ID: "P1",
+        HOB_QWEATHER_KEY_ID: "K1",
+        HOB_QWEATHER_PRIVATE_KEY_PATH: bad,
+      }),
+      (err) => {
+        assert.equal(err.name, "ConfigError");
+        assert.ok(!err.message.includes(sentinel), "报错绝不能回显私钥原文：" + err.message);
+        return true;
+      },
+    );
+  }
+
+  assert.throws(
+    () => readConfig({
+      HOB_QWEATHER_PROJECT_ID: "P1",
+      HOB_QWEATHER_KEY_ID: "K1",
+      HOB_QWEATHER_PRIVATE_KEY_PATH: EPHEMERAL_ED25519_PEM,
+    }),
+    /HOB_QWEATHER_DATA/,
+  );
+});
+
+test("写入私钥前拒绝符号链接（数据目录与目标文件）", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "qweather-symlink-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const realDir = join(dir, "real");
+  const linkDir = join(dir, "link-dir");
+  const victim = join(dir, "victim.txt");
+  writeFileSync(victim, "untouched");
+  symlinkSync(realDir, linkDir);
+
+  assert.throws(() => writePrivateKey(linkDir, EPHEMERAL_ED25519_PEM), /符号链接/);
+
+  const dataRoot = join(dir, "data");
+  writePrivateKey(dataRoot, EPHEMERAL_ED25519_PEM);
+  rmSync(join(dataRoot, PRIVATE_KEY_FILENAME));
+  symlinkSync(victim, join(dataRoot, PRIVATE_KEY_FILENAME));
+
+  assert.throws(() => writePrivateKey(dataRoot, EPHEMERAL_ED25519_PEM), /符号链接/);
+  assert.equal(readFileSync(victim, "utf8"), "untouched");
 });
 
 test("API_BASE 只接受 http(s) 网址", () => {
@@ -181,25 +294,8 @@ test("API_BASE 只接受 http(s) 网址", () => {
 // 端到端接线：直接读插件目录里真实的 plugin.json 和 mcp.json，把 mcp.json 的 env 模板换成测试值后
 // 交给 buildSpawnSpec。mcp.json 的键名和 launcher.mjs 读的键名一旦对不上，这条断言就会失败。
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const DATA_DIR = join(tmpdir(), "qweather-wiring-data");
 
-// mcp.json 里引用的每个 userConfig 项各给一个测试值。
-const SAMPLE = {
-  API_KEY: "qw-test-key",
-  API_BASE: "https://devapi.qweather.com",
-  PROJECT_ID: "",
-  KEY_ID: "",
-  PRIVATE_KEY_PATH: "",
-  DEVELOPER_ID: "",
-};
-
-// 接线正确时，这些配置应该以这些名字和值进入子进程环境。
-const EXPECTED = {
-  QWEATHER_API_KEY: "qw-test-key",
-  QWEATHER_API_BASE: "https://devapi.qweather.com",
-};
-
-test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映射进子进程环境", () => {
+function wireRealManifest(sample, dataDir) {
   const plugin = JSON.parse(readFileSync(join(ROOT, "plugin.json"), "utf8"));
   const mcp = JSON.parse(readFileSync(join(ROOT, "mcp.json"), "utf8"));
   const server = mcp.mcpServers[plugin.name];
@@ -214,35 +310,70 @@ test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映�
     const key = whole[1];
     let value;
     if (key === "hob.plugin_root") value = ROOT;
-    else if (key === "hob.plugin_data") value = DATA_DIR;
+    else if (key === "hob.plugin_data") value = dataDir;
     else {
       const userConfig = /^user_config\.([A-Za-z0-9_]+)$/.exec(key);
       assert.ok(userConfig, name + " 里的模板值不认识：" + template);
       const configKey = userConfig[1];
       assert.ok(Object.hasOwn(plugin.userConfig ?? {}, configKey), "mcp.json 引用了 userConfig 里没有的 " + configKey);
-      assert.ok(Object.hasOwn(SAMPLE, configKey), "接线测试缺 " + configKey + " 的样例值");
-      value = String(SAMPLE[configKey]);
+      assert.ok(Object.hasOwn(sample, configKey), "接线测试缺 " + configKey + " 的样例值");
+      value = String(sample[configKey]);
     }
     assert.ok(name.startsWith("HOB_"), name + " 应该以 HOB_ 开头");
     env[name] = value;
   }
-  // 每个必填配置都必须真的接进 mcp.json，否则装好也启动不了。
   for (const [key, config] of Object.entries(plugin.userConfig ?? {})) {
     if (config.required) {
       assert.ok(Object.values(server.env ?? {}).includes("${user_config." + key + "}"), "必填配置 " + key + " 没有接进 mcp.json 的 env");
     }
   }
+  return { plugin, server, env };
+}
 
-  // 键名对不上时 readConfig 会在这里抛 ConfigError。
+test("真实 mcp.json 接线（API Key 模式）：键名、sensitive 标记与子进程环境映射一致", (t) => {
+  const dataDir = mkdtempSync(join(tmpdir(), "qweather-wiring-api-"));
+  t.after(() => rmSync(dataDir, { recursive: true, force: true }));
+  const sample = {
+    API_KEY: "qw-test-key",
+    API_BASE: "https://devapi.qweather.com",
+    PROJECT_ID: "",
+    KEY_ID: "",
+    PRIVATE_KEY_PATH: "",
+    DEVELOPER_ID: "",
+  };
+  const { plugin, env } = wireRealManifest(sample, dataDir);
+  assert.equal(plugin.userConfig.API_KEY.sensitive, true, "API_KEY 必须声明 sensitive: true");
+  assert.equal(plugin.userConfig.PRIVATE_KEY_PATH.sensitive, true, "PRIVATE_KEY_PATH 必须声明 sensitive: true");
+  assert.equal(env.HOB_QWEATHER_DATA, dataDir, "mcp.json 必须注入 HOB_QWEATHER_DATA");
+
   const spec = buildSpawnSpec(env, "linux");
   assert.equal(spec.command, "npx");
   assert.deepEqual(spec.args, ARGV);
-  for (const [name, value] of Object.entries(EXPECTED)) {
-    assert.equal(spec.env[name], value, name + " 没有按预期进入子进程环境");
-  }
-  // 每个配置的测试值都要真的出现在子进程环境里，证明整条映射链路没丢东西。
-  for (const value of Object.values(SAMPLE)) {
-    if (String(value) === "") continue;
-    assert.ok(Object.values(spec.env).includes(String(value)), "配置值 " + value + " 没有进入子进程环境，实际 env：" + Object.keys(spec.env).join(","));
-  }
+  assert.equal(spec.env.QWEATHER_API_KEY, "qw-test-key");
+  assert.equal(spec.env.QWEATHER_API_BASE, "https://devapi.qweather.com");
+  for (const key of Object.keys(spec.env)) assert.ok(!key.startsWith("HOB_"));
+});
+
+test("真实 mcp.json 接线（JWT 上传 PEM 正文）：自动 0600 落盘并传入 QWEATHER_PRIVATE_KEY_PATH", (t) => {
+  const dataDir = mkdtempSync(join(tmpdir(), "qweather-wiring-jwt-"));
+  t.after(() => rmSync(dataDir, { recursive: true, force: true }));
+  const sample = {
+    API_KEY: "",
+    API_BASE: "https://abc.re.qweatherapi.com",
+    PROJECT_ID: "PRJ01",
+    KEY_ID: "KID01",
+    PRIVATE_KEY_PATH: EPHEMERAL_ED25519_PEM,
+    DEVELOPER_ID: "DEV01",
+  };
+  const { env } = wireRealManifest(sample, dataDir);
+  const spec = buildSpawnSpec(env, "linux");
+  const expectedPath = join(dataDir, PRIVATE_KEY_FILENAME);
+  assert.equal(spec.env.QWEATHER_PROJECT_ID, "PRJ01");
+  assert.equal(spec.env.QWEATHER_KEY_ID, "KID01");
+  assert.equal(spec.env.QWEATHER_DEVELOPER_ID, "DEV01");
+  assert.equal(spec.env.QWEATHER_API_BASE, "https://abc.re.qweatherapi.com");
+  assert.equal(spec.env.QWEATHER_PRIVATE_KEY_PATH, expectedPath);
+  assert.equal(statSync(dataDir).mode & 0o777, 0o700);
+  assert.equal(statSync(expectedPath).mode & 0o777, 0o600);
+  assert.equal(readFileSync(expectedPath, "utf8"), EPHEMERAL_ED25519_PEM.trim() + "\n");
 });

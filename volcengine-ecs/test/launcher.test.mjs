@@ -4,15 +4,17 @@ import { spawn } from "node:child_process";
 import { chmodSync, readFileSync } from "node:fs";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildChildEnv, businessEnv, buildSpawnSpec, readConfig } from "../launcher.mjs";
+import { buildChildEnv, businessEnv, buildSpawnSpec, dataRootFromEnv, readConfig } from "../launcher.mjs";
 
 const LAUNCHER = fileURLToPath(new URL("../launcher.mjs", import.meta.url));
+const DATA = resolve(join(tmpdir(), "hob-volcengine-ecs-data"));
 
 // 用户正常填写的配置，相当于 mcp.json 展开后的 HOB_* 环境变量。
 const VALID = {
+  "HOB_VOLCENGINE_DATA": DATA,
   "HOB_VOLCENGINE_ACCESS_KEY": "AKLTs3cr3t",
   "HOB_VOLCENGINE_SECRET_KEY": "c2VjcmV0LXZhbHVl",
   "HOB_VOLCENGINE_REGION": "",
@@ -117,14 +119,25 @@ test("宿主环境只按白名单放行，同名变量和无关凭据都进不�
   assert.equal(child.VOLCENGINE_SECRET_KEY, "c2VjcmV0LXZhbHVl");
   assert.equal(child.VOLCENGINE_REGION, "cn-beijing");
   assert.equal(Object.hasOwn(child, "VOLCENGINE_ENDPOINT"), false, "没填 ENDPOINT 就不该注入");
-  for (const leaked of ["AWS_SECRET_ACCESS_KEY", "GITHUB_TOKEN", "HOB_SOMETHING_ELSE", "HOB_VOLCENGINE_ACCESS_KEY", "HOB_VOLCENGINE_SECRET_KEY"]) {
+  for (const leaked of ["AWS_SECRET_ACCESS_KEY", "GITHUB_TOKEN", "HOB_SOMETHING_ELSE", "HOB_VOLCENGINE_ACCESS_KEY", "HOB_VOLCENGINE_SECRET_KEY", "HOB_VOLCENGINE_DATA"]) {
     assert.equal(Object.hasOwn(child, leaked), false, leaked + " 不应该出现在子进程环境里");
   }
+  assert.equal(child.UV_CACHE_DIR, join(DATA, ".uv-cache"));
+  assert.equal(child.UV_PYTHON_INSTALL_DIR, join(DATA, ".uv-python"));
+  assert.equal(child.UV_NO_PROGRESS, "1");
   for (const key of Object.keys(child)) assert.ok(!key.startsWith("HOB_"), key + " 是内部变量，不该往下传");
 });
 
+test("uv 缓存和 Python 钉在插件数据目录，缺少数据目录时明确报错", () => {
+  const spec = buildSpawnSpec(VALID, "linux");
+  assert.equal(spec.cwd, DATA);
+  assert.equal(spec.env.UV_CACHE_DIR, join(DATA, ".uv-cache"));
+  assert.equal(spec.env.UV_PYTHON_INSTALL_DIR, join(DATA, ".uv-python"));
+  assert.throws(() => dataRootFromEnv({}), /HOB_VOLCENGINE_DATA/);
+});
+
 test("缺少 AK 时用 stderr 说明并以 1 退出，stdout 保持干净", async () => {
-  const result = await runLauncher({ PATH: HOST.PATH, HOME: HOST.HOME });
+  const result = await runLauncher({ PATH: HOST.PATH, HOME: HOST.HOME, HOB_VOLCENGINE_DATA: DATA });
   assert.equal(result.code, 1);
   assert.equal(result.stdout, "");
   assert.match(result.stderr, /ACCESS_KEY/);
@@ -212,14 +225,19 @@ test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映�
 
   const env = {};
   for (const [name, template] of Object.entries(server.env ?? {})) {
+    assert.ok(name.startsWith("HOB_VOLCENGINE_"), name + " 应该以 HOB_VOLCENGINE_ 开头");
+    if (template === "${hob.plugin_data}") {
+      env[name] = DATA;
+      continue;
+    }
     const match = /^\$\{user_config\.([A-Za-z0-9_]+)\}$/.exec(template);
-    assert.ok(match, name + " 的值应该是 ${user_config.KEY} 形式，实际是 " + template);
+    assert.ok(match, name + " 的值应该是 ${user_config.KEY} 或 ${hob.plugin_data}，实际是 " + template);
     const key = match[1];
     assert.ok(Object.hasOwn(plugin.userConfig ?? {}, key), "mcp.json 引用了 userConfig 里没有的 " + key);
     assert.ok(Object.hasOwn(SAMPLE, key), "接线测试缺 " + key + " 的样例值");
-    assert.ok(name.startsWith("HOB_VOLCENGINE_"), name + " 应该以 HOB_VOLCENGINE_ 开头");
     env[name] = SAMPLE[key];
   }
+  assert.equal(env.HOB_VOLCENGINE_DATA, DATA, "mcp.json 没有把插件数据目录接进来");
   // 每个必填配置都必须真的接进 mcp.json，否则装好也启动不了。
   for (const [key, config] of Object.entries(plugin.userConfig ?? {})) {
     if (config.required) {
@@ -229,6 +247,9 @@ test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映�
 
   const spec = buildSpawnSpec(env, "linux");
   assert.equal(spec.command, "uvx");
+  assert.equal(spec.cwd, DATA);
+  assert.equal(spec.env.UV_CACHE_DIR, join(DATA, ".uv-cache"));
+  assert.equal(spec.env.UV_PYTHON_INSTALL_DIR, join(DATA, ".uv-python"));
   for (const [name, value] of Object.entries(EXPECTED)) {
     assert.equal(spec.env[name], value, name + " 没有按预期进入子进程环境");
   }

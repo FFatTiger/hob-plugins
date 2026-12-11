@@ -4,21 +4,24 @@ import { spawn } from "node:child_process";
 import { chmodSync, readFileSync } from "node:fs";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildChildEnv, buildSpawnSpec, readConfig } from "../launcher.mjs";
+import { buildChildEnv, buildSpawnSpec, dataRootFromEnv, readConfig } from "../launcher.mjs";
 
 const LAUNCHER = fileURLToPath(new URL("../launcher.mjs", import.meta.url));
+const DATA = resolve(join(tmpdir(), "hob-mcp-ref-fetch-data"));
 
 // 用户正常填写的配置，相当于 mcp.json 展开后的 HOB_* 环境变量。
 const VALID = {
+    "HOB_MCP_REF_FETCH_DATA": DATA,
     "HOB_MCP_REF_FETCH_IGNORE_ROBOTS": "false",
     "HOB_MCP_REF_FETCH_ALLOW_PRIVATE_IPS": "false"
 };
 
 // 宿主环境：Hob 把整份 process.env 交给 stdio 服务，这里塞进会被误读的同名变量和无关凭据。
 const HOST = {
+    "HOB_MCP_REF_FETCH_DATA": DATA,
     "HOB_MCP_REF_FETCH_IGNORE_ROBOTS": "false",
     "HOB_MCP_REF_FETCH_ALLOW_PRIVATE_IPS": "false",
     "PATH": "/usr/local/bin:/usr/bin:/bin",
@@ -95,13 +98,19 @@ test("宿主环境只按白名单放行，同名变量和无关凭据都进不�
   for (const key of Object.keys(child)) assert.ok(!key.startsWith("HOB_"), key + " 是内部变量，不该往下传");
 });
 
-test("uvx 环境不注入 npm 的设置，也没别的运行时开关", () => {
+test("uvx 环境不注入 npm 的设置，且把 uv 缓存与 Python 隔离到插件数据目录", () => {
   const child = buildChildEnv(readConfig(VALID), HOST);
   assert.equal(Object.hasOwn(child, "npm_config_ignore_scripts"), false);
+  assert.equal(child.UV_CACHE_DIR, join(DATA, ".uv-cache"));
+  assert.equal(child.UV_PYTHON_INSTALL_DIR, join(DATA, ".uv-python"));
+  assert.equal(child.UV_NO_PROGRESS, "1");
+  assert.throws(() => dataRootFromEnv({}), /HOB_MCP_REF_FETCH_DATA/);
 });
 
 test("没有必填项：配置全空也能拼出启动参数", () => {
-  assert.deepEqual(buildSpawnSpec({ PATH: HOST.PATH }, "linux").args, ARGV);
+  const spec = buildSpawnSpec({ PATH: HOST.PATH, HOB_MCP_REF_FETCH_DATA: DATA }, "linux");
+  assert.deepEqual(spec.args, ARGV);
+  assert.equal(spec.cwd, DATA);
   assert.deepEqual(readConfig({}), { ignoreRobots: false, allowPrivate: false });
 });
 
@@ -150,9 +159,10 @@ process.stderr.write("READY\\n");
 });
 
 test("默认不忽略 robots.txt、不允许私有地址；打开开关才加参数", () => {
-  assert.deepEqual(buildSpawnSpec({ PATH: HOST.PATH }, "linux").args, ARGV);
+  assert.deepEqual(buildSpawnSpec({ PATH: HOST.PATH, HOB_MCP_REF_FETCH_DATA: DATA }, "linux").args, ARGV);
   const open = buildSpawnSpec({
     PATH: HOST.PATH,
+    HOB_MCP_REF_FETCH_DATA: DATA,
     HOB_MCP_REF_FETCH_IGNORE_ROBOTS: "true",
     HOB_MCP_REF_FETCH_ALLOW_PRIVATE_IPS: "true",
   }, "linux");
@@ -213,9 +223,14 @@ test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映�
   }
 
   // 键名对不上时 readConfig 会在这里抛 ConfigError。
+  assert.equal(env.HOB_MCP_REF_FETCH_DATA, DATA_DIR, "mcp.json 必须注入 HOB_MCP_REF_FETCH_DATA");
   const spec = buildSpawnSpec(env, "linux");
   assert.equal(spec.command, "uvx");
   assert.deepEqual(spec.args, ARGV);
+  assert.equal(spec.cwd, resolve(DATA_DIR));
+  assert.equal(spec.env.UV_CACHE_DIR, resolve(DATA_DIR, ".uv-cache"));
+  assert.equal(spec.env.UV_PYTHON_INSTALL_DIR, resolve(DATA_DIR, ".uv-python"));
+  assert.equal(spec.env.UV_NO_PROGRESS, "1");
   for (const [name, value] of Object.entries(EXPECTED)) {
     assert.equal(spec.env[name], value, name + " 没有按预期进入子进程环境");
   }

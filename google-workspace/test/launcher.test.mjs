@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import { chmodSync, readFileSync } from "node:fs";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildChildEnv, buildSpawnSpec, readConfig } from "../launcher.mjs";
@@ -106,8 +106,12 @@ test("宿主环境只按白名单放行，同名变量和无关凭据都进不�
   for (const key of Object.keys(child)) assert.ok(!key.startsWith("HOB_"), key + " 是内部变量，不该往下传");
 });
 
-test("uvx 环境不注入 npm 的设置", () => {
-  assert.equal(Object.hasOwn(buildChildEnv(readConfig(VALID), HOST), "npm_config_ignore_scripts"), false);
+test("uvx 环境不注入 npm 的设置，且把 uv 缓存与 Python 隔离到插件数据目录", () => {
+  const child = buildChildEnv(readConfig(VALID), HOST);
+  assert.equal(Object.hasOwn(child, "npm_config_ignore_scripts"), false);
+  assert.equal(child.UV_CACHE_DIR, resolve(VALID.HOB_GOOGLE_WORKSPACE_DATA, ".uv-cache"));
+  assert.equal(child.UV_PYTHON_INSTALL_DIR, resolve(VALID.HOB_GOOGLE_WORKSPACE_DATA, ".uv-python"));
+  assert.equal(child.UV_NO_PROGRESS, "1");
 });
 
 test("缺少必填配置时用 stderr 说明并以 1 退出，stdout 保持干净", async () => {
@@ -241,6 +245,10 @@ test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映�
   const spec = buildSpawnSpec(env, "linux");
   assert.equal(spec.command, "uvx");
   assert.deepEqual(spec.args, ARGV);
+  assert.equal(spec.cwd, resolve(DATA_DIR));
+  assert.equal(spec.env.UV_CACHE_DIR, resolve(DATA_DIR, ".uv-cache"));
+  assert.equal(spec.env.UV_PYTHON_INSTALL_DIR, resolve(DATA_DIR, ".uv-python"));
+  assert.equal(spec.env.UV_NO_PROGRESS, "1");
   for (const [name, value] of Object.entries(EXPECTED)) {
     assert.equal(spec.env[name], value, name + " 没有按预期进入子进程环境");
   }

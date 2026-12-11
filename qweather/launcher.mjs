@@ -3,15 +3,33 @@
 // 为什么要这一层：Hob 先把宿主自己的整份 process.env 交给 stdio 服务，然后才叠加 mcp.json 里的
 // 变量，顺序上宿主的值会盖掉同名变量。所以配置一律以 HOB_QWEATHER_* 传入，由这里映射成上游
 // 真正读取的名字（QWEATHER_API_KEY、QWEATHER_API_BASE 等），宿主环境里的其它东西一概不往下传。
-// 私钥只给路径，不把 PEM 正文放进环境变量或命令行。
+// 私钥上传自 Hob <FileField> 时以 0600 落盘到 0700 插件私有数据目录（兼容宿主机绝对路径），
+// 只把文件路径交给子进程，不把 PEM 正文放进环境变量或命令行，也不在报错中回显。
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import {
+  chmodSync,
+  closeSync,
+  constants as fsConstants,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  openSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { constants } from "node:os";
+import { isAbsolute, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const PLUGIN = "qweather";
 const ENV_PREFIX = "HOB_QWEATHER_";
+const DATA_ENV = "HOB_QWEATHER_DATA";
 const RUNNER = { posix: "npx", win32: "npx.cmd" };
 const PACKAGE_SPEC = "qweather-mcp@2.1.0";
+export const PRIVATE_KEY_FILENAME = "qweather-ed25519.pem";
 
 function runnerEnv() {
   return { npm_config_ignore_scripts: "true" };
@@ -97,21 +115,143 @@ export function listValue(value, label, pattern) {
   });
 }
 
+export function dataRootFromEnv(env = process.env) {
+  const raw = typeof env[DATA_ENV] === "string" ? env[DATA_ENV].trim() : "";
+  if (!raw) {
+    throw configError("缺少插件数据目录（" + DATA_ENV + "）。请在 Hob 里停用再启用这个插件，让宿主重新注入数据目录。");
+  }
+  if (/[\r\n\0]/.test(raw)) {
+    throw configError(DATA_ENV + " 不能包含换行或空字符。");
+  }
+  return resolve(raw);
+}
+
+export function privateKeyFilePath(dataRoot) {
+  return join(resolve(dataRoot), PRIVATE_KEY_FILENAME);
+}
+
+function assertNotSymlink(target, label) {
+  let st;
+  try {
+    st = lstatSync(target);
+  } catch (error) {
+    if (error && error.code === "ENOENT") return null;
+    throw error;
+  }
+  if (st.isSymbolicLink()) {
+    throw configError("拒绝使用符号链接作为" + label + "。");
+  }
+  return st;
+}
+
+function parsePrivateKeyInput(raw) {
+  if (typeof raw !== "string") return { keyPath: "", keyPem: "" };
+  if (raw.includes("\0")) {
+    throw configError("PRIVATE_KEY_PATH 里不能包含空字符，请重新上传私钥文件。");
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) return { keyPath: "", keyPem: "" };
+
+  const normalized = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+  if (normalized.includes("\n") || normalized.includes("-----BEGIN")) {
+    const match = /^-----BEGIN ([A-Z0-9 ]*PRIVATE KEY)-----\n([\s\S]+?)\n-----END \1-----$/.exec(normalized);
+    if (!match) {
+      throw configError("PRIVATE_KEY_PATH 不是有效的 PEM 私钥内容：请上传和风天气控制台生成的 Ed25519 .pem 私钥文件（包含 BEGIN/END PRIVATE KEY 头尾）。");
+    }
+    const body = match[2].replace(/\s+/g, "");
+    if (body.length < 16 || !/^[A-Za-z0-9+/=]+$/.test(body)) {
+      throw configError("PRIVATE_KEY_PATH 不是有效的 PEM 私钥内容：请重新上传完整的 Ed25519 .pem 私钥文件。");
+    }
+    return { keyPath: "", keyPem: normalized + "\n" };
+  }
+
+  if (!/^(?:\/|[A-Za-z]:[\\/]|\\\\)/.test(trimmed) || !isAbsolute(trimmed.replace(/\\/g, "/"))) {
+    throw configError("PRIVATE_KEY_PATH 必须是本机绝对路径，或者直接上传 .pem 私钥文件。");
+  }
+  if (!existsSync(trimmed) || !statSync(trimmed).isFile()) {
+    throw configError("找不到 PRIVATE_KEY_PATH 指定的私钥文件，请检查宿主机路径是否存在，或直接上传 .pem 私钥文件。");
+  }
+  return { keyPath: trimmed, keyPem: "" };
+}
+
+export function writePrivateKey(dataRoot, pem) {
+  const root = resolve(dataRoot);
+  const existingRoot = assertNotSymlink(root, "插件数据目录");
+  if (existingRoot && !existingRoot.isDirectory()) {
+    throw configError("插件数据目录路径不是目录。");
+  }
+  mkdirSync(root, { recursive: true, mode: 0o700 });
+  const rootStat = assertNotSymlink(root, "插件数据目录");
+  if (!rootStat || !rootStat.isDirectory()) {
+    throw configError("插件数据目录不可用。");
+  }
+  try {
+    chmodSync(root, 0o700);
+  } catch {
+    // Windows 上 chmod 基本无效，忽略即可。
+  }
+
+  const target = join(root, PRIVATE_KEY_FILENAME);
+  const existingTarget = assertNotSymlink(target, "私钥目标文件");
+  if (existingTarget && !existingTarget.isFile()) {
+    throw configError("私钥目标路径不是普通文件。");
+  }
+
+  const temp = join(root, `.${PRIVATE_KEY_FILENAME}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`);
+  const flags = fsConstants.O_WRONLY | fsConstants.O_CREAT | fsConstants.O_EXCL | (fsConstants.O_NOFOLLOW ?? 0);
+  let fd;
+  try {
+    fd = openSync(temp, flags, 0o600);
+    writeFileSync(fd, pem, { encoding: "utf8" });
+    closeSync(fd);
+    fd = undefined;
+    try {
+      chmodSync(temp, 0o600);
+    } catch {
+      // Windows 上忽略。
+    }
+    const recheck = assertNotSymlink(target, "私钥目标文件");
+    if (recheck && !recheck.isFile()) {
+      throw configError("私钥目标路径不是普通文件。");
+    }
+    renameSync(temp, target);
+    try {
+      chmodSync(target, 0o600);
+    } catch {
+      // Windows 上忽略。
+    }
+  } catch (error) {
+    if (fd !== undefined) {
+      try { closeSync(fd); } catch {}
+    }
+    try { rmSync(temp, { force: true }); } catch {}
+    throw error;
+  }
+  return target;
+}
+
 export function readConfig(env = process.env) {
   const apiKey = read(env, "API_KEY");
   const projectId = read(env, "PROJECT_ID");
   const keyId = read(env, "KEY_ID");
-  const keyPath = read(env, "PRIVATE_KEY_PATH");
+  const { keyPath, keyPem } = parsePrivateKeyInput(env[ENV_PREFIX + "PRIVATE_KEY_PATH"]);
   const developerId = read(env, "DEVELOPER_ID");
   const apiBase = urlValue(read(env, "API_BASE") || "https://devapi.qweather.com", "API_BASE");
-  const jwtParts = [projectId, keyId, keyPath].filter(Boolean).length;
+  const hasPrivateKey = Boolean(keyPath || keyPem);
+  const jwtParts = [projectId, keyId, hasPrivateKey ? "set" : ""].filter(Boolean).length;
   if (jwtParts !== 0 && jwtParts !== 3) {
     throw configError("JWT 鉴权要三项一起填：PROJECT_ID、KEY_ID、PRIVATE_KEY_PATH（和风天气控制台「项目管理 → 凭据」里的项目 ID、凭据 ID 与私钥文件）。");
   }
   if (!apiKey && jwtParts !== 3) {
     throw configError("缺少鉴权配置：填 API_KEY，或者把 JWT 的 PROJECT_ID、KEY_ID、PRIVATE_KEY_PATH 三项一起填上。");
   }
-  return { apiKey, projectId, keyId, keyPath, developerId, apiBase };
+  let dataRoot = "";
+  if (keyPem) {
+    dataRoot = dataRootFromEnv(env);
+  } else if (typeof env[DATA_ENV] === "string" && env[DATA_ENV].trim()) {
+    dataRoot = dataRootFromEnv(env);
+  }
+  return { apiKey, projectId, keyId, keyPath, keyPem, dataRoot, developerId, apiBase };
 }
 
 export function buildArgs() {
@@ -120,11 +260,12 @@ export function buildArgs() {
 
 export function businessEnv(config) {
   const out = { QWEATHER_API_BASE: config.apiBase };
+  const resolvedKeyPath = config.keyPath || (config.keyPem && config.dataRoot ? privateKeyFilePath(config.dataRoot) : "");
   // 上游优先用 JWT：三项齐全时才注入，避免半套配置被默默当成 API Key 用。
-  if (config.projectId && config.keyId && config.keyPath) {
+  if (config.projectId && config.keyId && resolvedKeyPath) {
     out.QWEATHER_PROJECT_ID = config.projectId;
     out.QWEATHER_KEY_ID = config.keyId;
-    out.QWEATHER_PRIVATE_KEY_PATH = config.keyPath;
+    out.QWEATHER_PRIVATE_KEY_PATH = resolvedKeyPath;
     if (config.developerId) out.QWEATHER_DEVELOPER_ID = config.developerId;
   } else if (config.apiKey) {
     out.QWEATHER_API_KEY = config.apiKey;
@@ -165,8 +306,11 @@ function quoteCmdArg(value) {
  */
 export function buildSpawnSpec(env = process.env, platform = process.platform) {
   const config = readConfig(env);
-  const args = buildArgs(config);
-  const childEnv = buildChildEnv(config, env);
+  const materialized = config.keyPem
+    ? { ...config, keyPath: writePrivateKey(config.dataRoot, config.keyPem) }
+    : config;
+  const args = buildArgs(materialized);
+  const childEnv = buildChildEnv(materialized, env);
   if (platform === "win32") {
     const comspec = typeof env.ComSpec === "string" && env.ComSpec.trim() ? env.ComSpec.trim() : "cmd.exe";
     const line = [RUNNER.win32].concat(args).map(quoteCmdArg).join(" ");

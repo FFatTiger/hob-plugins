@@ -2,13 +2,17 @@
 //
 // 为什么要这一层：Hob 先把宿主自己的整份 process.env 交给 stdio 服务，然后才叠加 mcp.json 里的
 // 变量，顺序上宿主的值会盖掉同名变量。所以配置一律以 HOB_VOLCENGINE_* 传入，由这里映射成上游真正
-// 读取的名字（VOLCENGINE_ACCESS_KEY 等），宿主环境里的其它东西一概不往下传。
+// 读取的名字（VOLCENGINE_ACCESS_KEY 等），宿主环境里的其它东西一概不往下传。uv 的缓存和它自己装的
+// Python 都放插件数据目录，卸载时一起清理。
 import { spawn } from "node:child_process";
+import { chmodSync, mkdirSync } from "node:fs";
 import { constants } from "node:os";
+import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const PLUGIN = "volcengine-ecs";
 const ENV_PREFIX = "HOB_VOLCENGINE_";
+const DATA_ENV = "HOB_VOLCENGINE_DATA";
 const RUNNER = { posix: "uvx", win32: "uvx.exe" };
 // 上游 PyPI 包 mcp-server-ecs 的 [project.scripts] 入口名。
 const PACKAGE_SPEC = "mcp-server-ecs==0.2.1";
@@ -42,8 +46,6 @@ export const PASSTHROUGH_ENV = [
   "SSL_CERT_DIR",
   "NPM_CONFIG_REGISTRY",
   "UV_INDEX_URL",
-  "UV_PYTHON",
-  "UV_CACHE_HOME",
   "XDG_CACHE_HOME",
   // Windows 上启动进程、定位包运行器、找缓存都要这些。
   "SystemRoot",
@@ -58,6 +60,17 @@ export function configError(message) {
   const error = new Error(message);
   error.name = "ConfigError";
   return error;
+}
+
+export function dataRootFromEnv(env = process.env) {
+  const raw = typeof env[DATA_ENV] === "string" ? env[DATA_ENV].trim() : "";
+  if (!raw) {
+    throw configError("缺少插件数据目录（" + DATA_ENV + "）。请在 Hob 里停用再启用这个插件，让宿主重新注入数据目录。");
+  }
+  if (/[\r\n\0]/.test(raw)) {
+    throw configError(DATA_ENV + " 里不能有换行或空字符。");
+  }
+  return resolve(raw);
 }
 
 function read(env, name) {
@@ -102,13 +115,17 @@ export function businessEnv(config) {
   return out;
 }
 
-export function buildChildEnv(config, env = process.env) {
+export function buildChildEnv(config, env = process.env, dataRoot = dataRootFromEnv(env)) {
   const childEnv = {};
   for (const key of PASSTHROUGH_ENV) {
     const value = env[key];
     if (typeof value === "string" && value !== "") childEnv[key] = value;
   }
   Object.assign(childEnv, RUNNER_ENV, businessEnv(config));
+  // uv 的缓存和它自己装的 Python 都落在插件数据目录里，卸载时一起清掉。
+  childEnv.UV_CACHE_DIR = resolve(dataRoot, ".uv-cache");
+  childEnv.UV_PYTHON_INSTALL_DIR = resolve(dataRoot, ".uv-python");
+  childEnv.UV_NO_PROGRESS = "1";
   // Hob 自己的插件设置（含本插件的 HOB_* 配置）不交给第三方进程。
   for (const key of Object.keys(childEnv)) {
     if (/^HOB_/i.test(key)) delete childEnv[key];
@@ -132,15 +149,17 @@ function quoteCmdArg(value) {
  * 包运行器只按 PATH 查找，这里不读任何“覆盖可执行文件”的环境变量：生产路径没有测试后门。
  */
 export function buildSpawnSpec(env = process.env, platform = process.platform) {
+  const dataRoot = dataRootFromEnv(env);
   const config = readConfig(env);
   const args = buildArgs(config);
-  const childEnv = buildChildEnv(config, env);
+  const childEnv = buildChildEnv(config, env, dataRoot);
+  const common = { env: childEnv, cwd: dataRoot };
   if (platform === "win32") {
     const comspec = typeof env.ComSpec === "string" && env.ComSpec.trim() ? env.ComSpec.trim() : "cmd.exe";
     const line = [RUNNER.win32].concat(args).map(quoteCmdArg).join(" ");
-    return { command: comspec, args: ["/d", "/v:off", "/s", "/c", '"' + line + '"'], env: childEnv, windowsVerbatimArguments: true };
+    return { ...common, command: comspec, args: ["/d", "/v:off", "/s", "/c", '"' + line + '"'], windowsVerbatimArguments: true };
   }
-  return { command: RUNNER.posix, args, env: childEnv, windowsVerbatimArguments: false };
+  return { ...common, command: RUNNER.posix, args, windowsVerbatimArguments: false };
 }
 
 function fail(message) {
@@ -156,6 +175,12 @@ export function launch(env = process.env, platform = process.platform) {
   let spec;
   try {
     spec = buildSpawnSpec(env, platform);
+    mkdirSync(spec.cwd, { recursive: true, mode: 0o700 });
+    try {
+      chmodSync(spec.cwd, 0o700);
+    } catch {
+      // Windows 上 chmod 基本无效，忽略即可。
+    }
   } catch (error) {
     fail(error && error.message ? error.message : String(error));
   }
@@ -164,6 +189,7 @@ export function launch(env = process.env, platform = process.platform) {
   try {
     child = spawn(spec.command, spec.args, {
       env: spec.env,
+      cwd: spec.cwd,
       stdio: ["pipe", "inherit", "inherit"],
       windowsHide: true,
       ...(spec.windowsVerbatimArguments ? { windowsVerbatimArguments: true } : {}),

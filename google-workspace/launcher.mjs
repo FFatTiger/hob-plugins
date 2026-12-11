@@ -3,12 +3,12 @@
 // 为什么要这一层：Hob 先把宿主自己的整份 process.env 交给 stdio 服务，然后才叠加 mcp.json 里的
 // 变量，顺序上宿主的值会盖掉同名变量。所以配置一律以 HOB_GOOGLE_WORKSPACE_* 传入，由这里映射成
 // 上游真正读取的名字（GOOGLE_OAUTH_CLIENT_ID / GOOGLE_OAUTH_CLIENT_SECRET 等），宿主环境里的
-// 其它东西一概不往下传。OAuth 令牌落盘位置固定到插件数据目录，不写进用户主目录。
+// 其它东西一概不往下传。OAuth 令牌、uv 缓存和它自己装的 Python 都固定到插件数据目录，不写进用户主目录。
 // --single-user：Hob 只有一个用户，不需要上游按会话切分凭据。
 import { spawn } from "node:child_process";
 import { constants } from "node:os";
-import { mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { chmodSync, mkdirSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const PLUGIN = "google-workspace";
@@ -46,8 +46,6 @@ export const PASSTHROUGH_ENV = [
   "SSL_CERT_DIR",
   "NPM_CONFIG_REGISTRY",
   "UV_INDEX_URL",
-  "UV_PYTHON",
-  "UV_CACHE_HOME",
   "XDG_CACHE_HOME",
   // Windows 上启动进程、定位包运行器、找 npm 缓存都要这些。
   "SystemRoot",
@@ -106,8 +104,9 @@ export function listValue(value, label, pattern) {
 const SERVICE_NAME = /^[A-Za-z0-9_]+$/;
 
 export function readConfig(env = process.env) {
-  const dataDir = read(env, "DATA");
-  if (!dataDir) throw configError("缺少插件数据目录（HOB_GOOGLE_WORKSPACE_DATA）。请在 Hob 里停用再启用这个插件，让宿主重新注入数据目录。");
+  const rawDataDir = read(env, "DATA");
+  if (!rawDataDir) throw configError("缺少插件数据目录（HOB_GOOGLE_WORKSPACE_DATA）。请在 Hob 里停用再启用这个插件，让宿主重新注入数据目录。");
+  const dataDir = resolve(rawDataDir);
   const clientId = read(env, "CLIENT_ID");
   if (!clientId) throw configError("缺少必填配置 CLIENT_ID：在 Google Cloud Console 创建 OAuth 客户端后复制客户端 ID。");
   const clientSecret = read(env, "CLIENT_SECRET");
@@ -134,7 +133,14 @@ export function businessEnv(config) {
 }
 
 export function prepare(spec) {
+  mkdirSync(spec.cwd, { recursive: true, mode: 0o700 });
   mkdirSync(spec.env.WORKSPACE_MCP_CREDENTIALS_DIR, { recursive: true, mode: 0o700 });
+  try {
+    chmodSync(spec.cwd, 0o700);
+    chmodSync(spec.env.WORKSPACE_MCP_CREDENTIALS_DIR, 0o700);
+  } catch {
+    // Windows 上 chmod 基本无效，忽略即可。
+  }
 }
 
 export function buildChildEnv(config, env = process.env) {
@@ -144,6 +150,10 @@ export function buildChildEnv(config, env = process.env) {
     if (typeof value === "string" && value !== "") childEnv[key] = value;
   }
   Object.assign(childEnv, runnerEnv(config, env), businessEnv(config));
+  // uv 的缓存和它自己装的 Python 都落在插件数据目录里，卸载时一起清掉。
+  childEnv.UV_CACHE_DIR = resolve(config.dataDir, ".uv-cache");
+  childEnv.UV_PYTHON_INSTALL_DIR = resolve(config.dataDir, ".uv-python");
+  childEnv.UV_NO_PROGRESS = "1";
   // Hob 自己的插件设置（含本插件的 HOB_* 配置）不交给第三方进程。
   for (const key of Object.keys(childEnv)) {
     if (/^HOB_/i.test(key)) delete childEnv[key];
@@ -170,12 +180,13 @@ export function buildSpawnSpec(env = process.env, platform = process.platform) {
   const config = readConfig(env);
   const args = buildArgs(config);
   const childEnv = buildChildEnv(config, env);
+  const common = { env: childEnv, cwd: config.dataDir };
   if (platform === "win32") {
     const comspec = typeof env.ComSpec === "string" && env.ComSpec.trim() ? env.ComSpec.trim() : "cmd.exe";
     const line = [RUNNER.win32].concat(args).map(quoteCmdArg).join(" ");
-    return { command: comspec, args: ["/d", "/v:off", "/s", "/c", '"' + line + '"'], env: childEnv, windowsVerbatimArguments: true };
+    return { ...common, command: comspec, args: ["/d", "/v:off", "/s", "/c", '"' + line + '"'], windowsVerbatimArguments: true };
   }
-  return { command: RUNNER.posix, args, env: childEnv, windowsVerbatimArguments: false };
+  return { ...common, command: RUNNER.posix, args, windowsVerbatimArguments: false };
 }
 
 function fail(message) {
@@ -205,6 +216,7 @@ export function launch(env = process.env, platform = process.platform) {
   try {
     child = spawn(spec.command, spec.args, {
       env: spec.env,
+      cwd: spec.cwd,
       stdio: ["pipe", "inherit", "inherit"],
       windowsHide: true,
       ...(spec.windowsVerbatimArguments ? { windowsVerbatimArguments: true } : {}),

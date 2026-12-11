@@ -1,15 +1,34 @@
 // firebase 启动器的离线单测：不联网、不执行真的上游包，只验证 argv、环境隔离和失败路径。
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { generateKeyPairSync } from "node:crypto";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { MIN_NODE, assertNodeVersion, buildArgs, buildChildEnv, businessEnv, buildSpawnSpec, readConfig } from "../launcher.mjs";
+import {
+  MIN_NODE,
+  SERVICE_ACCOUNT_FILENAME,
+  assertNodeVersion,
+  buildArgs,
+  buildChildEnv,
+  businessEnv,
+  buildSpawnSpec,
+  readConfig,
+  writeServiceAccount,
+} from "../launcher.mjs";
 
 const LAUNCHER = fileURLToPath(new URL("../launcher.mjs", import.meta.url));
+const EPHEMERAL_PEM = generateKeyPairSync("ed25519").privateKey.export({ type: "pkcs8", format: "pem" }).toString();
+const SAMPLE_SA_JSON = JSON.stringify({
+  type: "service_account",
+  project_id: "demo-firebase-proj",
+  private_key_id: "key-id-001",
+  private_key: EPHEMERAL_PEM,
+  client_email: "firebase-sa@demo-firebase-proj.iam.gserviceaccount.com",
+}, null, 2);
 
 // 用户什么都不填：上游按默认目录和自动探测工作。
 const VALID = {
@@ -92,15 +111,98 @@ test("项目目录必须是绝对路径，功能名只接受小写字母数字�
   assert.equal(readConfig({ "HOB_FIREBASE_ONLY": "core,database" }).only, "core,database");
 });
 
-test("服务账号文件必须存在，并映射成 GOOGLE_APPLICATION_CREDENTIALS", () => {
+test("服务账号宿主机路径兼容：文件必须存在，并映射成 GOOGLE_APPLICATION_CREDENTIALS", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "firebase-sa-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const key = join(dir, "key.json");
-  writeFileSync(key, "{}");
+  writeFileSync(key, SAMPLE_SA_JSON, { mode: 0o600 });
+  assert.throws(() => readConfig({ "HOB_FIREBASE_SERVICE_ACCOUNT_FILE": "relative/key.json" }), /绝对路径/);
   assert.throws(() => readConfig({ "HOB_FIREBASE_SERVICE_ACCOUNT_FILE": join(dir, "missing.json") }), /找不到服务账号密钥文件/);
   assert.deepEqual(businessEnv(readConfig({ "HOB_FIREBASE_SERVICE_ACCOUNT_FILE": key })), {
     GOOGLE_APPLICATION_CREDENTIALS: key,
     NO_UPDATE_NOTIFIER: "1",
   });
+});
+
+test("上传多行服务账号 JSON：0700 目录 + 0600 落盘、路径进 GOOGLE_APPLICATION_CREDENTIALS、私钥不进 argv", (t) => {
+  const parent = mkdtempSync(join(tmpdir(), "firebase-sa-upload-"));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  const dataRoot = join(parent, "plugin-data");
+  const jsonCrlf = SAMPLE_SA_JSON.replace(/\n/g, "\r\n");
+
+  const spec = buildSpawnSpec({
+    ...WITH_DIR,
+    HOB_FIREBASE_DATA: dataRoot,
+    HOB_FIREBASE_SERVICE_ACCOUNT_FILE: jsonCrlf,
+    PATH: HOST.PATH,
+    AWS_SECRET_ACCESS_KEY: "host-aws",
+  }, "linux");
+
+  const expectedFile = join(dataRoot, SERVICE_ACCOUNT_FILENAME);
+  assert.equal(spec.env.GOOGLE_APPLICATION_CREDENTIALS, expectedFile);
+  assert.equal(spec.env.NO_UPDATE_NOTIFIER, "1");
+  assert.equal(Object.hasOwn(spec.env, "AWS_SECRET_ACCESS_KEY"), false);
+  for (const key of Object.keys(spec.env)) assert.ok(!key.startsWith("HOB_"), key + " 不应泄露给子进程");
+
+  assert.equal(statSync(dataRoot).mode & 0o777, 0o700, "数据目录应为 0700");
+  assert.equal(statSync(expectedFile).mode & 0o777, 0o600, "服务账号文件应为 0600");
+  const written = JSON.parse(readFileSync(expectedFile, "utf8"));
+  assert.equal(written.type, "service_account");
+  assert.equal(written.client_email, "firebase-sa@demo-firebase-proj.iam.gserviceaccount.com");
+  assert.equal(written.private_key, EPHEMERAL_PEM);
+
+  const pemBodyLine = EPHEMERAL_PEM.trim().split("\n")[1];
+  assert.ok(!spec.args.join(" ").includes(pemBodyLine), "JSON 密钥绝不能进入 argv");
+  assert.ok(!Object.values(spec.env).some((v) => String(v).includes(pemBodyLine)), "JSON 密钥绝不能进入子进程 env");
+});
+
+test("非法 JSON、缺少关键字段、空字符或缺少数据目录时拒绝，且报错严禁回显密钥内容", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "firebase-bad-sa-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const sentinel = "SUPERSECRETJSONKEY987654321";
+
+  for (const bad of [
+    `{"type": "service_account", "private_key": "${sentinel}"`,
+    `{"foo": "${sentinel}"}`,
+    `{}`,
+    `[{"private_key": "${sentinel}"}]`,
+    `{"type": "service_account", "private_key": "${sentinel}"}\0`,
+    `/tmp/path\n${sentinel}`,
+  ]) {
+    assert.throws(
+      () => readConfig({ HOB_FIREBASE_DATA: dir, HOB_FIREBASE_SERVICE_ACCOUNT_FILE: bad }),
+      (err) => {
+        assert.equal(err.name, "ConfigError");
+        assert.ok(!err.message.includes(sentinel), "报错绝不能回显 JSON 密钥：" + err.message);
+        return true;
+      },
+    );
+  }
+
+  assert.throws(
+    () => readConfig({ HOB_FIREBASE_SERVICE_ACCOUNT_FILE: SAMPLE_SA_JSON }),
+    /HOB_FIREBASE_DATA/,
+  );
+});
+
+test("写入服务账号 JSON 前拒绝符号链接（数据目录与目标文件）", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "firebase-symlink-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const realDir = join(dir, "real");
+  const linkDir = join(dir, "link-dir");
+  const victim = join(dir, "victim.txt");
+  writeFileSync(victim, "untouched");
+  symlinkSync(realDir, linkDir);
+
+  assert.throws(() => writeServiceAccount(linkDir, SAMPLE_SA_JSON), /符号链接/);
+
+  const dataRoot = join(dir, "data");
+  writeServiceAccount(dataRoot, SAMPLE_SA_JSON);
+  rmSync(join(dataRoot, SERVICE_ACCOUNT_FILENAME));
+  symlinkSync(victim, join(dataRoot, SERVICE_ACCOUNT_FILENAME));
+
+  assert.throws(() => writeServiceAccount(dataRoot, SAMPLE_SA_JSON), /符号链接/);
+  assert.equal(readFileSync(victim, "utf8"), "untouched");
 });
 
 test("敏感配置和文件路径不进入命令行", () => {
@@ -209,7 +311,7 @@ const SAMPLE = {
   SERVICE_ACCOUNT_FILE: "",
 };
 
-test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映射进 argv", () => {
+function wireRealManifest(sample, dataDir) {
   const plugin = JSON.parse(readFileSync(join(ROOT, "plugin.json"), "utf8"));
   const mcp = JSON.parse(readFileSync(join(ROOT, "mcp.json"), "utf8"));
   const server = mcp.mcpServers[plugin.name];
@@ -219,18 +321,31 @@ test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映�
 
   const env = {};
   for (const [name, template] of Object.entries(server.env ?? {})) {
+    assert.ok(name.startsWith("HOB_FIREBASE_"), name + " 应该以 HOB_FIREBASE_ 开头");
+    if (template === "${hob.plugin_data}") {
+      env[name] = dataDir;
+      continue;
+    }
     const match = /^\$\{user_config\.([A-Za-z0-9_]+)\}$/.exec(template);
-    assert.ok(match, name + " 的值应该是 ${user_config.KEY} 形式，实际是 " + template);
+    assert.ok(match, name + " 的值应该是 ${user_config.KEY} 或 ${hob.plugin_data}，实际是 " + template);
     const key = match[1];
     assert.ok(Object.hasOwn(plugin.userConfig ?? {}, key), "mcp.json 引用了 userConfig 里没有的 " + key);
-    assert.ok(Object.hasOwn(SAMPLE, key), "接线测试缺 " + key + " 的样例值");
-    assert.ok(name.startsWith("HOB_FIREBASE_"), name + " 应该以 HOB_FIREBASE_ 开头");
-    env[name] = SAMPLE[key];
+    assert.ok(Object.hasOwn(sample, key), "接线测试缺 " + key + " 的样例值");
+    env[name] = sample[key];
   }
   // 三个配置都必须接进 mcp.json，否则装了也传不到上游。
   for (const key of Object.keys(plugin.userConfig ?? {})) {
     assert.ok(Object.values(server.env ?? {}).includes("${user_config." + key + "}"), "配置 " + key + " 没有接进 mcp.json 的 env");
   }
+  return { plugin, server, env };
+}
+
+test("真实 mcp.json 接线：键名、sensitive 标记与 launcher.mjs 一致，配置全部映射进 argv", (t) => {
+  const dataDir = mkdtempSync(join(tmpdir(), "firebase-wiring-"));
+  t.after(() => rmSync(dataDir, { recursive: true, force: true }));
+  const { plugin, env } = wireRealManifest(SAMPLE, dataDir);
+  assert.equal(plugin.userConfig.SERVICE_ACCOUNT_FILE.sensitive, true, "SERVICE_ACCOUNT_FILE 必须声明 sensitive: true");
+  assert.equal(env.HOB_FIREBASE_DATA, dataDir, "mcp.json 必须注入 HOB_FIREBASE_DATA");
 
   const spec = buildSpawnSpec(env, "linux");
   assert.equal(spec.command, "npx");
@@ -251,6 +366,19 @@ test("真实 mcp.json 接线：键名与 launcher.mjs 一致，配置全部映�
   for (const value of Object.values(SAMPLE).filter(Boolean)) {
     assert.ok(spec.args.includes(value), "配置值 " + value + " 没有进入 argv");
   }
+});
+
+test("真实 mcp.json 接线（上传服务账号 JSON）：0600 落盘并映射 GOOGLE_APPLICATION_CREDENTIALS", (t) => {
+  const dataDir = mkdtempSync(join(tmpdir(), "firebase-wiring-sa-"));
+  t.after(() => rmSync(dataDir, { recursive: true, force: true }));
+  const { env } = wireRealManifest({ ...SAMPLE, SERVICE_ACCOUNT_FILE: SAMPLE_SA_JSON }, dataDir);
+  const spec = buildSpawnSpec(env, "linux");
+  const expectedPath = join(dataDir, SERVICE_ACCOUNT_FILENAME);
+  assert.equal(spec.env.GOOGLE_APPLICATION_CREDENTIALS, expectedPath);
+  assert.equal(statSync(dataDir).mode & 0o777, 0o700);
+  assert.equal(statSync(expectedPath).mode & 0o777, 0o600);
+  assert.equal(JSON.parse(readFileSync(expectedPath, "utf8")).client_email, "firebase-sa@demo-firebase-proj.iam.gserviceaccount.com");
+  for (const key of Object.keys(spec.env)) assert.ok(!key.startsWith("HOB_"));
 });
 
 test("真实 mcp.json 接线：全部留空时也不抛 ConfigError", () => {

@@ -8,6 +8,7 @@
       "startTimeout": 300,
       "timeout": 30,
       "env": {
+        "HOB_QWEATHER_DATA": "${hob.plugin_data}",
         "HOB_QWEATHER_API_KEY": "${user_config.API_KEY}",
         "HOB_QWEATHER_API_BASE": "${user_config.API_BASE}",
         "HOB_QWEATHER_PROJECT_ID": "${user_config.PROJECT_ID}",

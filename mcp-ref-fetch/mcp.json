@@ -8,6 +8,7 @@
       "startTimeout": 420,
       "timeout": 60,
       "env": {
+        "HOB_MCP_REF_FETCH_DATA": "${hob.plugin_data}",
         "HOB_MCP_REF_FETCH_IGNORE_ROBOTS": "${user_config.IGNORE_ROBOTS}",
         "HOB_MCP_REF_FETCH_ALLOW_PRIVATE_IPS": "${user_config.ALLOW_PRIVATE_IPS}"
       }

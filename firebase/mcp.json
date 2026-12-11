@@ -8,6 +8,7 @@
       "startTimeout": 600,
       "timeout": 300,
       "env": {
+        "HOB_FIREBASE_DATA": "${hob.plugin_data}",
         "HOB_FIREBASE_PROJECT_DIR": "${user_config.PROJECT_DIR}",
         "HOB_FIREBASE_ONLY": "${user_config.ONLY}",
         "HOB_FIREBASE_SERVICE_ACCOUNT_FILE": "${user_config.SERVICE_ACCOUNT_FILE}"

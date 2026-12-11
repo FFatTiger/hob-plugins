@@ -8,6 +8,7 @@
       "startTimeout": 600,
       "timeout": 240,
       "env": {
+        "HOB_VOLCENGINE_DATA": "${hob.plugin_data}",
         "HOB_VOLCENGINE_ACCESS_KEY": "${user_config.ACCESS_KEY}",
         "HOB_VOLCENGINE_SECRET_KEY": "${user_config.SECRET_KEY}",
         "HOB_VOLCENGINE_REGION": "${user_config.REGION}",
