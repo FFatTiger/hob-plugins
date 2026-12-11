@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gitee">
+  <rect width="64" height="64" rx="14" fill="#c71d23"/>
+  <path d="M30 16h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H34v6h9v-4h5v7a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3h6Z" fill="#fff" opacity="0.95"/>
+  <path d="M16 33h10v12H16z" fill="#fff" opacity="0.5"/>
+</svg>

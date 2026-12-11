@@ -1,0 +1,62 @@
+{
+  "name": "volcengine-ecs",
+  "displayName": "火山引擎 ECS",
+  "version": "1.0.0",
+  "description": "Volcengine (火山引擎) Elastic Compute Service through the vendor's official MCP server: list instances, images, instance types, regions, availability zones and system events, read console output, and start or renew instances. uv (with Python 3.12) is required on the machine; uvx installs the pinned mcp-server-ecs 0.2.1 from PyPI on first start.",
+  "homepage": "https://github.com/volcengine/mcp-server/tree/main/server/mcp_server_ecs",
+  "userConfig": {
+    "ACCESS_KEY": {
+      "type": "string",
+      "title": "访问密钥 AK",
+      "description": "火山引擎控制台「访问控制 → 访问密钥」里的 Access Key ID。建议单独建一个只能读 ECS 的 RAM 子用户。",
+      "required": true,
+      "sensitive": true
+    },
+    "SECRET_KEY": {
+      "type": "string",
+      "title": "访问密钥 SK",
+      "description": "与 AK 成对的 Secret Access Key，只交给本机运行的上游服务。",
+      "required": true,
+      "sensitive": true
+    },
+    "REGION": {
+      "type": "string",
+      "title": "地域",
+      "description": "默认 cn-beijing。也可以填 cn-shanghai、cn-guangzhou、ap-southeast-1 等地域 ID。",
+      "default": "cn-beijing"
+    },
+    "ENDPOINT": {
+      "type": "string",
+      "title": "服务地址（可选）",
+      "description": "一般留空，走火山引擎默认的 ECS 接口地址。只有在私有化或特殊网络环境里才需要填 https 地址。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Volcengine",
+      "sourceUrl": "https://github.com/volcengine/mcp-server",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "reviewedVersion": "0.2.1",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "查火山引擎 ECS 的实例、镜像、规格、地域、可用区和系统事件，也能开机和续费。",
+        "en": "Inspect Volcengine ECS instances, images, instance types, regions, zones and system events, and start or renew instances."
+      },
+      "description": {
+        "zh": "接入火山引擎官方的 ECS MCP 服务（PyPI 上的 mcp-server-ecs 0.2.1，MIT，来自 volcengine/mcp-server 仓库的 server/mcp_server_ecs）。默认 15 个工具：查实例、镜像、实例规格与规格族、可用资源、地域、可用区、系统事件与事件类型、事件订阅，读实例控制台输出和截图，以及 start_instances、renew_instance、update_system_events 三个写操作。\n运行前提：本机需要安装 uv（uvx），首次启动由 uvx 准备 Python 3.12 环境并从 PyPI 安装固定版本 0.2.1；火山引擎官方 Python SDK 依赖较多，首次下载约 350MB，之后复用缓存。认证用账号的 AK/SK（建议用只有 ECS 只读权限的 RAM 子用户），地域默认 cn-beijing。\n火山引擎官方目前只为部分服务发布了独立 PyPI 包（ECS、Redis、RDS MySQL、VikingDB、VeFaaS 等），这个插件只封装 ECS；TOS、TLS 等还没有官方独立发行包，不在本插件范围内。",
+        "en": "Connects Volcengine's official ECS MCP server (mcp-server-ecs 0.2.1 on PyPI, MIT, from server/mcp_server_ecs in the volcengine/mcp-server repository). Fifteen tools by default: instances, images, instance types and families, available resources, regions, zones, system events and event types, event subscriptions, console output and screenshots, plus three write operations — start_instances, renew_instance and update_system_events.\nRequires uv (uvx) on the machine. On first start uvx prepares a Python 3.12 environment and installs the pinned 0.2.1 from PyPI; the official Volcengine Python SDK has many packages, so the first download is roughly 350MB and is then reused from cache. Authentication uses the account AK/SK (a RAM sub-user with ECS read-only access is best) and the region defaults to cn-beijing.\nVolcengine only publishes standalone PyPI packages for some services today (ECS, Redis, RDS MySQL, VikingDB, VeFaaS and a few more), and this plugin covers ECS alone; TOS, TLS and others have no official standalone package yet and are out of scope."
+      },
+      "risk": {
+        "zh": "插件在本机用 uvx 启动火山引擎官方的 mcp-server-ecs==0.2.1（MIT，github.com/volcengine/mcp-server），需要 uv 和 Python ≥ 3.12，首次启动会从 PyPI 下载约 350MB 依赖。助手用你的 AK/SK 调用真实接口：读操作会列出实例、镜像、系统事件等资源信息和实例控制台输出（可能含敏感日志）；start_instances、renew_instance、update_system_events 会真的开机、续费和改系统事件状态，续费会产生费用，这些操作通常无法撤回。权限边界就是这对 AK/SK 对应的 RAM 用户策略，本插件不做额外限制，也没有只读模式，建议单独建只读子用户，需要写时再换。AK/SK 以敏感配置保存，只注入子进程环境，不写进日志和命令行。",
+        "en": "The plugin starts Volcengine's official mcp-server-ecs==0.2.1 (MIT, github.com/volcengine/mcp-server) through uvx on this machine. It needs uv and Python 3.12 or newer and downloads about 350MB of dependencies from PyPI on first start. The assistant calls the real APIs with your AK/SK: reads list instances, images and system events and can fetch console output, which may contain sensitive logs; start_instances, renew_instance and update_system_events really start instances, renew billing and change event state, and renewal costs money. Those actions usually cannot be undone. The boundary is the RAM policy behind that key pair; this plugin adds none and has no read-only mode, so prefer a read-only sub-user and switch only when you need writes. The AK/SK pair is stored as sensitive settings, injected only into the child process environment, never logged or put on a command line."
+      }
+    }
+  }
+}

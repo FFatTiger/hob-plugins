@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "snyk": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 900,
+      "timeout": 600,
+      "env": {
+        "HOB_SNYK_TOKEN": "${user_config.TOKEN}",
+        "HOB_SNYK_ORG": "${user_config.ORG}",
+        "HOB_SNYK_PROFILE": "${user_config.PROFILE}",
+        "HOB_SNYK_DISABLE_TRUST": "${user_config.DISABLE_TRUST}"
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "shopify-dev",
+  "displayName": "Shopify 开发助手",
+  "version": "1.0.0",
+  "description": "Shopify's official developer MCP server: search Shopify docs and API schemas, validate GraphQL operations, Liquid, theme files and UI extension code, and resolve supported API versions. No store access and no credentials needed. Node.js 18 or newer is required; npx downloads the pinned 1.19.5 on first start with telemetry disabled by default.",
+  "homepage": "https://shopify.dev/docs/apps/build/ai-toolkit",
+  "userConfig": {
+    "OPT_OUT_TELEMETRY": {
+      "type": "boolean",
+      "title": "关闭使用统计",
+      "description": "默认关闭统计：发布版会往 https://shopify.dev/mcp/usage 报使用事件（可能含工具输入和结果），打开这一项后通过 DO_NOT_TRACK 关掉它。",
+      "default": true
+    },
+    "LIQUID_VALIDATION_MODE": {
+      "type": "string",
+      "title": "Liquid 校验方式",
+      "description": "full（默认）注册 validate_theme，可以校验整个主题目录；partial 只校验代码片段，validate_theme 不注册，liquid 并入 validate 的 api 枚举。",
+      "options": [
+        "full",
+        "partial"
+      ],
+      "default": "full"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Shopify",
+      "sourceUrl": "https://github.com/Shopify/Shopify-AI-Toolkit",
+      "categories": [
+        "development",
+        "search"
+      ],
+      "reviewedVersion": "1.19.5",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "Shopify 官方开发助手：查文档与 API schema、校验 GraphQL 和 Liquid 代码，不碰商店数据。",
+        "en": "Shopify's developer MCP: search docs and API schemas and validate GraphQL and Liquid code. No store data involved."
+      },
+      "description": {
+        "zh": "接入 Shopify 官方的 @shopify/dev-mcp 1.19.5（ISC，Shopify Inc.），面向「开发 Shopify 应用和主题」：按关键词检索 shopify.dev 文档、查 2025/2026 各版本 API 的 schema、校验 GraphQL 操作和变量、校验 Liquid 和主题文件、校验 UI extension 代码，并给出受支持的 API 版本。默认 5 个工具：search_docs_chunks、learn_shopify_api、validate、validate_theme、feedback。\n运行前提：本机需要 Node.js ≥ 18，首次启动由 npx 下载固定版本 1.19.5（依赖较多，约 650MB 的 npm 缓存），并禁用安装脚本。不需要店铺凭据，也不会读写你的商店数据。\n注意它只覆盖开发侧文档与校验；真正的商店数据操作走 Shopify 的商店侧 MCP 接口（UCP），是另外一件事。使用统计默认关闭（DO_NOT_TRACK=1），需要时可关掉这个开关。",
+        "en": "Connects Shopify's official @shopify/dev-mcp 1.19.5 (ISC, Shopify Inc.), aimed at building Shopify apps and themes: search shopify.dev docs by keyword, look up the API schema for a given version, validate GraphQL operations and variables, validate Liquid and theme files, validate UI extension code, and list supported API versions. Five tools by default: search_docs_chunks, learn_shopify_api, validate, validate_theme and feedback.\nRequires Node.js 18 or newer. On first start npx downloads the pinned 1.19.5 release (a sizeable dependency tree, roughly 650MB of npm cache) with install scripts disabled. No store credentials are involved and it does not read or write your store data.\nIt only covers developer-side docs and validation; real store data work goes through Shopify's store-side MCP endpoint (UCP), which is a separate thing. Usage telemetry is off by default (DO_NOT_TRACK=1); flip the switch if you want it back on."
+      },
+      "risk": {
+        "zh": "插件在本机用 npx 启动 Shopify 官方的 @shopify/dev-mcp@1.19.5（ISC，Shopify Inc.；上游只发布 npm 包，官方仓库是 Shopify-AI-Toolkit），需要 Node.js ≥ 18，首次启动会从 npm 下载较大的依赖树。它不需要任何店铺凭据，也不改你的商店数据：读的是公开文档和 API schema，校验的是你给它的代码片段或主题目录路径。风险主要在两点：validate_theme 会读取你指定的主题目录里的文件内容并交给本机子进程；检索和校验会把查询内容发到 shopify.dev 与 npm 上下载的 schema，敏感代码不要直接贴进去。使用统计默认关闭，但仍会按正常方式访问网络。",
+        "en": "The plugin starts Shopify's official @shopify/dev-mcp@1.19.5 (ISC, Shopify Inc.; upstream publishes only the npm package and keeps it in the Shopify-AI-Toolkit repository) through npx on this machine. It needs Node.js 18 or newer and downloads a sizeable dependency tree from npm on first start. It needs no store credentials and does not change your store data: it reads public documentation and API schemas, and validates the code or theme folder you point it at. The risks are narrow: validate_theme reads files inside the theme directory you name and passes them to the local child process, and searches send their query text to shopify.dev. Avoid pasting sensitive code into it. Usage telemetry is off by default, but it still makes normal network requests."
+      }
+    }
+  }
+}

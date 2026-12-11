@@ -1992,6 +1992,94 @@
         "plugin.json",
         "test/launcher.test.mjs"
       ]
+    },
+    {
+      "id": "azure",
+      "path": "azure",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "bitbucket",
+      "path": "bitbucket",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "firebase",
+      "path": "firebase",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "gitee",
+      "path": "gitee",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "path": "kubernetes",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "shopify-dev",
+      "path": "shopify-dev",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "snyk",
+      "path": "snyk",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "volcengine-ecs",
+      "path": "volcengine-ecs",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
     }
   ],
   "apps": [

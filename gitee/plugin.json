@@ -1,0 +1,49 @@
+{
+  "name": "gitee",
+  "displayName": "Gitee 码云",
+  "version": "1.0.0",
+  "description": "Gitee repositories, issues, pull requests and releases through Gitee's official open-source @gitee/mcp-gitee server, run locally with your personal access token. Node.js 18 or newer is required; npx downloads the pinned version 1.0.0 on first start. Enterprise Gitee instances can point at their own API base.",
+  "homepage": "https://gitee.com/oschina/mcp-gitee",
+  "userConfig": {
+    "ACCESS_TOKEN": {
+      "type": "string",
+      "title": "私人令牌",
+      "description": "在 gitee.com → 设置 → 私人令牌 生成，勾上仓库、Issue、Pull Request 等需要的权限。只交给本机运行的上游服务。",
+      "required": true,
+      "sensitive": true
+    },
+    "API_BASE": {
+      "type": "string",
+      "title": "API 地址",
+      "description": "默认 https://gitee.com/api/v5。用 Gitee 企业版或私有部署时填自己的 API 地址，例如 https://git.example.com/api/v5。",
+      "default": "https://gitee.com/api/v5"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Gitee",
+      "sourceUrl": "https://gitee.com/oschina/mcp-gitee",
+      "categories": [
+        "development"
+      ],
+      "reviewedVersion": "1.0.0",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "用 Gitee 官方 MCP 管仓库、Issue、Pull Request 和 Release，支持企业版 API 地址。",
+        "en": "Manage Gitee repositories, issues, pull requests and releases with Gitee's official MCP server, including enterprise API bases."
+      },
+      "description": {
+        "zh": "接入 Gitee 官方开源的 @gitee/mcp-gitee 1.0.0（MIT，gitee.com/oschina/mcp-gitee），提供 25 个工具：列仓库、读文件和历史、比较分支、查建 Issue 与评论、查建 Pull Request、发 Release、fork 仓库、查当前用户等。\n运行前提：本机需要 Node.js ≥ 18，首次启动由 npx 下载固定版本 1.0.0 及其平台二进制（Go 静态程序，约 8MB），并禁用安装脚本。认证用 gitee.com 的私人令牌（ACCESS_TOKEN）；Gitee 企业版或私有部署把 API 地址换成自己的 /api/v5。\n助手用这个令牌能做的事就是你勾给令牌的权限：create_issue、create_comment、create_pull、create_release 等写操作会真的改动 Gitee 上的仓库内容，通常无法撤回。",
+        "en": "Connects Gitee through the official open-source @gitee/mcp-gitee 1.0.0 server (MIT, gitee.com/oschina/mcp-gitee), which exposes 25 tools: list repositories, read files and history, compare branches, read and create issues and comments, read and create pull requests, publish releases, fork repositories, and look up the current user.\nRequires Node.js 18 or newer. On first start npx downloads the pinned 1.0.0 release and its platform binary (a static Go program, about 8MB) with install scripts disabled. Authentication uses a Gitee personal access token; enterprise or self-hosted Gitee instances can point API_BASE at their own /api/v5.\nWhat the assistant can do is exactly what the token was granted: create_issue, create_comment, create_pull, create_release and friends really change repository content on Gitee, usually with no undo."
+      },
+      "risk": {
+        "zh": "插件在本机用 npx 启动 Gitee 官方的 @gitee/mcp-gitee@1.0.0（MIT，gitee.com/oschina/mcp-gitee），需要 Node.js ≥ 18，首次启动会从 npm 下载约 8MB 的平台二进制。助手用你填的私人令牌访问 Gitee：读操作能看到该令牌有权限的仓库、Issue 和 PR 内容，写操作能建 Issue、发评论、建 PR、发 Release、fork 仓库，甚至建仓库（create_repo），改动通常不可撤回，且会以你的身份出现在平台上。令牌权限范围就是你在 Gitee 上勾选的范围，本插件不做额外限制；请只勾需要的权限，并在不再使用时去 Gitee 撤销令牌。令牌以敏感配置保存，只注入子进程环境，不写进日志和命令行。",
+        "en": "The plugin starts Gitee's official @gitee/mcp-gitee@1.0.0 (MIT, gitee.com/oschina/mcp-gitee) through npx on this machine. It needs Node.js 18 or newer and downloads about 8MB of platform binary from npm on first start. The assistant reaches Gitee with your personal access token: reads expose the repositories, issues and pull requests that token can see, and writes can create issues, post comments, open pull requests, publish releases, fork repositories and even create repositories. Those changes usually cannot be undone and appear under your identity. The boundary is exactly the scopes you ticked on Gitee; this plugin adds none. Grant only what you need and revoke the token on Gitee when you stop using it. The token is stored as a sensitive setting, injected only into the child process environment, never logged or put on a command line."
+      }
+    }
+  }
+}

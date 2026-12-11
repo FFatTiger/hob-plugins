@@ -1,0 +1,49 @@
+{
+  "name": "kubernetes",
+  "displayName": "Kubernetes",
+  "version": "1.0.0",
+  "description": "Kubernetes and OpenShift clusters through the official kubernetes-mcp-server: list and inspect pods, deployments, nodes, events, Helm releases, logs and cluster config, and optionally change resources. Read-only by default. Requires Node.js 18 or newer and a working kubeconfig on the machine that runs Hob.",
+  "homepage": "https://github.com/containers/kubernetes-mcp-server",
+  "userConfig": {
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认开启：只注册标记为只读的工具，不能增删改集群资源，也不能 exec 进容器或删 Pod。关掉后助手可以改集群资源，风险由你承担。",
+      "default": true
+    },
+    "KUBECONFIG_PATH": {
+      "type": "string",
+      "title": "kubeconfig 路径（可选）",
+      "description": "要连的集群配置文件绝对路径，例如 /home/you/.kube/config。留空时按上游默认顺序找：本机 shell 里的 $KUBECONFIG，或 ~/.kube/config。它通常含有集群凭据，请当敏感文件看待。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Marc Nuri",
+      "sourceUrl": "https://github.com/containers/kubernetes-mcp-server",
+      "categories": [
+        "development"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "0.2.0",
+      "permissions": [
+        "network",
+        "subprocess",
+        "local_credentials"
+      ],
+      "summary": {
+        "zh": "用原生 Go 的 Kubernetes MCP 管集群：Pod、Deployment、节点、事件、Helm、日志，默认只读。",
+        "en": "Manage clusters with the native Go Kubernetes MCP server: pods, deployments, nodes, events, Helm, logs, read-only by default."
+      },
+      "description": {
+        "zh": "接入 containers/kubernetes-mcp-server 0.2.0（Apache-2.0），一个不靠 kubectl 外壳的原生 Kubernetes / OpenShift MCP 服务：列和看 Pod、Deployment、StatefulSet、节点、事件、命名空间，读日志，查 Helm release，看当前 kubeconfig 内容。\n运行前提：本机需要 Node.js ≥ 18，首次启动由 npx 下载固定版本 0.2.0 及其平台二进制（Go 静态程序，约 90MB），并禁用安装脚本；还需要一份可用的 kubeconfig（默认读 $KUBECONFIG 或 ~/.kube/config，也可以在插件里指定绝对路径）。\n默认只读：插件在数据目录生成 TOML 配置并带 read_only = true，只注册只读工具；关掉只读模式后会出现 pods_delete、pods_exec 这类工具，能直接改动线上集群。上游的 read_only 只是尽力而为的护栏，真正的访问控制在集群 RBAC 和你用的 kubeconfig 身份上。",
+        "en": "Connects containers/kubernetes-mcp-server 0.2.0 (Apache-2.0), a native Kubernetes and OpenShift MCP server that does not shell out to kubectl: list and inspect pods, deployments, stateful sets, nodes, events and namespaces, read logs, check Helm releases, and view the current kubeconfig.\nRequires Node.js 18 or newer. On first start npx downloads the pinned 0.2.0 release and its platform binary (a static Go program, about 90MB) with install scripts disabled. It also needs a working kubeconfig: $KUBECONFIG or ~/.kube/config by default, or an absolute path set in the plugin.\nRead-only by default: the plugin writes a TOML config into its data folder with read_only = true, so only read-only tools are registered. With read-only off, tools such as pods_delete and pods_exec appear and can change a live cluster. Upstream read_only is a best-effort guardrail; real access control is cluster RBAC and the identity in your kubeconfig."
+      },
+      "risk": {
+        "zh": "非厂商官方产品：由 Marc Nuri 在 containers 组织下维护的开源项目 kubernetes-mcp-server 0.2.0（Apache-2.0），我们审过这个版本，不随上游自动升级。插件在本机用 npx 启动它，需要 Node.js ≥ 18，首次启动会从 npm 下载约 90MB 的平台二进制；它读取本机 kubeconfig（含集群地址和凭据）并直接连集群 API。只读模式下助手只能读集群信息，但读到的内容可能包含敏感配置（例如 Secret 的元数据、ConfigMap 内容）；关掉只读后它可以创建、修改、删除集群资源、exec 进容器、删 Pod，这些操作会直接影响线上服务且通常无法撤回。真正的权限边界是该 kubeconfig 身份在集群 RBAC 里的权限，建议给一个只读 ServiceAccount 的 kubeconfig。",
+        "en": "Not a vendor product: an open-source project maintained by Marc Nuri under the containers organisation, kubernetes-mcp-server 0.2.0 (Apache-2.0), reviewed at this exact version with no auto-upgrade. The plugin runs it through npx on this machine, needs Node.js 18 or newer, downloads about 90MB of platform binary from npm on first start, reads the local kubeconfig (cluster address and credentials) and talks to the cluster API directly. In read-only mode the assistant can only read cluster data, but what it reads may include sensitive configuration such as Secret metadata and ConfigMap contents; with read-only off it can create, modify and delete cluster resources, exec into containers and delete pods, which directly affects running services and usually cannot be undone. The real boundary is what that kubeconfig identity can do in cluster RBAC, so prefer a kubeconfig for a read-only ServiceAccount."
+      }
+    }
+  }
+}

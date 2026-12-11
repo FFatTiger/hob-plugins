@@ -1,0 +1,59 @@
+{
+  "name": "bitbucket",
+  "displayName": "Bitbucket",
+  "version": "1.0.0",
+  "description": "Bitbucket Cloud repositories, pull requests, issues and pipelines through the community @aashari/mcp-server-atlassian-bitbucket server, run locally with your own Atlassian credentials. Node.js 18 or newer is required; npx downloads the pinned version 3.1.0 on first start.",
+  "homepage": "https://github.com/aashari/mcp-server-atlassian-bitbucket",
+  "userConfig": {
+    "EMAIL": {
+      "type": "string",
+      "title": "Atlassian 账号邮箱（API token 方式）",
+      "description": "推荐用 scoped API token：在 id.atlassian.com → Security → API tokens 建一个勾上 Bitbucket 权限的 token，这里填你的 Atlassian 账号邮箱。与 App password 方式二选一。"
+    },
+    "API_TOKEN": {
+      "type": "string",
+      "title": "Atlassian API token（API token 方式）",
+      "description": "同一页面生成的 token，通常以 ATATT 开头，只交给本机运行的上游服务。",
+      "sensitive": true
+    },
+    "USERNAME": {
+      "type": "string",
+      "title": "Bitbucket 用户名（App password 方式）",
+      "description": "另一种登录方式：Bitbucket 账号用户名。与 API token 方式二选一。"
+    },
+    "APP_PASSWORD": {
+      "type": "string",
+      "title": "Bitbucket App password（App password 方式）",
+      "description": "在 Bitbucket → Personal settings → App passwords 生成，勾上需要的仓库和 PR 权限。",
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "aashari",
+      "sourceUrl": "https://github.com/aashari/mcp-server-atlassian-bitbucket",
+      "categories": [
+        "development"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "3.1.0",
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "summary": {
+        "zh": "查和改 Bitbucket Cloud 的仓库、Pull Request、Issue：社区 MCP 服务，本机运行。",
+        "en": "Browse and change Bitbucket Cloud repositories, pull requests and issues with a community MCP server, run locally."
+      },
+      "description": {
+        "zh": "接入 Bitbucket Cloud：列工作空间和仓库，读分支、提交和 diff，查和建 Pull Request、评论、Issue，也能按路径直接调 Bitbucket REST API。由社区项目 @aashari/mcp-server-atlassian-bitbucket 3.1.0 提供，本插件用 npx 在本机运行这个固定版本。\n运行前提：本机需要 Node.js ≥ 18，首次启动会从 npm 下载依赖，并在需要时用 git 克隆仓库。登录二选一：填 Atlassian 账号邮箱 + 带 Bitbucket 权限的 scoped API token（推荐），或者 Bitbucket 用户名 + App password。凭据只以环境变量交给本机子进程。\n注意 bb_post、bb_put、bb_patch、bb_delete 会把请求直接发到 Bitbucket，能建、改、删仓库内容、PR 和评论，这些操作通常无法撤回。",
+        "en": "Connects Bitbucket Cloud: list workspaces and repositories, read branches, commits and diffs, look at and create pull requests, comments and issues, and call the Bitbucket REST API by path. Provided by the community project @aashari/mcp-server-atlassian-bitbucket 3.1.0, which this plugin runs locally at that exact version through npx.\nRequires Node.js 18 or newer; dependencies download from npm on first start and git is used when a tool clones a repository. Sign in either with your Atlassian account email plus a scoped API token that has Bitbucket permissions (recommended), or with a Bitbucket username plus an app password. Credentials reach the local child process as environment variables only.\nNote that bb_post, bb_put, bb_patch and bb_delete send requests straight to Bitbucket and can create, change or delete repository content, pull requests and comments, usually with no undo."
+      },
+      "risk": {
+        "zh": "非 Atlassian 官方维护：这是社区项目 @aashari/mcp-server-atlassian-bitbucket@3.1.0（ISC，github.com/aashari/mcp-server-atlassian-bitbucket），我们审过这个版本，不随上游自动升级。插件在本机用 npx 启动它，需要 Node.js ≥ 18，首次启动会从 npm 下载依赖；bb_clone 会调用本机的 git。助手以你填的凭据访问 Bitbucket Cloud：读操作会看到你有权限的私有仓库内容，写操作能提交评论、建或改 Pull Request、改仓库文件，权限范围就是你给这个 token 或 App password 勾的权限，超出这个范围它也做不到。凭据以敏感配置保存，只注入子进程环境，不写进日志和命令行。",
+        "en": "Not maintained by Atlassian: this is the community project @aashari/mcp-server-atlassian-bitbucket@3.1.0 (ISC, github.com/aashari/mcp-server-atlassian-bitbucket), reviewed at this exact version with no auto-upgrade. The plugin runs it through npx on this machine, needs Node.js 18 or newer, downloads dependencies from npm on first start, and bb_clone uses the local git. The assistant reaches Bitbucket Cloud with the credentials you provide: reads expose private repository content you can access, and writes can post comments, create or change pull requests and modify repository files. Its reach is exactly the scopes you ticked on that token or app password and nothing more. Credentials are stored as sensitive settings and only injected into the child process environment, never logged or put on a command line."
+      }
+    }
+  }
+}

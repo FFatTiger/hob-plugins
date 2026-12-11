@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Volcengine ECS">
+  <rect width="64" height="64" rx="14" fill="#1664ff"/>
+  <path d="M18 22h13a5 5 0 0 1 5 5v20H23a5 5 0 0 1-5-5V22Z" fill="#fff" opacity="0.95"/>
+  <rect x="14" y="18" width="4" height="4" rx="1" fill="#fff"/>
+  <rect x="14" y="29" width="4" height="4" rx="1" fill="#fff" opacity="0.75"/>
+  <rect x="14" y="40" width="4" height="4" rx="1" fill="#fff" opacity="0.55"/>
+  <rect x="42" y="18" width="4" height="4" rx="1" fill="#fff" opacity="0.75"/>
+  <rect x="42" y="29" width="4" height="4" rx="1" fill="#fff" opacity="0.55"/>
+  <rect x="42" y="40" width="4" height="4" rx="1" fill="#fff" opacity="0.35"/>
+  <path d="M30 34.5 34.5 39 42 28" fill="none" stroke="#1664ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

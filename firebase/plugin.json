@@ -1,0 +1,53 @@
+{
+  "name": "firebase",
+  "displayName": "Firebase",
+  "version": "1.0.0",
+  "description": "Google Firebase projects from your assistant through the official Firebase MCP server bundled in firebase-tools: Firestore, Auth, Cloud Functions logs, Remote Config, Crashlytics, App Hosting and more. Node.js 20 or newer is required, and the machine must be signed in with the Firebase CLI (firebase login) or sign in through the firebase_login tool.",
+  "homepage": "https://github.com/firebase/firebase-tools/tree/master/src/mcp",
+  "userConfig": {
+    "PROJECT_DIR": {
+      "type": "string",
+      "title": "项目目录（可选）",
+      "description": "要操作的 Firebase 项目根目录（绝对路径），通常是放着 firebase.json 的那个目录。留空则由上游按自己的默认目录工作。"
+    },
+    "ONLY": {
+      "type": "string",
+      "title": "只加载部分功能（可选）",
+      "description": "留空时上游会扫描 firebase.json 和项目文件自动判断要开放哪些工具。填逗号分隔的功能名可以手动限定，例如 core,firestore,database,auth。"
+    },
+    "SERVICE_ACCOUNT_FILE": {
+      "type": "file",
+      "title": "服务账号密钥文件（可选）",
+      "description": "想用服务账号而不是个人登录时，选一个 Google Cloud 服务账号的 JSON 密钥文件；它只作为 GOOGLE_APPLICATION_CREDENTIALS 交给本机子进程。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Google",
+      "sourceUrl": "https://github.com/firebase/firebase-tools",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "reviewedVersion": "15.39.0",
+      "permissions": [
+        "network",
+        "subprocess",
+        "local_credentials"
+      ],
+      "summary": {
+        "zh": "用官方 Firebase MCP 操作 Firestore、Auth、Functions 日志、Remote Config、Crashlytics 等。",
+        "en": "Work with Firestore, Auth, Functions logs, Remote Config, Crashlytics and more through Google's official Firebase MCP server."
+      },
+      "description": {
+        "zh": "接入 Google 官方的 Firebase MCP 服务（firebase-tools 15.39.0 自带的 `firebase mcp`）。它能列项目和 App、查改 Firestore 与 Realtime Database 数据、读 Cloud Functions 日志、管 Auth 用户、看 Crashlytics、改 Remote Config、部署和查看 App Hosting。\n运行前提：本机需要 Node.js ≥ 20，首次启动由 npx 下载固定版本 firebase-tools 15.39.0（依赖约 280MB），并禁用安装脚本。登录方式：先在运行 Hob 的机器上跑过 `firebase login`（登录态存在 $HOME/.config/configstore），或者用提供的 firebase_login 工具完成登录；也可以填服务账号密钥文件改用 GOOGLE_APPLICATION_CREDENTIALS。\n助手调的是真实项目接口：写 Firestore 文档、改 Auth 用户、发 FCM 消息、部署 App Hosting 都会改动线上数据，部分操作按 Firebase 计费，请只给可信助手开这个插件。",
+        "en": "Connects Google's official Firebase MCP server (the `firebase mcp` command in firebase-tools 15.39.0). It can list projects and apps, read and write Firestore and Realtime Database data, read Cloud Functions logs, manage Auth users, read Crashlytics, change Remote Config, and deploy or inspect App Hosting.\nRequires Node.js 20 or newer. On first start npx downloads the pinned firebase-tools 15.39.0 (about 280MB of dependencies) with install scripts disabled. Sign-in: run `firebase login` once on the machine that runs Hob (the session lives in $HOME/.config/configstore), or use the provided firebase_login tool; alternatively point the plugin at a service account key file and it is passed as GOOGLE_APPLICATION_CREDENTIALS.\nThe assistant calls your real project APIs: writing Firestore documents, changing Auth users, sending FCM messages and deploying App Hosting all change live data, and some operations are billed by Firebase. Only enable this plugin for an assistant you trust."
+      },
+      "risk": {
+        "zh": "插件在本机用 npx 启动 Google 官方的 firebase-tools@15.39.0（MIT，github.com/firebase/firebase-tools），需要 Node.js ≥ 20，首次启动会从 npm 下载约 280MB 依赖。助手用运行 Hob 这台机器上 firebase CLI 的登录身份（或你填的服务账号）访问你的 Firebase 项目：读操作能看到项目配置、数据库内容和 Auth 用户信息，写操作能改删 Firestore 数据、改用户账号和自定义声明、改安全规则、部署托管内容。权限边界就是该身份在 Google Cloud IAM 里的角色，本插件不做额外限制；改动通常不可撤回，部分操作会产生费用。如果填了服务账号密钥，请给这个账号最小权限，并把它当作敏感文件保管。",
+        "en": "The plugin starts Google's official firebase-tools@15.39.0 (MIT, github.com/firebase/firebase-tools) through npx on this machine. It needs Node.js 20 or newer and downloads about 280MB of dependencies from npm on first start. The assistant uses the Firebase CLI sign-in of the machine that runs Hob (or the service account you configure) to reach your Firebase projects: reads expose project configuration, database contents and Auth user records, and writes can change or delete Firestore data, change user accounts and custom claims, change security rules, and deploy hosting content. The boundary is whatever role that identity holds in Google Cloud IAM; this plugin adds none. Changes usually cannot be undone and some operations cost money. If you provide a service account key, grant it the least privilege it needs and treat the file as a secret."
+      }
+    }
+  }
+}
