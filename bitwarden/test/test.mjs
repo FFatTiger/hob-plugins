@@ -83,7 +83,9 @@ async function startFakeServeUnix(sockPath, env) {
   const deadline = Date.now() + 5000;
   while (Date.now() < deadline) {
     if (child.exitCode !== null) throw new Error(`假 serve 启动失败：${stderr}`);
-    if (existsSync(sockPath)) {
+    // 假 serve 在 listen 的回调里才把 socket 文件改成 0600：等它改完再试连，不然偶尔会在文件刚建好、还没 chmod 时就连上
+    const mode = () => { try { return statSync(sockPath).mode & 0o777; } catch { return 0; } };
+    if (mode() === 0o600) {
       const ok = await new Promise((resolveConn) => {
         const sock = connect(sockPath, () => { sock.destroy(); resolveConn(true); });
         sock.once("error", () => { sock.destroy(); resolveConn(false); });
@@ -113,6 +115,7 @@ async function withClient(options, callback) {
   };
 
   let sockDir;
+  let sockPath;
   let serveChild;
   let serverEnv = baseEnv;
   if (options?.launcher) {
@@ -127,10 +130,8 @@ async function withClient(options, callback) {
   } else {
     sockDir = mkdtempSync("/tmp/bw-test-sock-");
     chmodSync(sockDir, 0o700);
-    const sockPath = join(sockDir, "bw.sock");
+    sockPath = join(sockDir, "bw.sock");
     serveChild = await startFakeServeUnix(sockPath, baseEnv);
-    assert.equal(statSync(sockDir).mode & 0o777, 0o700);
-    assert.equal(statSync(sockPath).mode & 0o777, 0o600);
     serverEnv = { ...baseEnv, BW_SERVE_SOCKET: sockPath };
   }
 
@@ -143,6 +144,11 @@ async function withClient(options, callback) {
   const client = new Client({ name: "bitwarden-plugin-test", version: "1.0.0" });
   let childPid = null;
   try {
+    // socket 模式下核对假 serve 的握手目录是 0700、socket 文件是 0600；放在 try 里，核对不过也会走下面的清理，不留下 serve 进程
+    if (sockDir) {
+      assert.equal(statSync(sockDir).mode & 0o777, 0o700);
+      assert.equal(statSync(sockPath).mode & 0o777, 0o600);
+    }
     await client.connect(transport);
     childPid = transport.pid;
     await callback(client, db, root);
