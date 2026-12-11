@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "brave-search": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "timeout": 60,
+      "env": {
+        "HOB_BRAVE_SEARCH_API_KEY": "${user_config.API_KEY}",
+        "HOB_BRAVE_SEARCH_DISABLED_TOOLS": "${user_config.DISABLED_TOOLS}"
+      }
+    }
+  }
+}

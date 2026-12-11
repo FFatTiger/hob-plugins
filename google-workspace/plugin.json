@@ -1,0 +1,61 @@
+{
+  "name": "google-workspace",
+  "displayName": "Google Workspace",
+  "version": "1.0.0",
+  "description": "Calendar, Drive, Docs, Sheets, Slides, Tasks, Forms, Contacts and Chat through the community workspace-mcp server, run locally with your own Google OAuth client. Complements Hob's built-in gmail plugin, which only covers Gmail. Read-only by default. Needs uv on this machine and Python 3.12 (uv prepares it); the OAuth token is stored in the plugin data folder, never in your home directory.",
+  "homepage": "https://github.com/taylorwilsdon/google_workspace_mcp",
+  "userConfig": {
+    "CLIENT_ID": {
+      "type": "string",
+      "title": "OAuth 客户端 ID",
+      "description": "在 Google Cloud Console 创建「桌面应用」类型的 OAuth 客户端后复制的客户端 ID。",
+      "required": true
+    },
+    "CLIENT_SECRET": {
+      "type": "string",
+      "title": "OAuth 客户端密钥",
+      "description": "同一个 OAuth 客户端页面上的客户端密钥。",
+      "required": true,
+      "sensitive": true
+    },
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认打开：只申请读权限，写类工具不注册。关掉之后助手可以改日历、上传 Drive 文件、写文档和表格。",
+      "default": true
+    },
+    "TOOLS": {
+      "type": "string",
+      "title": "只加载这些服务（可选）",
+      "description": "例如 gmail,calendar,drive。留空表示上游默认的全部服务；用逗号分隔。"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "taylorwilsdon",
+      "sourceUrl": "https://github.com/taylorwilsdon/google_workspace_mcp",
+      "categories": [
+        "productivity"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "2.10.0",
+      "summary": {
+        "zh": "Google 日历、Drive、文档、表格、幻灯片、任务等本机接入，默认只读，与内置 gmail 插件互补。",
+        "en": "Google Calendar, Drive, Docs, Sheets, Slides and Tasks, run locally and read-only by default; complements the built-in gmail plugin."
+      },
+      "description": {
+        "zh": "把 Google Workspace 的一整套服务接到助手上：日历、Drive、文档、表格、幻灯片、任务、表单、通讯录和 Chat。Hob 内置的 gmail 插件只覆盖 Gmail（官方远程 MCP），日历、Drive、文档这些由这个插件补齐。\n由社区项目 workspace-mcp 2.10.0 提供，本插件在本机用 uvx 运行固定版本：需要本机安装 uv（会自动准备 Python 3.12），首次启动会下载依赖。\n鉴权用你自己的 Google OAuth 客户端：第一次调用需要授权的工具时，上游会给出一个授权链接，你在浏览器里同意后把回调地址贴回对话即可；令牌保存在插件数据目录里（不写进用户主目录），可以用「只读模式」把权限收窄到读取。\n运行前提与权限：需要自建 OAuth 客户端（Google 测试模式下只有你添加的测试账号能授权，且刷新令牌可能 7 天后失效）；助手以你的 Google 身份读写你账号里的内容，关掉只读后可以改日历、覆盖文件、写文档——这些会同步到别人也能看到的地方。",
+        "en": "Connects the whole Google Workspace set to the assistant: Calendar, Drive, Docs, Sheets, Slides, Tasks, Forms, Contacts and Chat. Hob's built-in gmail plugin only covers Gmail (its official remote MCP), so this plugin fills in Calendar, Drive, Docs and the rest.\nProvided by the community project workspace-mcp 2.10.0 and run pinned with uvx on this machine: uv must be installed (it prepares Python 3.12) and dependencies download on first start.\nAuthentication uses your own Google OAuth client. The first tool that needs authorisation returns a consent link; after you approve it in a browser, paste the callback URL back into the conversation. Tokens are stored in the plugin data folder rather than your home directory, and the read-only mode narrows access to reads.\nPrerequisites and permissions: you need your own OAuth client (in Google's testing mode only the test users you add can authorise, and refresh tokens may expire after 7 days). The assistant acts as you and reads your Google content; with read-only off it can change calendars, overwrite Drive files and write documents, which other people can see."
+      },
+      "risk": {
+        "zh": "非官方社区插件：由个人开发者维护的 workspace-mcp 2.10.0（MIT，GitHub taylorwilsdon/google_workspace_mcp），我们审过这个版本，不随上游自动升级；不是 Google 官方项目。插件用 uvx 在本机运行它（需要 uv 与 Python 3.12，首次启动会下载依赖），uvx 没有禁用安装脚本的开关，上游若没有对应 wheel 而退回源码构建，setup.py 会在本机执行。OAuth 客户端 ID 与密钥以环境变量交给子进程，令牌落盘在插件数据目录（权限 0700），不进入命令行。助手以你的身份访问 Google，默认只读，关掉只读后可以修改和删除内容，可能发给别人或覆盖共享文件。授权回调是这台机器上的本地端口，Hob 跑在没有浏览器的服务器上时，需要你能在浏览器里打开授权链接并把回调地址贴回来。",
+        "en": "Unofficial community plugin: workspace-mcp 2.10.0 (MIT, github.com/taylorwilsdon/google_workspace_mcp) maintained by an individual developer, reviewed at this exact version with no auto-upgrade; it is not a Google project. The plugin runs it with uvx on this machine (uv and Python 3.12 required, dependencies download on first start). uvx has no switch to disable install scripts, so if upstream has no matching wheel and falls back to a source build, setup.py runs locally. The OAuth client ID and secret go to the child process through the environment, and tokens are stored in the plugin data folder (mode 0700), never on a command line. Assistants act as you: read-only by default, and with that off they can change and delete content, possibly sending it to others or overwriting shared files. The OAuth callback is a local port on this machine, so on a Hob server without a browser you need to open the consent link yourself and paste the callback URL back."
+      }
+    }
+  }
+}

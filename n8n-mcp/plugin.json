@@ -1,0 +1,68 @@
+{
+  "name": "n8n-mcp",
+  "displayName": "n8n 工作流",
+  "version": "1.0.0",
+  "description": "Search n8n node documentation, validate and build workflows, and — with an API key — manage workflows, executions and credentials on your own n8n instance, through the community n8n-mcp server. Works without an n8n connection for the documentation and validation tools. Needs Node.js 22.23.4 or newer (24.22.1 / 26.12.1 in their lines); npx downloads the pinned 2.106.0 release (~90 MB) into the plugin data folder on first start.",
+  "homepage": "https://github.com/czlonkowski/n8n-mcp",
+  "userConfig": {
+    "API_URL": {
+      "type": "string",
+      "title": "n8n 地址（可选）",
+      "description": "例如 https://n8n.example.com。留空就只用文档与校验工具，不连你的实例。",
+      "default": ""
+    },
+    "API_KEY": {
+      "type": "string",
+      "title": "n8n API Key（可选）",
+      "description": "n8n「设置 → n8n API」里创建的密钥。填了地址就要一起填它。",
+      "sensitive": true,
+      "default": ""
+    },
+    "SECURITY_MODE": {
+      "type": "string",
+      "title": "地址安全模式",
+      "description": "strict：拒绝回环和私有地址（默认）。moderate：允许 localhost，适合 n8n 跑在本机。permissive：也允许局域网地址。",
+      "options": [
+        "strict",
+        "moderate",
+        "permissive"
+      ],
+      "default": "strict",
+      "required": true
+    },
+    "DISABLED_TOOLS": {
+      "type": "string",
+      "title": "要禁用的工具（可选）",
+      "description": "例如 n8n_delete_workflow,n8n_manage_credentials。留空表示上游默认的全部工具。",
+      "default": ""
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "czlonkowski",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-mcp",
+      "categories": [
+        "development"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "unofficial": true,
+      "reviewedVersion": "2.106.0",
+      "summary": {
+        "zh": "n8n 工作流助手：节点文档、校验与构建，填了 API Key 还能管理实例上的工作流与执行。",
+        "en": "n8n workflow assistant: node docs, validation and building, plus instance workflow and execution management with an API key."
+      },
+      "description": {
+        "zh": "n8n 工作流助手：在 3870 个节点和 2352 个模板里搜索、看节点文档、校验节点参数与整条工作流，帮助手把工作流搭对再导进 n8n。\n由社区项目 n8n-mcp 2.106.0 提供，本插件在本机用 npx 运行固定版本：首次启动会把约 90MB 的包下载到插件数据目录，之后复用；需要本机 Node.js ≥ 22.23.4（24 线 24.22.1，26 线 26.12.1）。\n只填节点文档相关的工具不需要 n8n 连接；填了 API_URL 和 API_KEY 之后，还能列出/创建/修改工作流、看执行记录、管理凭证与数据表——这些是对你实例的真实写操作。\n安全与隐私：遥测默认关闭（N8N_MCP_TELEMETRY_DISABLED），调试日志走 stderr 不污染 MCP。默认 strict 模式拒绝本地和私有地址，n8n 跑在本机时要把地址安全模式改成 moderate，否则连不上。DISABLED_TOOLS 可以禁掉删除、改凭证这类高危工具。",
+        "en": "An n8n workflow assistant: search 3,870 nodes and 2,352 templates, read node docs, validate node parameters and whole workflows, so the assistant builds workflows correctly before importing them into n8n.\nProvided by the community project n8n-mcp 2.106.0 and run pinned with npx on this machine: the first start downloads about 90 MB into the plugin data folder and reuses it afterwards. Needs Node.js 22.23.4 or newer (24.22.1 on the 24 line, 26.12.1 on the 26 line).\nThe documentation and validation tools work without an n8n connection; with API_URL and API_KEY it can also list, create and change workflows, read executions, and manage credentials and data tables — real writes to your instance.\nSafety and privacy: telemetry is disabled (N8N_MCP_TELEMETRY_DISABLED) and diagnostics go to stderr instead of the MCP stream. The default strict mode refuses local and private addresses, so set the security mode to moderate when n8n runs on this machine. DISABLED_TOOLS can switch off destructive or credential-handling tools."
+      },
+      "risk": {
+        "zh": "非官方社区插件：由个人开发者维护的 n8n-mcp 2.106.0（MIT，GitHub czlonkowski/n8n-mcp），我们审过这个版本，不随上游自动升级；不是 n8n 官方项目。插件在运行 Hob 的机器上用 npx 启动它，需要本机 Node.js ≥ 22.23.4，首次启动会从 npm 下载约 90MB 的包（已禁用安装脚本），缓存放在插件数据目录。API Key 以环境变量交给这个本机子进程，不进入命令行。填了 API Key 后，助手能以该密钥的权限改动你实例上的工作流、执行和凭证——包括删除和覆盖，且通常不可撤回；DISABLED_TOOLS 和 n8n 侧的只读密钥是更稳的护栏。助手的每个查询都会发到你填的 n8n 地址。",
+        "en": "Unofficial community plugin: n8n-mcp 2.106.0 (MIT, github.com/czlonkowski/n8n-mcp) maintained by an individual developer, reviewed at this exact version with no auto-upgrade; it is not an n8n project. It runs through npx on the machine running Hob, needs Node.js 22.23.4 or newer, downloads about 90 MB from npm on first start with install scripts disabled, and caches it in the plugin data folder. The API key is passed to that local child process through the environment, not on a command line. With an API key configured, assistants can change workflows, executions and credentials on your instance within that key's rights — including deletions and overwrites, which usually cannot be undone; DISABLED_TOOLS and a read-only n8n API key are the safer guardrails. Every query goes to the n8n address you configure."
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Google Workspace">
+  <rect width="64" height="64" rx="14" fill="#fff"/>
+  <rect x="13" y="13" width="17" height="17" rx="3" fill="#4285f4"/>
+  <rect x="34" y="13" width="17" height="17" rx="3" fill="#ea4335"/>
+  <rect x="13" y="34" width="17" height="17" rx="3" fill="#fbbc05"/>
+  <rect x="34" y="34" width="17" height="17" rx="3" fill="#34a853"/>
+  <circle cx="32" cy="32" r="4.2" fill="#202124" opacity="0.85"/>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "qweather": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 300,
+      "timeout": 30,
+      "env": {
+        "HOB_QWEATHER_API_KEY": "${user_config.API_KEY}",
+        "HOB_QWEATHER_API_BASE": "${user_config.API_BASE}",
+        "HOB_QWEATHER_PROJECT_ID": "${user_config.PROJECT_ID}",
+        "HOB_QWEATHER_KEY_ID": "${user_config.KEY_ID}",
+        "HOB_QWEATHER_PRIVATE_KEY_PATH": "${user_config.PRIVATE_KEY_PATH}",
+        "HOB_QWEATHER_DEVELOPER_ID": "${user_config.DEVELOPER_ID}"
+      }
+    }
+  }
+}

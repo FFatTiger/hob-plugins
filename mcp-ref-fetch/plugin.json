@@ -1,0 +1,48 @@
+{
+  "name": "mcp-ref-fetch",
+  "displayName": "网页抓取 Fetch",
+  "version": "1.0.0",
+  "description": "Fetch a web page and turn it into Markdown for the assistant, using the official MCP reference server (mcp-server-fetch 2026.12.5) run locally with uv. Private, loopback and link-local addresses are refused by default and robots.txt is respected. Needs uv on this machine and Python 3.12 (uv prepares it).",
+  "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+  "userConfig": {
+    "IGNORE_ROBOTS": {
+      "type": "boolean",
+      "title": "忽略 robots.txt",
+      "description": "打开后不再检查目标站点的 robots.txt，可能违反站点的抓取规则，默认关闭。",
+      "default": false
+    },
+    "ALLOW_PRIVATE_IPS": {
+      "type": "boolean",
+      "title": "允许访问内网地址",
+      "description": "打开后可以抓取 127.0.0.1、局域网和 link-local 地址，等于把本机与内网服务暴露给助手，默认关闭，恢复默认请关掉。",
+      "default": false
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Model Context Protocol",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+      "categories": [
+        "search"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "reviewedVersion": "2026.12.5",
+      "summary": {
+        "zh": "MCP 官方参考抓取服务本机运行：把网页转成 Markdown，默认拒绝内网地址并遵守 robots.txt。",
+        "en": "The official MCP reference fetch server, run locally: pages become Markdown, private addresses are refused by default."
+      },
+      "description": {
+        "zh": "把任意网页抓下来转成 Markdown（正文提取，去掉导航和脚本），交给助手阅读和引用。用的是 MCP 官方仓库里的参考实现 mcp-server-fetch。\n本插件用 uvx 在本机运行固定版本 2026.12.5：需要本机安装 uv，uv 会自动准备 Python 3.12 环境，首次启动会下载依赖。\n安全默认：默认拒绝私有地址、回环地址和 link-local 地址（避免助手借抓取访问本机或内网服务），默认遵守 robots.txt；两个限制都可以在配置里显式关掉，但请只在明确需要时打开。\n运行前提与权限：抓取是主动外发请求，目标站点会看到这台机器的 IP；对需要登录或靠 JavaScript 渲染的页面通常拿不到内容。",
+        "en": "Fetches a web page and turns it into Markdown (main content extracted, navigation and scripts dropped) so the assistant can read and cite it. It uses mcp-server-fetch, the reference implementation from the official MCP repository.\nThis plugin runs the pinned 2026.12.5 release with uvx on this machine: uv must be installed, uv prepares a Python 3.12 environment, and dependencies download on first start.\nSafe defaults: private, loopback and link-local addresses are refused (so the assistant cannot use fetching to reach this machine or your intranet) and robots.txt is respected. Both limits can be turned off explicitly in the settings; only do that when you really need to.\nPrerequisites and permissions: every fetch is an outbound request, and the target site sees this machine's IP. Pages that need a login or are rendered by JavaScript usually yield little content."
+      },
+      "risk": {
+        "zh": "本插件用 uvx 在本机启动 mcp-server-fetch==2026.12.5（MIT，官方 MCP 仓库的参考实现），需要本机安装 uv 与 Python 3.12（由 uv 准备；首次启动会下载依赖）。uvx 没有禁用安装脚本的开关：上游若没有对应 wheel 而退回源码构建，setup.py 会在本机执行，这是 uvx 渠道本身的边界。抓取内容来自公开网页，可能被反爬拦截、返回不完整或被页面内容误导；除非你显式打开「允许访问内网地址」，否则抓不到本机和内网服务。默认遵守 robots.txt。",
+        "en": "This plugin starts mcp-server-fetch==2026.12.5 (MIT, the reference implementation in the official MCP repository) through uvx on this machine. It needs uv and Python 3.12, which uv prepares, and downloads dependencies on first start. uvx has no switch to disable install scripts: if upstream has no matching wheel and falls back to a source build, setup.py runs locally — that is a boundary of the uvx channel itself. Fetched content is public web content: sites may block scraping, return partial pages, or embed text that misleads the model. Unless you explicitly enable intranet access, this machine and your LAN cannot be reached, and robots.txt is respected by default."
+      }
+    }
+  }
+}

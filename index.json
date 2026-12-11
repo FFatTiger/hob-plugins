@@ -891,6 +891,94 @@
         "mcp.json",
         "plugin.json"
       ]
+    },
+    {
+      "id": "brave-search",
+      "path": "brave-search",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "bright-data",
+      "path": "bright-data",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "google-workspace",
+      "path": "google-workspace",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "mcp-ref-fetch",
+      "path": "mcp-ref-fetch",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "n8n-mcp",
+      "path": "n8n-mcp",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "perplexity",
+      "path": "perplexity",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "qweather",
+      "path": "qweather",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
+    },
+    {
+      "id": "unifi-network",
+      "path": "unifi-network",
+      "files": [
+        "icon.svg",
+        "launcher.mjs",
+        "mcp.json",
+        "plugin.json",
+        "test/launcher.test.mjs"
+      ]
     }
   ],
   "apps": [

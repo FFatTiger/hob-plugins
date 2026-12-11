@@ -1,0 +1,49 @@
+{
+  "name": "perplexity",
+  "displayName": "Perplexity",
+  "version": "1.0.0",
+  "description": "Real-time web search, reasoning and deep research through Perplexity's official @perplexity-ai/mcp-server, run locally with your own Sonar API key. Answers come back with citations. Needs Node.js 18 or newer; npx downloads the pinned 1.5.0 release on first start.",
+  "homepage": "https://github.com/perplexityai/modelcontextprotocol",
+  "userConfig": {
+    "API_KEY": {
+      "type": "string",
+      "title": "API Key",
+      "description": "Perplexity 账号设置里生成的 API Key（pplx- 开头）。",
+      "required": true,
+      "sensitive": true
+    },
+    "BASE_URL": {
+      "type": "string",
+      "title": "API 地址",
+      "description": "默认 https://api.perplexity.ai。只有在用自建或代理网关时才改这里。",
+      "default": "https://api.perplexity.ai"
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Perplexity",
+      "sourceUrl": "https://github.com/perplexityai/modelcontextprotocol",
+      "categories": [
+        "search"
+      ],
+      "permissions": [
+        "network",
+        "subprocess"
+      ],
+      "reviewedVersion": "1.5.0",
+      "summary": {
+        "zh": "Perplexity 官方 API 本机接入：实时联网问答、推理与深度研究，回答带引用来源。",
+        "en": "Perplexity's official API, run locally: real-time web answers, reasoning and deep research with citations."
+      },
+      "description": {
+        "zh": "通过 Perplexity 官方的开源 MCP（@perplexity-ai/mcp-server）提问：实时联网搜索、推理和深度研究，回答会带上引用来源，方便核对。\n由 Perplexity 官方包 1.5.0 提供，本插件在本机用 npx 运行固定版本：首次启动会从 npm 下载依赖，需要本机 Node.js ≥ 18。\nBASE_URL 默认指向 api.perplexity.ai，只有走自建或代理网关时才需要改。\n运行前提与权限：需要自备 Perplexity Sonar API Key；问题会连同上下文发到 Perplexity（或你填的网关），按 token 和请求次数计费，费用由你的账号承担。",
+        "en": "Asks questions through Perplexity's official open-source MCP (@perplexity-ai/mcp-server): real-time web search, reasoning and deep research, with the sources cited so you can check them.\nIt runs the pinned 1.5.0 release of the official Perplexity package with npx on this machine: the first start downloads dependencies from npm and needs Node.js 18 or newer.\nBASE_URL points at api.perplexity.ai by default; change it only when you route through your own or a proxy gateway.\nPrerequisites and permissions: you need your own Perplexity Sonar API key. Questions and their context are sent to Perplexity (or the gateway you configure) and are billed per token and per request to your account."
+      },
+      "risk": {
+        "zh": "本插件在运行 Hob 的机器上用 npx 启动 @perplexity-ai/mcp-server@1.5.0（MIT，GitHub perplexityai/modelcontextprotocol），需要本机 Node.js ≥ 18，首次启动会从 npm 下载依赖（已禁用安装脚本）。API Key 只交给这个本机子进程，不进入命令行。助手发给 Perplexity 的问题、你贴进去的文本都会离开本机，并按你的 API 额度计费；回答里的引用来自 Perplexity 的检索结果，仍需自行核对。",
+        "en": "This plugin starts @perplexity-ai/mcp-server@1.5.0 (MIT, github.com/perplexityai/modelcontextprotocol) with npx on the machine running Hob. It needs Node.js 18 or newer and downloads dependencies from npm on first start with install scripts disabled. The API key goes only to that local child process and never onto a command line. Questions the assistant sends, and any text you paste into them, leave this machine and are billed against your API quota; the citations come from Perplexity's own retrieval and still need checking."
+      }
+    }
+  }
+}
