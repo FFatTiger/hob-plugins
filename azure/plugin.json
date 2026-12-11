@@ -1,0 +1,76 @@
+{
+  "name": "azure",
+  "displayName": "Azure",
+  "version": "1.0.0",
+  "description": "Work with Azure resources through Microsoft's official Azure MCP Server, run locally with your own Azure identity: subscriptions, resource groups, storage, Cosmos DB, AKS, App Service, Key Vault, Monitor and more. Read-only by default. Requires Node.js 22 or newer and an authenticated Azure identity (az login, or a service principal).",
+  "homepage": "https://github.com/microsoft/mcp/tree/main/servers/Azure.Mcp.Server",
+  "userConfig": {
+    "READ_ONLY": {
+      "type": "boolean",
+      "title": "只读模式",
+      "description": "默认开启：只注册不修改 Azure 资源的工具。关掉后助手可以创建、修改和删除资源，风险由你承担。",
+      "default": true
+    },
+    "CLOUD": {
+      "type": "string",
+      "title": "Azure 云环境",
+      "description": "AzureCloud 是国际版；国内世纪互联选 AzureChinaCloud；美国政府云选 AzureUSGovernment。身份要先在对应云上登录（az cloud set --name … 再 az login）。",
+      "options": [
+        "AzureCloud",
+        "AzureChinaCloud",
+        "AzureUSGovernment"
+      ],
+      "default": "AzureCloud"
+    },
+    "NAMESPACE": {
+      "type": "string",
+      "title": "只开放部分服务（可选）",
+      "description": "留空表示开放全部服务命名空间。填逗号分隔的命名空间名可以减少工具数量和上下文占用，例如 storage,keyvault,cosmos,aks。"
+    },
+    "TENANT_ID": {
+      "type": "string",
+      "title": "服务主体 Tenant ID（可选）",
+      "description": "不想用本机 az login 的身份时，填服务主体的租户 ID。三项服务主体配置要么都填，要么都留空。"
+    },
+    "CLIENT_ID": {
+      "type": "string",
+      "title": "服务主体 Client ID（可选）",
+      "description": "服务主体（应用注册）的客户端 ID。"
+    },
+    "CLIENT_SECRET": {
+      "type": "string",
+      "title": "服务主体 Client Secret（可选）",
+      "description": "服务主体的客户端密钥，只交给本机运行的上游服务。建议给这个服务主体只授予需要的只读角色。",
+      "sensitive": true
+    }
+  },
+  "extensions": {
+    "com.hob.plugins": {
+      "icon": "icon.svg",
+      "publisher": "Microsoft",
+      "sourceUrl": "https://github.com/microsoft/mcp",
+      "categories": [
+        "development",
+        "data"
+      ],
+      "reviewedVersion": "3.0.3",
+      "permissions": [
+        "network",
+        "subprocess",
+        "local_credentials"
+      ],
+      "summary": {
+        "zh": "用你自己的 Azure 身份在本机查和管理 Azure 资源，默认只读。",
+        "en": "Work with Azure resources through Microsoft's official MCP server and your own Azure identity, read-only by default."
+      },
+      "description": {
+        "zh": "接入微软官方的 Azure MCP Server（@azure/mcp 3.0.3，MIT）。它以服务命名空间的形式提供订阅、资源组、存储、Cosmos DB、AKS、App Service、Key Vault、Monitor、ARM 模板等能力，默认暴露 60 多个工具。\n运行前提：本机需要 Node.js ≥ 22，首次启动由 npx 下载固定版本 3.0.3 及其平台二进制（约 150MB），并禁用安装脚本。身份用本机的 az login 登录态（需要装 Azure CLI 并登录过），或者在插件里填服务主体的 TENANT_ID / CLIENT_ID / CLIENT_SECRET 三项；上游通过官方 Azure Identity SDK 取令牌，本插件不保存令牌。\n默认开启只读模式（--read-only），只注册不会修改资源的工具；关掉之后助手能创建、修改、删除 Azure 资源，请先确认自己给它的身份只有该有的权限。CLOUD 选 AzureChinaCloud 时，身份要在世纪互联云上重新登录。",
+        "en": "Connects Microsoft's official Azure MCP Server (@azure/mcp 3.0.3, MIT). It exposes Azure through service namespaces — subscriptions, resource groups, storage, Cosmos DB, AKS, App Service, Key Vault, Monitor, ARM templates — with more than 60 tools by default.\nRequires Node.js 22 or newer on this machine. On first start npx downloads the pinned 3.0.3 release plus its platform binary (about 150MB) with install scripts disabled. Authentication uses the local az login session (Azure CLI installed and logged in), or a service principal when TENANT_ID, CLIENT_ID and CLIENT_SECRET are all filled in; tokens come from the official Azure Identity SDK and this plugin never stores them.\nRead-only mode (--read-only) is on by default and only registers tools that do not change resources. With it off, the assistant can create, modify and delete Azure resources, so first make sure the identity it uses has only the permissions it needs. For AzureChinaCloud the identity has to sign in to the 21Vianet cloud separately."
+      },
+      "risk": {
+        "zh": "插件在本机用 npx 启动微软官方的 @azure/mcp@3.0.3（MIT，github.com/microsoft/mcp），需要 Node.js ≥ 22，首次启动会从 npm 下载约 150MB 的平台二进制。助手以你的 Azure 身份调用真实接口：读操作会读取订阅里的资源信息，关掉只读模式后还能创建、修改和删除资源、改配置、启停服务，这些操作通常无法撤回，也可能产生费用。上游的权限边界就是该身份在 Azure RBAC 里的权限，本插件不做额外限制；建议给一个只读或最小权限的身份，并在不需要时保持只读模式。若填了服务主体密钥，它以敏感配置保存，只注入子进程环境，不写进日志和命令行。",
+        "en": "The plugin starts Microsoft's official @azure/mcp@3.0.3 (MIT, github.com/microsoft/mcp) through npx on this machine. It needs Node.js 22 or newer and downloads about 150MB of platform binary from npm on first start. The assistant acts with your Azure identity against the real APIs: reads expose resource details from your subscriptions, and with read-only mode off it can also create, modify and delete resources, change configuration and start or stop services, which usually cannot be undone and may cost money. The upstream permission boundary is whatever that identity holds in Azure RBAC; this plugin adds none. Prefer a read-only or least-privilege identity and leave read-only mode on when you do not need writes. A service principal secret is stored as a sensitive setting and only injected into the child process environment, never logged or put on a command line."
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "azure": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 600,
+      "timeout": 300,
+      "env": {
+        "HOB_AZURE_READ_ONLY": "${user_config.READ_ONLY}",
+        "HOB_AZURE_CLOUD": "${user_config.CLOUD}",
+        "HOB_AZURE_NAMESPACE": "${user_config.NAMESPACE}",
+        "HOB_AZURE_TENANT_ID": "${user_config.TENANT_ID}",
+        "HOB_AZURE_CLIENT_ID": "${user_config.CLIENT_ID}",
+        "HOB_AZURE_CLIENT_SECRET": "${user_config.CLIENT_SECRET}"
+      }
+    }
+  }
+}

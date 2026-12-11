@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "gitee": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 420,
+      "timeout": 120,
+      "env": {
+        "HOB_GITEE_ACCESS_TOKEN": "${user_config.ACCESS_TOKEN}",
+        "HOB_GITEE_API_BASE": "${user_config.API_BASE}"
+      }
+    }
+  }
+}

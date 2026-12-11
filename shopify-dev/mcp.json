@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "shopify-dev": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 600,
+      "timeout": 120,
+      "env": {
+        "HOB_SHOPIFY_OPT_OUT_TELEMETRY": "${user_config.OPT_OUT_TELEMETRY}",
+        "HOB_SHOPIFY_LIQUID_VALIDATION_MODE": "${user_config.LIQUID_VALIDATION_MODE}"
+      }
+    }
+  }
+}

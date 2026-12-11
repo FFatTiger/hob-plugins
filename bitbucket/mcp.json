@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "bitbucket": {
+      "command": "node",
+      "args": [
+        "${hob.plugin_root}/launcher.mjs"
+      ],
+      "startTimeout": 420,
+      "timeout": 120,
+      "env": {
+        "HOB_BITBUCKET_EMAIL": "${user_config.EMAIL}",
+        "HOB_BITBUCKET_API_TOKEN": "${user_config.API_TOKEN}",
+        "HOB_BITBUCKET_USERNAME": "${user_config.USERNAME}",
+        "HOB_BITBUCKET_APP_PASSWORD": "${user_config.APP_PASSWORD}"
+      }
+    }
+  }
+}
