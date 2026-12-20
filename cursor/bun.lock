@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-cursor",
       "dependencies": {
-        "@magpie-community/opencode-cursor-auth": "0.2.81",
+        "@magpie-community/opencode-cursor-auth": "0.2.88",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-cursor-auth": ["@magpie-community/opencode-cursor-auth@0.2.81", "", {}, "sha512-X7tqJftLybRcgkX5ons1qYZbjdLEAX4Kuu36K2nxjAV9SO2uBBNlWxn1KXKiDbLGltHI5tUwWgJvwjIVpshMjQ=="],
+    "@magpie-community/opencode-cursor-auth": ["@magpie-community/opencode-cursor-auth@0.2.88", "", {}, "sha512-5w/VjEUAurlC0pssmZi4OqbcGVKwm2mjvDyKFKjFbRSSAF39ijBdhlAHQXqb42oqLQR6ceZymrmy3fqw2X5EsQ=="],
   }
 }
