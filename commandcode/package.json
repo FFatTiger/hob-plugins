@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@magpie-community/opencode-commandcode-auth": "0.1.30"
+    "@magpie-community/opencode-commandcode-auth": "0.1.34"
   }
 }
