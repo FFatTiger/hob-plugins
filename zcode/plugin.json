@@ -1,7 +1,7 @@
 {
   "name": "zcode",
   "displayName": "ZCode (GLM 编程套餐)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "接入 Z.ai（含国内站）、智谱（BigModel）GLM 编程套餐、团队席位及 ZCode Start Plan，支持网页登录、API 密钥和额度窗口。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/zcode",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/zcode",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.80",
+      "reviewedVersion": "0.1.87",
       "summary": {
         "zh": "接入 Z.ai（含国内站）/ 智谱 GLM 编程套餐与团队席位，支持网页登录与额度查询。",
         "en": "Connect Z.ai (including Z.ai China), BigModel GLM Coding Plan, team seats, and Start Plan with web sign-in and quota windows."
@@ -21,15 +21,15 @@
         "en": "Connect Z.ai, Z.ai China and BigModel GLM Coding Plan, team seats, and free Start Plan. Supports web polling OAuth, local ZCode app sign-in reuse, API keys, and quota windows; when the site withholds a key secret, a short-lived project access token is used as ZCode 4.0 does."
       },
       "risk": {
-        "zh": "非官方社区维护插件。非官方接入可能导致账号被厂商限制或封禁；选择复用 ZCode 客户端登录时会读取运行 Hob 机器上的本机凭据文件，ZCode 3.18 起还会在添加该登录时读一次系统钥匙串里的凭据加密密钥。",
-        "en": "Unofficial community-maintained plugin. Unofficial access may lead to account limits or suspension; using the local ZCode app sign-in option reads local credentials on the Hob host machine, and from ZCode 3.18 it also reads the credential encryption key from the system keychain once when that sign-in is added."
+        "zh": "非官方社区维护插件。非官方接入可能导致账号被厂商限制或封禁；选择复用 ZCode 客户端登录时会读取运行 Hob 机器上的本机凭据文件，ZCode 3.18 起还会在添加该登录时读一次系统钥匙串里的凭据加密密钥。当 ZCode 以 3012 代码提示 Start Plan 账号因违规被停用时，插件会让该账号和本机的其他 ZCode 账号在 24 小时内不再请求 zcode.z.ai，并把停用标记（会话哈希与截止时间，不含令牌）写到 ~/.local/share/opencode-zcode-auth/suspended.json。",
+        "en": "Unofficial community-maintained plugin. Unofficial access may lead to account limits or suspension; using the local ZCode app sign-in option reads local credentials on the Hob host machine, and from ZCode 3.18 it also reads the credential encryption key from the system keychain once when that sign-in is added. When ZCode answers code 3012 saying a Start Plan account is suspended for misuse, the plugin keeps that account and this machine's other ZCode accounts off zcode.z.ai for 24 hours and stores the hold (a session hash and its end time, no tokens) in ~/.local/share/opencode-zcode-auth/suspended.json."
       },
       "permissions": ["network", "local_credentials", "bun_runtime"],
       "providers": [
         {
           "package": "@magpie-community/opencode-zcode-auth",
-          "version": "0.1.80",
-          "integrity": "sha512-g9mSQSmz0sF7QQM3CsSGFMweGEip2/sGj3igU/Eb0dV81lMzV5OMB+8F/vpgbodPhKNRQvcYTWSqcrC+BcN+iA=="
+          "version": "0.1.87",
+          "integrity": "sha512-OILCDffwWUXo1emUD43cUdkIIWs/YnRtp4KZLpyKw34PToYSpe1jg6gbOkeCXtlKEj/hmcCSk7zWrOB1+QiUZQ=="
         }
       ]
     }

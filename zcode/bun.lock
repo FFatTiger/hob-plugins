@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-zcode",
       "dependencies": {
-        "@magpie-community/opencode-zcode-auth": "0.1.80",
+        "@magpie-community/opencode-zcode-auth": "0.1.87",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-zcode-auth": ["@magpie-community/opencode-zcode-auth@0.1.80", "", {}, "sha512-g9mSQSmz0sF7QQM3CsSGFMweGEip2/sGj3igU/Eb0dV81lMzV5OMB+8F/vpgbodPhKNRQvcYTWSqcrC+BcN+iA=="],
+    "@magpie-community/opencode-zcode-auth": ["@magpie-community/opencode-zcode-auth@0.1.87", "", {}, "sha512-OILCDffwWUXo1emUD43cUdkIIWs/YnRtp4KZLpyKw34PToYSpe1jg6gbOkeCXtlKEj/hmcCSk7zWrOB1+QiUZQ=="],
   }
 }
