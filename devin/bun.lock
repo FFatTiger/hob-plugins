@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-devin",
       "dependencies": {
-        "@magpie-community/opencode-devin-auth": "0.1.53",
+        "@magpie-community/opencode-devin-auth": "0.1.57",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-devin-auth": ["@magpie-community/opencode-devin-auth@0.1.53", "", {}, "sha512-DtLKa9NlLCIm4UXFoqNEtjrY6reQdFxU9ncVdQwxDiWRnder+VbBsD0s86To2NCIpJz1SjBhPSd8VysEzYQgng=="],
+    "@magpie-community/opencode-devin-auth": ["@magpie-community/opencode-devin-auth@0.1.57", "", {}, "sha512-a96Ytvfwcd0E5sV0BMeaIBgrtVUwpE5fIvpf0AALSmi72DlfuExNg5X7NDn8aJhqdu5TtzTHozFDTFg0oKqOuQ=="],
   }
 }
