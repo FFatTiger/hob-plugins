@@ -1,7 +1,7 @@
 {
   "name": "minimax",
   "displayName": "MiniMax Code",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "使用 MiniMax Code 账号的积分与 M Plan（国内 minimax.cn / 国际 minimax.io），设备码登录，支持 Anthropic 与 OpenAI 兼容协议并可查额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/minimax",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/minimax",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.2.18",
+      "reviewedVersion": "0.2.24",
       "summary": {
         "zh": "接入 MiniMax Code 国内版与国际版，设备码登录，可查额度与重置卡。",
         "en": "Connect MiniMax Code China and international accounts with device-code sign-in, quota views, and reset cards."
@@ -28,8 +28,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-minimax-auth",
-          "version": "0.2.18",
-          "integrity": "sha512-JYRm5pnpD7QUp0mj+pPdlaYpI3x8GJWGQsCPL/gRNaB0OPXHJYJIvYCcmfVeG0Vh7YWmzWFFgFasdXCZ9zKVLA=="
+          "version": "0.2.24",
+          "integrity": "sha512-KNVCnxCduTtZ6N1MacOHYmxeY70dJ9ERbFbuAv4USYdK+w9tNF3t1OLLyb4OQwtHbeCrPIyz6pt4X2MAkrx6qQ=="
         }
       ]
     }

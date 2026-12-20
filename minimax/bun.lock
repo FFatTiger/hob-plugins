@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-minimax",
       "dependencies": {
-        "@magpie-community/opencode-minimax-auth": "0.2.18",
+        "@magpie-community/opencode-minimax-auth": "0.2.24",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-minimax-auth": ["@magpie-community/opencode-minimax-auth@0.2.18", "", {}, "sha512-JYRm5pnpD7QUp0mj+pPdlaYpI3x8GJWGQsCPL/gRNaB0OPXHJYJIvYCcmfVeG0Vh7YWmzWFFgFasdXCZ9zKVLA=="],
+    "@magpie-community/opencode-minimax-auth": ["@magpie-community/opencode-minimax-auth@0.2.24", "", {}, "sha512-KNVCnxCduTtZ6N1MacOHYmxeY70dJ9ERbFbuAv4USYdK+w9tNF3t1OLLyb4OQwtHbeCrPIyz6pt4X2MAkrx6qQ=="],
   }
 }
