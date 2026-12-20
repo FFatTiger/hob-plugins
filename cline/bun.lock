@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-cline",
       "dependencies": {
-        "@magpie-community/opencode-cline-auth": "0.1.18",
+        "@magpie-community/opencode-cline-auth": "0.1.19",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-cline-auth": ["@magpie-community/opencode-cline-auth@0.1.18", "", {}, "sha512-PWp7gP1f0GTuB9zyF4wX7E7llgZE6qjJJScbRFUm9G7p7pOP7xVMd4aQZmQhkp5wfHDlZ8LtxjZMRbKq+5cA4A=="],
+    "@magpie-community/opencode-cline-auth": ["@magpie-community/opencode-cline-auth@0.1.19", "", {}, "sha512-UeqLGTOaK6oh0ya6dGECMiD6FjL0jid7pKz/DVoaHLZsXsf/GDkI8ErueNFDTiobl1Yv9uAyj3MTl2xmQNpFtg=="],
   }
 }

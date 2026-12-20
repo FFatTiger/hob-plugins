@@ -1,7 +1,7 @@
 {
   "name": "cline",
   "displayName": "Cline",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "用你的 Cline 账号使用 Cline 网关的模型（按量计费模型、ClinePass 与免费模型），设备码登录或 API Key，可看余额与额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/cline",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/cline",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.18",
+      "reviewedVersion": "0.1.19",
       "summary": {
         "zh": "通过 Cline 账号使用 Cline 网关的模型，设备码登录或 API Key，可看余额与 ClinePass 额度。",
         "en": "Use the models Cline's gateway serves on your own Cline account, with device-code sign-in or an API key, plus balance and ClinePass limits."
@@ -28,8 +28,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-cline-auth",
-          "version": "0.1.18",
-          "integrity": "sha512-PWp7gP1f0GTuB9zyF4wX7E7llgZE6qjJJScbRFUm9G7p7pOP7xVMd4aQZmQhkp5wfHDlZ8LtxjZMRbKq+5cA4A=="
+          "version": "0.1.19",
+          "integrity": "sha512-UeqLGTOaK6oh0ya6dGECMiD6FjL0jid7pKz/DVoaHLZsXsf/GDkI8ErueNFDTiobl1Yv9uAyj3MTl2xmQNpFtg=="
         }
       ]
     }
