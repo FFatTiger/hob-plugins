@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@magpie-community/opencode-kiro-auth": "0.1.55"
+    "@magpie-community/opencode-kiro-auth": "0.1.57"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "kiro",
   "displayName": "Kiro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "接入 AWS Kiro 订阅（Free / Pro / Pro+ / Power），支持浏览器登录（Google、GitHub、AWS Builder ID、IAM Identity Center）、复用 Kiro CLI / IDE 登录或 API Key，可查额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/kiro",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/kiro",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.55",
+      "reviewedVersion": "0.1.57",
       "summary": {
         "zh": "接入 AWS Kiro 订阅，浏览器登录、复用 Kiro CLI / IDE 登录或 API Key，可查额度。",
         "en": "Connect an AWS Kiro subscription with browser sign-in, Kiro CLI or IDE sign-in reuse, or an API key, with quota views."
@@ -28,8 +28,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-kiro-auth",
-          "version": "0.1.55",
-          "integrity": "sha512-1MLthOoyLPUFLj14TUMkdvWKctRoxWAo8NhRmpq4Wz24D9vklgFnSrib3QKd0xyR3zSZnMnK8e9g0vMn52vbPg=="
+          "version": "0.1.57",
+          "integrity": "sha512-pMMO5Qm456j59d8MHYHW+S9M7WwT21ACE9UfvA7gx9TH3U1JH4sXeFFuVX1Kg/RrYQABuYgrHCqwMGfEzXaJpw=="
         }
       ]
     }
