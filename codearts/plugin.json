@@ -1,7 +1,7 @@
 {
   "name": "codearts",
   "displayName": "华为云 CodeArts / OfficeAce",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "用华为云账号接入 CodeArts（码道）编码套餐与 OfficeAce（AgentArts）的 GLM、DeepSeek、盘古等模型，浏览器 OAuth 或读取本机 CodeArts 客户端登录，可看积分与签到。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/codearts",
   "extensions": {
@@ -13,7 +13,7 @@
         "providers"
       ],
       "unofficial": true,
-      "reviewedVersion": "0.3.35",
+      "reviewedVersion": "0.3.46",
       "summary": {
         "zh": "华为云账号登录使用 CodeArts 码道与 OfficeAce 的模型，浏览器 OAuth 或复用本机 CodeArts 客户端登录，可看积分与签到。",
         "en": "Use Huawei Cloud CodeArts and OfficeAce models with a Huawei Cloud sign-in, by browser OAuth or the local CodeArts client's sign-in, with credits and check-in."
@@ -34,9 +34,9 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-codearts-auth",
-          "version": "0.3.35",
-          "integrity": "sha512-GhsLWf+JAglmPLKsGqMnX/4XKyvryHkZA5/UzaZFqtVQhzW90FHlp3cGw9CzijgzX0Clx0r25X8xu3mlr0gpAw==",
-          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-codearts-auth-0.3.35.tgz"
+          "version": "0.3.46",
+          "integrity": "sha512-I0vP8yFpzUEyGdFZ98xqKOKPrnd6ImrbQnuzxtzjOFWPI/A18Z54OJS6WVgZzeawYs/omDxaSN3Uawrl9tW8TQ==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-codearts-auth-0.3.46.tgz"
         }
       ]
     }
