@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-mistral-vibe",
       "dependencies": {
-        "@magpie-community/opencode-mistral-vibe-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.12.tgz",
+        "@magpie-community/opencode-mistral-vibe-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.21.tgz",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-mistral-vibe-auth": ["@magpie-community/opencode-mistral-vibe-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.12.tgz", {}, "sha512-c5VZO9r4T/oHNI5jAJbS0KK0+pm+IV8OUH94crdtLJwtI9sRBQupvdpVtxdn3tydEWCdsOr8/vKDCZuZk1AyLA=="],
+    "@magpie-community/opencode-mistral-vibe-auth": ["@magpie-community/opencode-mistral-vibe-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-mistral-vibe-auth-0.1.21.tgz", {}, "sha512-wzZQjMkoxSBduipFHpk8A5r8pqqZlaY41vzSDFo8IGOcWYgXVf96g1u/onBP5l57o0kvEWu3Nme8I8EFdcudIQ=="],
   }
 }
