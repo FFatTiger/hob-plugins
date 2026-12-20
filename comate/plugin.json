@@ -1,7 +1,7 @@
 {
   "name": "comate",
   "displayName": "文心快码 Comate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "接入百度文心快码 Comate：官网设备授权、读取本机 Comate 客户端 License 或粘贴 License / Cookie 登录，登录后获取账号可用模型并显示积分。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/comate",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/comate",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.1.4",
+      "reviewedVersion": "0.1.5",
       "summary": {
         "zh": "接入百度文心快码 Comate，官网设备授权或粘贴 License 登录，登录后获取模型与积分。",
         "en": "Connect Baidu Comate (文心快码) with its site's device authorization or a pasted License; models and points are read from the account."
@@ -28,9 +28,9 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-comate-auth",
-          "version": "0.1.4",
-          "integrity": "sha512-RKVnEQ5eag7wGDkbIpUaZStajJCKdvi8G6nM7IJVYz/8XNWh3Zs6klER0+PfXqRN2QWLLu42baaUJZr+ibHKjw==",
-          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.4.tgz"
+          "version": "0.1.5",
+          "integrity": "sha512-ZwVBY8ujPCwZl3nfOJCxsjxhLpXRNXLQxoEMJkawDEj0hvVbklevD/snqlQe5uCqS3SQ3S5E171gHX+od5XG1g==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.5.tgz"
         }
       ]
     }

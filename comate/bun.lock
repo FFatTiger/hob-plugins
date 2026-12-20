@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-comate",
       "dependencies": {
-        "@magpie-community/opencode-comate-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.4.tgz",
+        "@magpie-community/opencode-comate-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.5.tgz",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-comate-auth": ["@magpie-community/opencode-comate-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.4.tgz", {}, "sha512-RKVnEQ5eag7wGDkbIpUaZStajJCKdvi8G6nM7IJVYz/8XNWh3Zs6klER0+PfXqRN2QWLLu42baaUJZr+ibHKjw=="],
+    "@magpie-community/opencode-comate-auth": ["@magpie-community/opencode-comate-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-comate-auth-0.1.5.tgz", {}, "sha512-ZwVBY8ujPCwZl3nfOJCxsjxhLpXRNXLQxoEMJkawDEj0hvVbklevD/snqlQe5uCqS3SQ3S5E171gHX+od5XG1g=="],
   }
 }
