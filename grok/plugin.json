@@ -1,7 +1,7 @@
 {
   "name": "grok",
   "displayName": "Grok (SuperGrok 订阅)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "通过 xAI Grok Build CLI 的登录使用 SuperGrok / X Premium+ 订阅模型，支持设备码登录、复用 CLI 当前登录或导入 CLIProxyAPI 账号，可查额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/grok",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/grok",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.2.16",
+      "reviewedVersion": "0.2.17",
       "summary": {
         "zh": "经本机 Grok Build CLI 的登录使用 SuperGrok 订阅模型，设备码登录，可查额度。",
         "en": "Use SuperGrok subscription models through the local Grok Build CLI sign-in, with device-code sign-in and quota views."
@@ -28,8 +28,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-grok-auth",
-          "version": "0.2.16",
-          "integrity": "sha512-R5m6l3kdn0TTWiyA3Ri7eVeE4nOud8AZmpPXUtrVXCcU5GyJu9f65uzOZXpZ/3/ttSjQj5Zme+vl+R0+86Mi5Q=="
+          "version": "0.2.17",
+          "integrity": "sha512-PF1AP5TGLSIbZxW+uziYaq/5DFUF+YjnoBkjbvef11HZdLCSYToI6gTBizNVkFJgxkN8Y+xDdjsr+GMKRe7PxQ=="
         }
       ]
     }
