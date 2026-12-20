@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-agy-cli",
       "dependencies": {
-        "@magpie-community/opencode-agy-cli-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-agy-cli-auth-0.1.246.tgz",
+        "@magpie-community/opencode-agy-cli-auth": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-agy-cli-auth-0.1.272.tgz",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-agy-cli-auth": ["@magpie-community/opencode-agy-cli-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-agy-cli-auth-0.1.246.tgz", {}, "sha512-qJ2XfmOuf6yrzcuUOqCMCxeE/luaTJJN8/0XzQGv1pHRDVZJr4v/cK3KoWCim1KCBrksnEZzdLZkKwHZScwpcA=="],
+    "@magpie-community/opencode-agy-cli-auth": ["@magpie-community/opencode-agy-cli-auth@https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-agy-cli-auth-0.1.272.tgz", {}, "sha512-LaCoCq/gkgG76vShCd5DgT+TlXquDAmZVGO4FokyTyGxC+PBO/UTrUNxMbsQXcUgf7fr+HPjPKYPBDsIUlicAw=="],
   }
 }
