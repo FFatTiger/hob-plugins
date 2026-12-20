@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-qoder",
       "dependencies": {
-        "@magpie-community/opencode-qoder-auth": "0.2.94",
+        "@magpie-community/opencode-qoder-auth": "0.2.109",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-qoder-auth": ["@magpie-community/opencode-qoder-auth@0.2.94", "", {}, "sha512-djUUmTqNHVRJ12+QIKtoIVpdapL67LRv7AJ+x+tvd5t5aCtEMgsHy2xiGnCkzftU77n50+hSAaw/ZHimSGosFw=="],
+    "@magpie-community/opencode-qoder-auth": ["@magpie-community/opencode-qoder-auth@0.2.109", "", {}, "sha512-KY9fMK6FmDiA96xGv47E5OvVbwUEbuL042PSZEpDzvYwn+FyZhKLJ41hCDeF+/JsZI5uLi2b79LOhUmzj+Yarw=="],
   }
 }

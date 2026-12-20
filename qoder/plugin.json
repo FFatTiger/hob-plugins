@@ -1,7 +1,7 @@
 {
   "name": "qoder",
   "displayName": "Qoder · 千问办公",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "接入阿里 Qoder（国际版 / 国内版 / 团队版）与千问办公订阅，支持设备码登录、个人访问令牌（PAT）、企业专属域，并可查看额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/qoder",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/qoder",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.2.94",
+      "reviewedVersion": "0.2.109",
       "summary": {
         "zh": "接入 Qoder 与千问办公订阅，设备码或 PAT 登录，可查额度与每日签到。",
         "en": "Connect Qoder and QwenWork subscriptions with device-code or PAT sign-in, quota views, and the daily check-in."
@@ -28,8 +28,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-qoder-auth",
-          "version": "0.2.94",
-          "integrity": "sha512-djUUmTqNHVRJ12+QIKtoIVpdapL67LRv7AJ+x+tvd5t5aCtEMgsHy2xiGnCkzftU77n50+hSAaw/ZHimSGosFw=="
+          "version": "0.2.109",
+          "integrity": "sha512-KY9fMK6FmDiA96xGv47E5OvVbwUEbuL042PSZEpDzvYwn+FyZhKLJ41hCDeF+/JsZI5uLi2b79LOhUmzj+Yarw=="
         }
       ]
     }
