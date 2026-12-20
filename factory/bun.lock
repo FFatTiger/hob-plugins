@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-factory",
       "dependencies": {
-        "@magpie-community/opencode-factory-auth": "0.1.67",
+        "@magpie-community/opencode-factory-auth": "0.1.69",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-factory-auth": ["@magpie-community/opencode-factory-auth@0.1.67", "", {}, "sha512-WDhKZfTdxrEDYS95/Neo0MpLK5HkN8C5hfqw8KqEXTSyztRHotwwznVvYTzLxG6VREnIR40JNXZhj73MvTZ00Q=="],
+    "@magpie-community/opencode-factory-auth": ["@magpie-community/opencode-factory-auth@0.1.69", "", {}, "sha512-+9IPxBsoC1pnDFS4GtZ1t1UZe5gfSAADaMIoRXxIrU9fCA4WKSsozyNCQpVcqfo/2FzmWZL+8eDgtN8fiAr4KQ=="],
   }
 }

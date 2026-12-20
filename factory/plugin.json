@@ -1,7 +1,7 @@
 {
   "name": "factory",
   "displayName": "Factory (Droid)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "用 Factory Droid 订阅使用 Anthropic、OpenAI、xAI 与 Google 的模型，设备码登录或 API Key，可查看套餐额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/factory",
   "extensions": {
@@ -13,7 +13,7 @@
         "providers"
       ],
       "unofficial": true,
-      "reviewedVersion": "0.1.67",
+      "reviewedVersion": "0.1.69",
       "summary": {
         "zh": "Factory Droid 订阅接入：设备码登录或 API Key，使用 Claude、GPT、Grok、Gemini 等 Factory 托管的模型，可看额度。",
         "en": "Use a Factory Droid subscription for the Claude, GPT, Grok and Gemini models Factory hosts, with device-code sign-in or an API key, plus usage windows."
@@ -33,8 +33,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-factory-auth",
-          "version": "0.1.67",
-          "integrity": "sha512-WDhKZfTdxrEDYS95/Neo0MpLK5HkN8C5hfqw8KqEXTSyztRHotwwznVvYTzLxG6VREnIR40JNXZhj73MvTZ00Q=="
+          "version": "0.1.69",
+          "integrity": "sha512-+9IPxBsoC1pnDFS4GtZ1t1UZe5gfSAADaMIoRXxIrU9fCA4WKSsozyNCQpVcqfo/2FzmWZL+8eDgtN8fiAr4KQ=="
         }
       ]
     }
