@@ -1,7 +1,7 @@
 {
   "name": "kimi-work",
   "displayName": "Kimi Work",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "复用运行 Hob 机器上 Kimi 桌面版的 Work 登录，使用 K3.1 Pro 等 Work 模型与会员共享额度，可看本月额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/kimi-work",
   "extensions": {
@@ -13,7 +13,7 @@
         "providers"
       ],
       "unofficial": true,
-      "reviewedVersion": "0.1.20",
+      "reviewedVersion": "0.1.21",
       "summary": {
         "zh": "用本机 Kimi 桌面版的 Work 登录使用 K3.1 Pro 等 Work 模型，读取会员共享额度；仅限装有 Kimi 桌面端的机器。",
         "en": "Use Kimi Work models such as K3.1 Pro through the local Kimi desktop app's Work sign-in, with the membership's shared usage; needs the Kimi desktop app."
@@ -35,9 +35,9 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-kimi-work-auth",
-          "version": "0.1.20",
-          "integrity": "sha512-CBUZRGXd8gXABlDDPeZxg81wOuTVUmrb9TETXwDUifQfwkZPgqh0BZ6SPM5zomvqA1Xx8eI7SKk5XJYlKgvNTQ==",
-          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-kimi-work-auth-0.1.20.tgz"
+          "version": "0.1.21",
+          "integrity": "sha512-7EqVmWddSoon/sYSWNQBx6I9E7Wz5vq2PD1vxCyj1Rj6O+2pyWQOU6lGjVI+8mOZ0hxfhbCvQ4YRf3kT+v+uCQ==",
+          "tarball": "https://raw.githubusercontent.com/magpie-community/plugins/dist/tgz/magpie-community-opencode-kimi-work-auth-0.1.21.tgz"
         }
       ]
     }
