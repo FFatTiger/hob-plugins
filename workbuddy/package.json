@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@magpie-community/opencode-workbuddy-auth": "0.2.65"
+    "@magpie-community/opencode-workbuddy-auth": "0.2.78"
   }
 }
