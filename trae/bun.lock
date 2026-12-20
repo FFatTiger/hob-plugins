@@ -5,11 +5,11 @@
     "": {
       "name": "hob-plugin-trae",
       "dependencies": {
-        "@magpie-community/opencode-trae-auth": "0.2.68",
+        "@magpie-community/opencode-trae-auth": "0.2.82",
       },
     },
   },
   "packages": {
-    "@magpie-community/opencode-trae-auth": ["@magpie-community/opencode-trae-auth@0.2.68", "", {}, "sha512-nMz4l23tEOpUHrnZ+7Dd8BhoLddMSnzwIb0xukjnlQ4BWMqqIr31bzkuWaZPQ0ZPFoQ3UxUCRLeZo0QsvadCpg=="],
+    "@magpie-community/opencode-trae-auth": ["@magpie-community/opencode-trae-auth@0.2.82", "", {}, "sha512-wv4zbBKUDNRkbVau1KCYBGpVQmD3gAzUg6552q0YpP1IH9K0j2ocuJq44NAqzET98QU+bJawiiFVEwIqXTpd2g=="],
   }
 }

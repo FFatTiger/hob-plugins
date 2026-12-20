@@ -1,7 +1,7 @@
 {
   "name": "trae",
   "displayName": "Trae",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "接入字节跳动 Trae 国内版（trae.cn）与国际版（trae.ai）账号，浏览器登录后使用其模型（含免费层），支持企业账号并可查看额度。",
   "homepage": "https://github.com/magpie-community/plugins/tree/main/packages/trae",
   "extensions": {
@@ -11,7 +11,7 @@
       "sourceUrl": "https://github.com/magpie-community/plugins/tree/main/packages/trae",
       "categories": ["providers"],
       "unofficial": true,
-      "reviewedVersion": "0.2.68",
+      "reviewedVersion": "0.2.82",
       "summary": {
         "zh": "接入 Trae 国内版与国际版账号，浏览器登录，含免费层与企业账号。",
         "en": "Sign in to Trae CN and Trae Global accounts in the browser, including the free tier and enterprise seats."
@@ -28,8 +28,8 @@
       "providers": [
         {
           "package": "@magpie-community/opencode-trae-auth",
-          "version": "0.2.68",
-          "integrity": "sha512-nMz4l23tEOpUHrnZ+7Dd8BhoLddMSnzwIb0xukjnlQ4BWMqqIr31bzkuWaZPQ0ZPFoQ3UxUCRLeZo0QsvadCpg=="
+          "version": "0.2.82",
+          "integrity": "sha512-wv4zbBKUDNRkbVau1KCYBGpVQmD3gAzUg6552q0YpP1IH9K0j2ocuJq44NAqzET98QU+bJawiiFVEwIqXTpd2g=="
         }
       ]
     }

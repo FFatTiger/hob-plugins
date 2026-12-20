@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@magpie-community/opencode-trae-auth": "0.2.68"
+    "@magpie-community/opencode-trae-auth": "0.2.82"
   }
 }
