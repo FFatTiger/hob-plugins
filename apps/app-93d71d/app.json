@@ -1,10 +1,10 @@
 {
   "id": "app-93d71d",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "中国明星关系星图",
-  "description": "752 位中国明星的关系星图：可搜索、按关系类型和领域筛选，点开人物看关系与报道来源，752 张头像全部内嵌，纯离线静态页面。",
+  "description": "834 位中国明星的关系星图：可搜索、按关系类型和领域筛选，点开人物看关系与报道来源，834 张头像全部内嵌，纯离线静态页面。",
   "web": true,
-  "autostart": false,
+  "autostart": true,
   "license": "MIT",
   "icon": "icon.svg"
 }

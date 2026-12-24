@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>中国明星关系星图</title>
-<!-- 无外部资源：字体用系统字体栈，752 张头像内嵌在本文件里，离线打开也完整 -->
+<!-- 无外部资源：字体用系统字体栈，834 张头像内嵌在本文件里，离线打开也完整 -->
 <style>
   :root{
     --bg:#eef1f8; --bg2:#e2e8f5; --panel:#ffffff; --panel2:#f4f6fc;
@@ -108,7 +108,7 @@
   <header>
     <div>
       <h1>中国明星关系星图<span class="dot">✦</span></h1>
-      <p class="sub">影视、音乐、曲艺喜剧与主持界，内地与港台不同年代的人物关系网，本轮扩充至 752 人、646 段关系，重点补入近几年新晋流量与新生代：选秀团体、说唱与独立音乐人、脱口秀与喜剧新人、短剧演员，也补齐了导演搭档、乐队成员、相声师承与演艺世家。星图如星空般闪烁律动：星尘呼吸、头像光晕脉动、光点沿关系线流动。人物较多，可用搜索或领域筛选定位。每位明星都是圆形真人头像，缩小到全图也保留头像，放大可看清面孔与名字。<b>实线</b>是公开确认过的夫妻、恋人、亲属与师徒搭档；<b>虚线</b>是媒体报道的疑似关系，未经当事人证实，请勿当作事实。</p>
+      <p class="sub">影视、音乐、曲艺喜剧与主持界，内地与港台不同年代的人物关系网，已收录 834 人、758 段关系：既有选秀团体、说唱与独立音乐人、脱口秀与喜剧新人、短剧演员、导演搭档、乐队组合、相声师承与演艺世家，2026 年再补入一批新晋影视与短剧势力、港台与内地不同代际演员、五月天/苏打绿/F4/飞轮海等组合成员、奥运体育明星与师徒搭档，以及相声与喜剧搭档。星图如星空般闪烁律动：星尘呼吸、头像光晕脉动、光点沿关系线流动。人物较多，可用搜索或领域筛选定位。每位明星都是圆形真人头像，缩小到全图也保留头像，放大可看清面孔与名字。<b>实线</b>是公开确认过的夫妻、恋人、亲属与师徒搭档；<b>虚线</b>是媒体报道的疑似关系，未经当事人证实，请勿当作事实。</p>
     </div>
     <div class="stats">
       <div><b id="stNodes">–</b><span>位明星</span></div>
@@ -126,7 +126,7 @@
     <div class="chips" id="relChips"><span class="lab">关系</span></div>
     <div class="chips" id="fieldChips"><span class="lab">领域</span></div>
     <button class="ghost" id="resetBtn" type="button">重置视图</button>
-    <button class="ghost" id="dlBtn" type="button" title="把星图存成单个 HTML 文件，752 张头像都在里面，离线也能打开">下载完整版</button>
+    <button class="ghost" id="dlBtn" type="button" title="把星图存成单个 HTML 文件，834 张头像都在里面，离线也能打开">下载完整版</button>
   </div>
 
   <div class="layout">
@@ -143,7 +143,7 @@
 
   <footer>
     <p>说明：本图为公开资料的整理快照（截至 2026 年 12 月），只收录广为人知、且有公开报道支撑的关系，并非完整名单；人物状态可能随时间变化。「疑似」关系均来自媒体跟拍或传闻报道，当事人未官宣，部分已被否认或状态未明，图中以紫色虚线区分。点开人物卡片中的「来源」可查看对应报道。</p>
-    <p>头像说明：752 位明星已全部配上真人头像。其中 276 位使用 Wikimedia Commons / 维基百科上的公开授权肖像（CC、公有领域或其他公开授权）；其余 476 位为通过公开图片搜索找到的公开网页肖像。所有头像均已逐个核对身份并裁成圆形（个别合影已裁出单人），全部内嵌在本文件里，离线打开也不会缺图；点开人物卡片可查看每张头像的来源页。</p>
+    <p>头像说明：834 位明星已全部配上真人头像。其中 269 位使用 Wikimedia Commons / 维基百科上的公开授权肖像（CC、公有领域或其他公开授权）；其余 565 位为通过公开图片搜索找到的公开网页肖像（含 2026 年新增的百度百科词条公开图片）。所有头像均已逐个核对身份并裁成圆形（个别合影已裁出单人），全部内嵌在本文件里，离线打开也不会缺图；点开人物卡片可查看每张头像的来源页。</p>
     <p>主要来源示例：
       <a href="https://news.qq.com/rain/a/20260607A07S0200" target="_blank" rel="noopener">邓超孙俪结婚周年（腾讯新闻）</a> ·
       <a href="https://www.zaobao.com.sg/entertainment/story20231023-1445110" target="_blank" rel="noopener">章子怡汪峰离婚声明（联合早报）</a> ·
@@ -165,6 +165,7 @@
 <script src="avatars-3.js"></script>
 <script src="avatars-4.js"></script>
 <script src="avatars-5.js"></script>
+<script src="avatars-6.js"></script>
 <script>
 "use strict";
 /* ---------- 数据 ---------- */
@@ -215,7 +216,7 @@ function nodeR(n){
 }
 
 /* 领域锚点：宽屏横向四团；窄屏改竖向两列（影视占左列，音乐/曲艺/主持在右列上下排），
-   让 752 个头像在手机全图里也能铺满舞台、间距足够。 */
+   让 834 个头像在手机全图里也能铺满舞台、间距足够。 */
 var ANCHOR = null, anchorTall = null;
 function chooseAnchors(){
   anchorTall = window.innerWidth <= 900;
@@ -301,7 +302,7 @@ function neighbors(n){
   return s;
 }
 
-/* ---------- 力导向模拟（空间网格加速，752 节点也流畅） ---------- */
+/* ---------- 力导向模拟（空间网格加速，834 节点也流畅） ---------- */
 var dragNode = null, alpha = 1;
 function tick(){
   var i,n,e,dx,dy,d,f;
@@ -851,8 +852,8 @@ document.getElementById("dlBtn").addEventListener("click", function(){
   var dataScript = document.createElement("script");
   dataScript.textContent =
     "var FIELDS="+esc(FIELDS)+";var TYPES="+esc(TYPES)+";var PEOPLE="+esc(PEOPLE)+";var PEOPLE2="+esc(PEOPLE2)+
-    ";var PEOPLE3="+esc(PEOPLE3)+";var PEOPLE4="+esc(PEOPLE4)+";var LINKS="+esc(LINKS)+";var LINKS2="+esc(LINKS2)+
-    ";var LINKS3="+esc(LINKS3)+";var LINKS4="+esc(LINKS4)+";var AVATARS="+esc(AVATARS)+";var AVATAR_IMG="+esc(AVATAR_IMG)+";";
+    ";var PEOPLE3="+esc(PEOPLE3)+";var PEOPLE4="+esc(PEOPLE4)+";var PEOPLE5="+esc(PEOPLE5)+";var LINKS="+esc(LINKS)+";var LINKS2="+esc(LINKS2)+
+    ";var LINKS3="+esc(LINKS3)+";var LINKS4="+esc(LINKS4)+";var LINKS5="+esc(LINKS5)+";var AVATARS="+esc(AVATARS)+";var AVATAR_IMG="+esc(AVATAR_IMG)+";";
   var mainScript = root.querySelector("script:not([src])");
   if(mainScript){ mainScript.parentNode.insertBefore(dataScript, mainScript); } else { root.body.appendChild(dataScript); }
   /* 清掉运行时生成的动态内容，避免存下来的文件打开时重复生成 */
