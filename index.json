@@ -2199,6 +2199,15 @@
         "icon.svg",
         "server.mjs"
       ]
+    },
+    {
+      "id": "ssh",
+      "path": "apps/ssh",
+      "files": [
+        "app.json",
+        "icon.svg",
+        "server.mjs"
+      ]
     }
   ]
 }
