@@ -2199,6 +2199,23 @@
         "icon.svg",
         "server.mjs"
       ]
+    },
+    {
+      "id": "app-93d71d",
+      "path": "apps/app-93d71d",
+      "files": [
+        "app.json",
+        "avatars-0.js",
+        "avatars-1.js",
+        "avatars-2.js",
+        "avatars-3.js",
+        "avatars-4.js",
+        "avatars-5.js",
+        "avatars-6.js",
+        "data.js",
+        "icon.svg",
+        "index.html"
+      ]
     }
   ]
 }

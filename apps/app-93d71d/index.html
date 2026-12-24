@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>中国明星关系星图</title>
+<!-- 无外部资源：字体用系统字体栈，834 张头像内嵌在本文件里，离线打开也完整 -->
+<style>
+  :root{
+    --bg:#eef1f8; --bg2:#e2e8f5; --panel:#ffffff; --panel2:#f4f6fc;
+    --ink:#17203a; --muted:#5b6785; --line:#d4dbee;
+    --film:#2f6fed; --music:#c2187a; --quyi:#0e8a5f; --host:#b26a00;
+    --spouse:#e0457b; --lover:#f08c2e; --family:#2f9e6e; --mentor:#3b82c4; --rumor:#8a5cf6;
+    --star:rgba(47,80,160,.35); --edge-dim:.10; --shadow:0 10px 30px rgba(23,32,58,.14);
+    --chip:#fff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070b1d; --bg2:#0b1230; --panel:#101736; --panel2:#0c1230;
+      --ink:#eef1ff; --muted:#9aa6cf; --line:#26305c;
+      --film:#6ea8ff; --music:#ff7ab8; --quyi:#3fd598; --host:#ffb454;
+      --spouse:#ff6b9d; --lover:#ffb454; --family:#3fd598; --mentor:#6ea8ff; --rumor:#b79bff;
+      --star:rgba(210,222,255,.75); --edge-dim:.07; --shadow:0 14px 36px rgba(0,0,0,.45);
+      --chip:#141c42;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 700px at 75% -10%,var(--bg2),var(--bg) 60%);
+    color:var(--ink); min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit;color:inherit}
+  button{min-height:2.25rem;cursor:pointer}
+  .wrap{max-width:1440px;margin:0 auto;padding:18px 18px 28px}
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin-bottom:12px}
+  h1{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:900;font-size:clamp(26px,4.4vw,42px);letter-spacing:.04em;margin:0;line-height:1.15}
+  h1 .dot{color:var(--spouse)}
+  .sub{color:var(--muted);font-size:14px;line-height:1.6;max-width:640px;margin:0}
+  .stats{margin-left:auto;display:flex;gap:16px;text-align:center}
+  .stats b{display:block;font-size:22px;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+  .stats span{font-size:12px;color:var(--muted)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 12px}
+  .search{position:relative;flex:1 1 220px;max-width:340px}
+  .search input{width:100%;min-height:2.5rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);outline:none}
+  .search input:focus{border-color:var(--mentor)}
+  .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:30;display:none}
+  .suggest button{display:flex;align-items:center;gap:9px;width:100%;padding:8px 14px;background:none;border:0;text-align:left}
+  .suggest .mini{width:26px;height:26px;font-size:12px}
+  .suggest small{margin-left:auto;text-align:right}
+  .suggest button:hover{background:var(--panel2)}
+  .suggest small{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chips .lab{font-size:12px;color:var(--muted);margin-right:2px}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:13px;transition:opacity .15s,border-color .15s}
+  .chip .sw{width:18px;height:0;border-top:3px solid var(--c,#999);border-radius:2px}
+  .chip .sw.dash{border-top-style:dashed}
+  .chip .pt{width:10px;height:10px;border-radius:50%;background:var(--c,#999)}
+  .chip[aria-pressed="false"]{opacity:.38}
+  .chip[aria-pressed="true"]{border-color:var(--c,var(--mentor));font-weight:700}
+  .ghost{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:13px}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:stretch}
+  .stage{position:relative;border:1px solid #26305c;border-radius:20px;overflow:hidden;background:radial-gradient(1100px 620px at 72% -10%,#1b2658 0%,#0d1433 46%,#05081a 100%);min-height:560px;box-shadow:inset 0 0 90px rgba(2,4,18,.65)}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  .hint{position:absolute;left:14px;bottom:12px;font-size:12px;color:#c6cff5;background:rgba(10,16,44,.72);border:1px solid rgba(120,140,220,.35);padding:5px 11px;border-radius:999px;pointer-events:none}
+  .zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+  .zoom button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(120,140,220,.4);background:rgba(13,20,51,.85);color:#eef1ff;font-size:18px;line-height:1}
+  aside{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 40px);overflow:auto}
+  .who{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:900;font-size:28px;color:#fff;flex:none;overflow:hidden;border:3px solid var(--line)}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .mini{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:900;font-size:13px;color:#fff;flex:none;overflow:hidden;vertical-align:middle}
+  .mini img{width:100%;height:100%;object-fit:cover;display:block}
+  .credit{color:var(--muted);font-size:11.5px;line-height:1.6;margin:8px 0 0}
+  .credit a{color:var(--mentor);text-decoration:none}
+  .credit a:hover{text-decoration:underline}
+  .who h2{margin:0;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:24px}
+  .who p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .fieldtag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+  .rel{border-top:1px solid var(--line);padding:12px 2px}
+  .rel .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rel .name{font-weight:700;font-size:16px;background:none;border:0;padding:4px 2px;min-height:2rem}
+  .rel .name:hover{text-decoration:underline}
+  .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;background:var(--c)}
+  .rel .yrs{color:var(--muted);font-size:12px;margin-left:auto}
+  .rel p{margin:5px 0 0;font-size:13.5px;line-height:1.65;color:var(--ink)}
+  .rel a{font-size:12px;color:var(--mentor);text-decoration:none}
+  .rel a:hover{text-decoration:underline}
+  .warn{background:color-mix(in srgb,var(--rumor) 12%,transparent);border:1px dashed var(--rumor);border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.6;margin:10px 0 2px}
+  footer{margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.8}
+  footer a{color:var(--mentor);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .stage{min-height:62vh}
+    aside{max-height:none}
+    .stats{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>中国明星关系星图<span class="dot">✦</span></h1>
+      <p class="sub">影视、音乐、曲艺喜剧与主持界，内地与港台不同年代的人物关系网，已收录 834 人、758 段关系：既有选秀团体、说唱与独立音乐人、脱口秀与喜剧新人、短剧演员、导演搭档、乐队组合、相声师承与演艺世家，2026 年再补入一批新晋影视与短剧势力、港台与内地不同代际演员、五月天/苏打绿/F4/飞轮海等组合成员、奥运体育明星与师徒搭档，以及相声与喜剧搭档。星图如星空般闪烁律动：星尘呼吸、头像光晕脉动、光点沿关系线流动。人物较多，可用搜索或领域筛选定位。每位明星都是圆形真人头像，缩小到全图也保留头像，放大可看清面孔与名字。<b>实线</b>是公开确认过的夫妻、恋人、亲属与师徒搭档；<b>虚线</b>是媒体报道的疑似关系，未经当事人证实，请勿当作事实。</p>
+    </div>
+    <div class="stats">
+      <div><b id="stNodes">–</b><span>位明星</span></div>
+      <div><b id="stEdges">–</b><span>段关系</span></div>
+      <div><b id="stRumor">–</b><span>段疑似</span></div>
+      <div><b id="stAvatar">–</b><span>位有头像</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="q" type="search" placeholder="搜一位明星，如：郭德纲 / 王菲 / 杨幂" autocomplete="off" aria-label="搜索明星">
+      <div class="suggest" id="suggest"></div>
+    </div>
+    <div class="chips" id="relChips"><span class="lab">关系</span></div>
+    <div class="chips" id="fieldChips"><span class="lab">领域</span></div>
+    <button class="ghost" id="resetBtn" type="button">重置视图</button>
+    <button class="ghost" id="dlBtn" type="button" title="把星图存成单个 HTML 文件，834 张头像都在里面，离线也能打开">下载完整版</button>
+  </div>
+
+  <div class="layout">
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="明星关系星图，可拖动、缩放，点击人物查看关系"></canvas>
+      <div class="hint">拖动 · 双指缩放 · 点头像看关系</div>
+      <div class="zoom">
+        <button id="zin" type="button" aria-label="放大">＋</button>
+        <button id="zout" type="button" aria-label="缩小">－</button>
+      </div>
+    </div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+
+  <footer>
+    <p>说明：本图为公开资料的整理快照（截至 2026 年 12 月），只收录广为人知、且有公开报道支撑的关系，并非完整名单；人物状态可能随时间变化。「疑似」关系均来自媒体跟拍或传闻报道，当事人未官宣，部分已被否认或状态未明，图中以紫色虚线区分。点开人物卡片中的「来源」可查看对应报道。</p>
+    <p>头像说明：834 位明星已全部配上真人头像。其中 269 位使用 Wikimedia Commons / 维基百科上的公开授权肖像（CC、公有领域或其他公开授权）；其余 565 位为通过公开图片搜索找到的公开网页肖像（含 2026 年新增的百度百科词条公开图片）。所有头像均已逐个核对身份并裁成圆形（个别合影已裁出单人），全部内嵌在本文件里，离线打开也不会缺图；点开人物卡片可查看每张头像的来源页。</p>
+    <p>主要来源示例：
+      <a href="https://news.qq.com/rain/a/20260607A07S0200" target="_blank" rel="noopener">邓超孙俪结婚周年（腾讯新闻）</a> ·
+      <a href="https://www.zaobao.com.sg/entertainment/story20231023-1445110" target="_blank" rel="noopener">章子怡汪峰离婚声明（联合早报）</a> ·
+      <a href="https://www.taipeitimes.com/News/taiwan/archives/2015/01/19/2003609608" target="_blank" rel="noopener">周杰伦昆凌婚礼（Taipei Times）</a> ·
+      <a href="https://m.thepaper.cn/newsDetail_forward_10591665" target="_blank" rel="noopener">郭德纲与于谦（澎湃新闻）</a> ·
+      <a href="https://www.channelnewsasia.com/lifestyle/entertainment/chinese-singers-zhang-bichen-hua-chenyu-admit-to-daughter-1970141" target="_blank" rel="noopener">华晨宇张碧晨公开女儿（CNA）</a> ·
+      <a href="https://m.bjnews.com.cn/detail/155153316914453.html" target="_blank" rel="noopener">王菲周迅关系网（新京报）</a> ·
+      <a href="https://www.zaobao.com.sg/zentertainment/celebs/story20201229-1112220" target="_blank" rel="noopener">周迅情史回顾（联合早报）</a> ·
+      <a href="https://ent.sina.cn/zl/2014-09-20/zl-iavxeafr5494128.d.html" target="_blank" rel="noopener">锋菲2014年复合（新浪娱乐）</a>
+    </p>
+  </footer>
+</div>
+
+
+<script src="data.js"></script>
+<script src="avatars-0.js"></script>
+<script src="avatars-1.js"></script>
+<script src="avatars-2.js"></script>
+<script src="avatars-3.js"></script>
+<script src="avatars-4.js"></script>
+<script src="avatars-5.js"></script>
+<script src="avatars-6.js"></script>
+<script>
+"use strict";
+/* ---------- 数据 ---------- */
+/* ---------- 状态 ---------- */
+var nodes = {}, nodeList = [], edges = [];
+PEOPLE.forEach(function(p,i){
+  var n = {id:p[0], field:p[1], bio:p[2], x:0, y:0, vx:0, vy:0, deg:0, r:10,
+           avatar:AVATARS[p[0]]||null, img:null, imgState:0, adj:[],
+           phase:(i*2.39996)%6.2832, breath:2600+((i*137)%2000), born:0, sx:0, sy:0, sr:10, dim:false, enter:1};
+  n.avatarSrc = n.avatar ? AVATAR_IMG[parseInt(n.avatar[0].slice(1),10)] : null;
+  nodes[p[0]] = n; nodeList.push(n);
+});
+LINKS.forEach(function(l,idx){
+  if(!nodes[l[0]] || !nodes[l[1]]) return;
+  var e = {a:nodes[l[0]], b:nodes[l[1]], type:l[2], name:l[3], yrs:l[4], note:l[5], src:l[6],
+           phase:((idx*0.61803)%1)};
+  edges.push(e);
+  e.a.deg++; e.b.deg++;
+  e.a.adj.push({e:e, other:e.b}); e.b.adj.push({e:e, other:e.a});
+});
+nodeList.forEach(function(n){ n.r = 7.2 + Math.min(4.2, n.deg*0.75); });
+/* 入场点亮顺序：连接多的人先亮，其余如星点依次浮现 */
+nodeList.slice().sort(function(a,b){ return b.deg-a.deg; }).forEach(function(n,i){
+  n.born = Math.min(1500, i*2.1) + (n.field==="music"?120:n.field==="quyi"?240:n.field==="host"?360:0);
+});
+/* 绘制顺序：连接少的人先画，重要人物压在上层，缩小重叠时也看得见脸 */
+var drawOrder = nodeList.slice().sort(function(a,b){ return a.deg-b.deg; });
+/* 头像加载：全图缩小也显示头像，所以全部预加载，连接多的人优先 */
+var imgQueue = [], imgActive = 0;
+function queueAvatar(n){
+  if(!n.avatar || n.imgState) return;
+  n.imgState = 1; imgQueue.push(n); pumpAvatars();
+}
+function pumpAvatars(){
+  while(imgActive < 192 && imgQueue.length){ /* 头像已内嵌为 data URI，不占网络，可高并发解码 */
+    var n = imgQueue.shift(); imgActive++;
+    var im = new Image();
+    im.onload = (function(node,img){ return function(){ node.img = img; node.imgState = 2; imgActive--; pumpAvatars(); }; })(n,im);
+    im.onerror = (function(node){ return function(){ node.imgState = 3; imgActive--; pumpAvatars(); }; })(n);
+    im.src = n.avatarSrc;
+  }
+}
+/* 头像半径按屏幕像素算：缩放再小也不低于基础半径（直径约 17px 起），
+   保证全图视图里每个节点仍是可辨认的真人头像，而不是圆点。放大时再随之变大。 */
+function nodeR(n){
+  var f = Math.max(1, Math.min(2.4, 0.55 + view.k*0.7));
+  return n.r * f;
+}
+
+/* 领域锚点：宽屏横向四团；窄屏改竖向两列（影视占左列，音乐/曲艺/主持在右列上下排），
+   让 834 个头像在手机全图里也能铺满舞台、间距足够。 */
+var ANCHOR = null, anchorTall = null;
+function chooseAnchors(){
+  anchorTall = window.innerWidth <= 900;
+  ANCHOR = anchorTall
+    ? { film:[-235,-300], music:[255,-860], quyi:[255,20], host:[255,940] }
+    : { film:[-660,-90], music:[580,-450], quyi:[630,440], host:[-110,600] };
+}
+function seedPositions(){
+  chooseAnchors();
+  var sx = anchorTall ? 0.55 : 1, sy = anchorTall ? 1.12 : 0.82;
+  var counts = {};
+  nodeList.forEach(function(n){
+    var k = counts[n.field] = (counts[n.field]||0)+1;
+    var ang = k*2.39996, rad = 36*Math.sqrt(k);
+    n.x = ANCHOR[n.field][0] + Math.cos(ang)*rad*sx;
+    n.y = ANCHOR[n.field][1] + Math.sin(ang)*rad*sy;
+    n.vx = n.vy = 0;
+  });
+}
+seedPositions();
+
+var activeTypes = {spouse:true, lover:true, family:true, mentor:true, rumor:true};
+var activeField = "all";
+var selected = nodes["王菲"];
+var hover = null;
+var view = {x:0, y:0, k:1};
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var isMobile = window.innerWidth <= 900 || (navigator.hardwareConcurrency||8) <= 4;
+var degrade = isMobile ? 1 : 0; /* 0 全效果 / 1 减星减流光 / 2 只保留焦点光效 */
+
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function hexA(hex,a){
+  var m = /^#?([0-9a-f]{6})$/i.exec(hex||"");
+  if(!m) return hex;
+  var v = parseInt(m[1],16);
+  return "rgba("+((v>>16)&255)+","+((v>>8)&255)+","+(v&255)+","+a+")";
+}
+var COLORS = {}, glowSprites = {}, nebula = null;
+function makeGlow(color){
+  var c = document.createElement("canvas"); c.width = c.height = 128;
+  var g = c.getContext("2d");
+  var gr = g.createRadialGradient(64,64,4,64,64,64);
+  gr.addColorStop(0, hexA(color,0.85)); gr.addColorStop(0.35, hexA(color,0.32)); gr.addColorStop(1, hexA(color,0));
+  g.fillStyle = gr; g.fillRect(0,0,128,128);
+  return c;
+}
+function makeNebula(){
+  if(!W || !H) return;
+  nebula = document.createElement("canvas");
+  nebula.width = Math.max(2,Math.round(W/2)); nebula.height = Math.max(2,Math.round(H/2));
+  var g = nebula.getContext("2d");
+  var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var blobs = [[0.18,0.22,0.55,COLORS.film],[0.82,0.16,0.5,COLORS.music],[0.78,0.85,0.55,COLORS.quyi],
+               [0.22,0.88,0.48,COLORS.host],[0.5,0.5,0.62,COLORS.rumor]];
+  blobs.forEach(function(b){
+    var x=b[0]*nebula.width, y=b[1]*nebula.height, r=b[2]*Math.max(nebula.width,nebula.height);
+    var gr = g.createRadialGradient(x,y,0,x,y,r);
+    gr.addColorStop(0, hexA(b[3], 0.15)); gr.addColorStop(1, hexA(b[3],0));
+    g.fillStyle = gr; g.fillRect(0,0,nebula.width,nebula.height);
+  });
+}
+function refreshColors(){
+  /* 舞台常驻深空：画布配色固定为星空亮色，页面其余部分仍跟随系统深浅 */
+  COLORS = {
+    film:"#6ea8ff", music:"#ff7ab8", quyi:"#3fd598", host:"#ffb454",
+    spouse:"#ff6b9d", lover:"#ffb454", family:"#3fd598",
+    mentor:"#6ea8ff", rumor:"#b79bff",
+    ink:"#eef1ff", muted:"#9aa6cf", panel:"#0d1433", star:"rgba(214,226,255,.85)",
+    edgeDim:0.09
+  };
+  ["film","music","quyi","host"].forEach(function(f){ glowSprites[f] = makeGlow(COLORS[f]); });
+  makeNebula();
+}
+refreshColors();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refreshColors);
+window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", function(ev){ reduced = ev.matches; });
+
+function nodeVisible(n){ return activeField==="all" || n.field===activeField; }
+function edgeVisible(e){ return activeTypes[e.type] && nodeVisible(e.a) && nodeVisible(e.b); }
+function neighbors(n){
+  var s = {};
+  n.adj.forEach(function(it){ if(edgeVisible(it.e)) s[it.other.id]=1; });
+  return s;
+}
+
+/* ---------- 力导向模拟（空间网格加速，834 节点也流畅） ---------- */
+var dragNode = null, alpha = 1;
+function tick(){
+  var i,n,e,dx,dy,d,f;
+  var cell = 150, grid = {};
+  for(i=0;i<nodeList.length;i++){
+    n = nodeList[i];
+    n.vx += (ANCHOR[n.field][0]-n.x)*0.0026*alpha;
+    n.vy += (ANCHOR[n.field][1]-n.y)*0.0026*alpha;
+    var key = Math.floor(n.x/cell)+","+Math.floor(n.y/cell);
+    (grid[key] || (grid[key]=[])).push(n);
+  }
+  for(i=0;i<nodeList.length;i++){
+    n = nodeList[i];
+    var gx = Math.floor(n.x/cell), gy = Math.floor(n.y/cell);
+    for(var cx=gx-1;cx<=gx+1;cx++) for(var cy=gy-1;cy<=gy+1;cy++){
+      var bucket = grid[cx+","+cy]; if(!bucket) continue;
+      for(var j=0;j<bucket.length;j++){
+        var m = bucket[j]; if(m===n) continue;
+        dx = n.x-m.x; dy = n.y-m.y;
+        var d2 = dx*dx+dy*dy;
+        if(d2 > 90000 || d2 < 0.01) continue; /* 300 世界单位外排斥可忽略 */
+        d = Math.sqrt(d2);
+        f = 650/(d2+40)*alpha;
+        n.vx += dx/d*f; n.vy += dy/d*f;
+        if(d < 82){ /* 碰撞：头像之间保持约 82 的世界间距 */
+          var push = (82-d)/d*0.25*alpha;
+          n.vx += dx*push; n.vy += dy*push;
+        }
+      }
+    }
+  }
+  for(i=0;i<edges.length;i++){
+    e = edges[i];
+    dx = e.b.x-e.a.x; dy = e.b.y-e.a.y;
+    d = Math.sqrt(dx*dx+dy*dy)||1;
+    var target = e.type==="rumor" ? 150 : 118;
+    f = (d-target)*0.012*alpha;
+    e.a.vx += dx/d*f; e.a.vy += dy/d*f;
+    e.b.vx -= dx/d*f; e.b.vy -= dy/d*f;
+  }
+  for(i=0;i<nodeList.length;i++){
+    n = nodeList[i];
+    if(n===dragNode){ n.vx=n.vy=0; continue; }
+    n.vx *= 0.82; n.vy *= 0.82;
+    n.x += n.vx; n.y += n.vy;
+  }
+  if(alpha>0.006) alpha *= 0.985;
+}
+
+/* ---------- 绘制：星空闪烁 · 节点律动 · 连线流光 ---------- */
+var stage = document.getElementById("stage"), cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+var W=0,H=0,DPR=1, stars=[];
+function resize(){
+  var r = stage.getBoundingClientRect();
+  W = Math.max(320, r.width); H = Math.max(420, Math.min(760, window.innerHeight*0.78));
+  if(window.innerWidth<=900) H = Math.max(450, window.innerHeight*0.62);
+  stage.style.height = H+"px";
+  DPR = Math.min(isMobile?1.6:2, window.devicePixelRatio||1);
+  cv.width = W*DPR; cv.height = H*DPR;
+  /* 三层星尘：远星细而慢、近星亮而闪，带视差 */
+  stars = [];
+  var seed = 42;
+  function rnd(){ seed = (seed*1103515245+12345)%2147483648; return seed/2147483648; }
+  var count = degrade>=2 ? 90 : (isMobile ? 150 : 280);
+  var tints = [null,null,null,"film","music","quyi","host","rumor"];
+  for(var i=0;i<count;i++){
+    var layer = i%10<6 ? 0 : (i%10<9 ? 1 : 2);
+    stars.push({
+      x:rnd()*W, y:rnd()*H,
+      r: layer===0 ? 0.5+rnd()*0.7 : layer===1 ? 0.9+rnd()*1.0 : 1.5+rnd()*1.3,
+      layer:layer, par: layer===0?0.012:layer===1?0.03:0.055,
+      phase:rnd()*6.2832, period:1800+rnd()*3200,
+      base: layer===0?0.35:layer===1?0.55:0.85,
+      tint:tints[Math.floor(rnd()*tints.length)]
+    });
+  }
+  makeNebula();
+}
+function toScreen(x,y){ return [W/2 + (x+view.x)*view.k, H/2 + (y+view.y)*view.k]; }
+function toWorld(px,py){ return [(px-W/2)/view.k - view.x, (py-H/2)/view.k - view.y]; }
+function easeOut(t){ return 1-Math.pow(1-t,3); }
+function easeInOut(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+
+var animTime = 0;           /* 只在页面可见且非 reduced 时推进的动画时钟 */
+var ripples = [];           /* 焦点涟漪 {n, t0} */
+var meteors = [], nextMeteor = 5000;
+function addRipple(n){
+  if(reduced || !n) return;
+  ripples.push({n:n, t0:animTime});
+  if(ripples.length>6) ripples.shift();
+}
+
+function draw(){
+  var t = animTime;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+  /* 星云底光（轻微视差 + 缓慢呼吸） */
+  if(nebula){
+    var px = ((view.x*view.k*0.02)%40+40)%40-20, py = ((view.y*view.k*0.02)%40+40)%40-20;
+    ctx.globalAlpha = reduced ? 0.85 : 0.8+0.2*Math.sin(t*0.00022);
+    ctx.drawImage(nebula, -30-px, -30-py, W+60, H+60);
+    ctx.globalAlpha = 1;
+  }
+  /* 背景星尘闪烁 */
+  var starIn = reduced ? 1 : Math.min(1, t/900);
+  for(var si=0;si<stars.length;si++){
+    var s = stars[si];
+    var tw = reduced ? 0.75 : 0.5+0.5*Math.sin(t*6.2832/s.period + s.phase);
+    var sx = ((s.x + view.x*view.k*s.par)%W+W)%W;
+    var sy = ((s.y + view.y*view.k*s.par)%H+H)%H;
+    ctx.globalAlpha = s.base*(0.35+0.65*tw)*starIn;
+    ctx.fillStyle = s.tint ? COLORS[s.tint] : COLORS.star;
+    ctx.beginPath(); ctx.arc(sx,sy,s.r*(0.8+0.35*tw),0,7); ctx.fill();
+    if(s.layer===2 && tw>0.72 && degrade<2){ /* 近星十字微光 */
+      var L = s.r*4.2*tw;
+      ctx.globalAlpha *= 0.5; ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(sx-L,sy); ctx.lineTo(sx+L,sy);
+      ctx.moveTo(sx,sy-L); ctx.lineTo(sx,sy+L);
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+  /* 流星：低频、克制 */
+  if(!reduced && degrade===0){
+    if(t>nextMeteor && meteors.length<2){
+      meteors.push({x:W*(0.25+Math.random()*0.65), y:H*Math.random()*0.3,
+                    vx:-(5.5+Math.random()*3), vy:2.6+Math.random()*1.6, t0:t, life:950});
+      nextMeteor = t + 7000 + Math.random()*9000;
+    }
+    meteors = meteors.filter(function(m){ return t-m.t0 < m.life; });
+    meteors.forEach(function(m){
+      var p = (t-m.t0)/m.life, hx = m.x+m.vx*(t-m.t0)/16.7, hy = m.y+m.vy*(t-m.t0)/16.7;
+      var tx = hx-m.vx*11, ty = hy-m.vy*11;
+      var gr = ctx.createLinearGradient(hx,hy,tx,ty);
+      gr.addColorStop(0,"rgba(255,255,255,"+(0.75*Math.sin(p*Math.PI))+")");
+      gr.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.strokeStyle = gr; ctx.lineWidth = 1.8; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(tx,ty); ctx.stroke();
+    });
+  }
+  /* 领域标签 */
+  ctx.font = "700 13px 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif"; ctx.textAlign = "center";
+  Object.keys(ANCHOR).forEach(function(f){
+    if(activeField!=="all" && activeField!==f) return;
+    var p = toScreen(ANCHOR[f][0], ANCHOR[f][1]-190);
+    ctx.globalAlpha = 0.55; ctx.fillStyle = COLORS[f];
+    ctx.fillText("✦ "+FIELDS[f].label+" ✦", p[0], p[1]);
+  });
+  ctx.globalAlpha = 1;
+
+  var focus = hover || selected;
+  var nb = focus ? neighbors(focus) : {};
+  /* 先算每个节点的屏幕位置：极轻微漂浮 + 入场浮现 */
+  nodeList.forEach(function(n){
+    var p = toScreen(n.x,n.y);
+    if(!reduced){
+      p[0] += Math.sin(t*0.00042 + n.phase)*1.7;
+      p[1] += Math.cos(t*0.00034 + n.phase*1.7)*1.7;
+    }
+    n.sx = p[0]; n.sy = p[1];
+    n.enter = reduced ? 1 : easeOut(Math.max(0, Math.min(1, (t-n.born)/650)));
+    var breathe = reduced ? 1 : 1 + 0.035*Math.sin(t*6.2832/n.breath + n.phase);
+    n.sr = nodeR(n) * (0.35+0.65*n.enter) * breathe;
+    n.dim = !!(focus && n!==focus && !nb[n.id]);
+  });
+  /* 连线：缩得越小越淡越细，把画面让给头像；光点沿线流动 */
+  var edgeAlpha = Math.min(0.42, 0.14 + view.k*0.45);
+  var edgeWidth = Math.max(0.7, Math.min(1.4, view.k*1.7));
+  var hotEdges = [];
+  edges.forEach(function(e,ei){
+    if(!edgeVisible(e)) return;
+    var a=e.a, b=e.b;
+    if((a.sx<-80&&b.sx<-80)||(a.sx>W+80&&b.sx>W+80)||(a.sy<-80&&b.sy<-80)||(a.sy>H+80&&b.sy>H+80)) return;
+    var hot = focus && (a===focus || b===focus);
+    if(hot) hotEdges.push(e);
+    var enter = Math.min(a.enter,b.enter);
+    ctx.strokeStyle = COLORS[e.type];
+    ctx.globalAlpha = (hot ? 0.82+0.18*Math.sin(t*0.004+e.phase*6.28) : (focus ? COLORS.edgeDim : edgeAlpha)) * enter;
+    ctx.lineWidth = hot ? 2.6 : edgeWidth;
+    ctx.setLineDash(e.type==="rumor" ? [6,6] : []);
+    ctx.lineDashOffset = e.type==="rumor" && !reduced ? -t*0.02 : 0;
+    ctx.beginPath(); ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy); ctx.stroke();
+    /* 流光光点 */
+    if(!reduced && enter>0.6){
+      var showDot = hot || (degrade===0) || (degrade===1 && ei%3===0);
+      if(showDot){
+        var dots = hot ? 2 : 1;
+        ctx.fillStyle = COLORS[e.type];
+        for(var di=0;di<dots;di++){
+          var u = (t/3400 + e.phase + di*0.5)%1;
+          var fx = a.sx+(b.sx-a.sx)*u, fy = a.sy+(b.sy-a.sy)*u;
+          ctx.globalAlpha = (hot?0.95:0.20) * Math.sin(u*Math.PI);
+          ctx.beginPath(); ctx.arc(fx,fy,hot?2.4:1.5,0,7); ctx.fill();
+        }
+      }
+    }
+  });
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+  /* 节点：光晕呼吸 + 真人圆形头像，任何缩放级别都不退化成圆点 */
+  function drawFace(n){
+    var r = n.sr, x = n.sx, y = n.sy;
+    if(x<-70||x>W+70||y<-70||y>H+70||n.enter<=0) return false;
+    queueAvatar(n);
+    var isFocus = n===focus, isNb = !!nb[n.id];
+    var glowOn = isFocus || isNb || (degrade===0) || (degrade===1 && n.deg>=5);
+    if(glowOn && !n.dim){
+      var pulse = reduced ? 0.75 : 0.62+0.38*Math.sin(t*6.2832/n.breath + n.phase);
+      var gs = r*(isFocus?5.2:isNb?4.4:3.6);
+      ctx.globalAlpha = (isFocus?0.5:isNb?0.34:0.16)*pulse*n.enter;
+      ctx.drawImage(glowSprites[n.field], x-gs/2, y-gs/2, gs, gs);
+    }
+    ctx.globalAlpha = (n.dim ? 0.46 : 1) * n.enter;
+    if(n.img){
+      ctx.save();
+      ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.clip();
+      ctx.drawImage(n.img, x-r, y-r, r*2, r*2);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = COLORS[n.field];
+      ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(x,y,r,0,7);
+    ctx.lineWidth = n===selected ? 3.2 : Math.max(1.3, r*0.15);
+    ctx.strokeStyle = n===selected ? COLORS.ink : COLORS[n.field];
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    return true;
+  }
+  var placed = {};
+  drawOrder.forEach(function(n){
+    if(!nodeVisible(n)) return;
+    if(drawFace(n)) placed[n.id] = n;
+  });
+  if(focus && nodeVisible(focus) && drawFace(focus)) placed[focus.id] = focus;
+  /* 焦点涟漪 */
+  if(!reduced){
+    ripples = ripples.filter(function(rp){ return t-rp.t0 < 1100; });
+    ripples.forEach(function(rp){
+      var p = (t-rp.t0)/1100;
+      [0,0.35].forEach(function(off){
+        var q = p-off; if(q<0||q>1) return;
+        ctx.globalAlpha = 0.45*(1-q);
+        ctx.strokeStyle = COLORS[rp.n.field]; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rp.n.sx, rp.n.sy, rp.n.sr+6+q*54, 0, 7); ctx.stroke();
+      });
+    });
+    ctx.globalAlpha = 1;
+  }
+  /* 名字：极小缩放时只标重要人物和焦点一圈，头像本身始终保留 */
+  ctx.textAlign = "center";
+  drawOrder.forEach(function(n){
+    if(!placed[n.id]) return;
+    var isFocus = n===focus, isNb = !!nb[n.id];
+    if(view.k<0.34 && !isFocus) return;
+    if(!isFocus && !isNb){
+      var show = view.k>=1.1 || (view.k>=0.72 && n.deg>=3) || (view.k>=0.46 && n.deg>=5);
+      if(!show) return;
+    }
+    ctx.font = (isFocus?"700 ":"500 ")+(view.k<0.55?"11px":"12.5px")+" 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.globalAlpha = (n.dim ? 0.35 : 1) * n.enter;
+    ctx.lineWidth = 3; ctx.strokeStyle = COLORS.panel;
+    ctx.strokeText(n.id, n.sx, n.sy+n.sr+15);
+    ctx.fillStyle = COLORS.ink;
+    ctx.fillText(n.id, n.sx, n.sy+n.sr+15);
+    ctx.globalAlpha = 1;
+  });
+  /* 焦点关系名标签画在头像之上（极小缩放时收起，避免糊成一片） */
+  if(view.k>=0.34) hotEdges.forEach(function(e){
+    ctx.font = "600 11.5px 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.textAlign = "center";
+    var mx=(e.a.sx+e.b.sx)/2, my=(e.a.sy+e.b.sy)/2;
+    var tw = ctx.measureText(e.name).width;
+    ctx.globalAlpha = 0.92; ctx.fillStyle = COLORS.panel;
+    ctx.beginPath(); ctx.roundRect(mx-tw/2-6, my-10, tw+12, 20, 10); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = COLORS[e.type];
+    ctx.fillText(e.name, mx, my+4);
+  });
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- 视图缓动 ---------- */
+var viewTween = null;
+function tweenView(to, dur){
+  if(reduced || !dur){ view.x=to.x; view.y=to.y; view.k=to.k; viewTween=null; return; }
+  viewTween = {t0:performance.now(), dur:dur,
+               from:{x:view.x,y:view.y,k:view.k}, to:to};
+}
+function stepTween(now){
+  if(!viewTween) return;
+  var p = Math.min(1,(now-viewTween.t0)/viewTween.dur), e = easeInOut(p);
+  view.x = viewTween.from.x + (viewTween.to.x-viewTween.from.x)*e;
+  view.y = viewTween.from.y + (viewTween.to.y-viewTween.from.y)*e;
+  view.k = viewTween.from.k * Math.pow(viewTween.to.k/viewTween.from.k, e);
+  if(p>=1) viewTween = null;
+}
+
+var rafId = null, lastTs = 0, frameEMA = 16, frameCount = 0;
+function loop(ts){
+  rafId = requestAnimationFrame(loop);
+  if(document.hidden) { lastTs = ts; return; }
+  var dt = lastTs ? Math.min(50, ts-lastTs) : 16;
+  lastTs = ts;
+  if(!reduced) animTime += dt;
+  /* 自适应降级：帧时持续偏高就减少光效，保证流畅 */
+  frameEMA = frameEMA*0.95 + dt*0.05;
+  if(++frameCount>240 && frameEMA>27 && degrade<2){
+    degrade++; frameCount = 0; resize();
+  }
+  stepTween(ts);
+  if(alpha>0.008 || dragNode) tick();
+  draw();
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  } else if(!rafId){
+    lastTs = 0;
+    rafId = requestAnimationFrame(loop);
+  }
+});
+
+/* ---------- 交互 ---------- */
+var pointers = {}, panning = null, moved = 0, lastPinch = 0, lastHoverRipple = 0;
+function evtPos(ev){ var r = cv.getBoundingClientRect(); return [ev.clientX-r.left, ev.clientY-r.top]; }
+function pick(px,py){
+  var best=null, bd=1e9;
+  nodeList.forEach(function(n){
+    if(!nodeVisible(n)) return;
+    var d = Math.hypot(n.sx-px, n.sy-py);
+    if(d < n.sr+9 && d<bd){ bd=d; best=n; }
+  });
+  return best;
+}
+cv.addEventListener("pointerdown", function(ev){
+  viewTween = null;
+  cv.setPointerCapture(ev.pointerId);
+  var p = evtPos(ev);
+  pointers[ev.pointerId] = p; moved = 0;
+  if(Object.keys(pointers).length===2){
+    var ps = Object.values(pointers);
+    lastPinch = Math.hypot(ps[0][0]-ps[1][0], ps[0][1]-ps[1][1]);
+    dragNode = null; panning = null; return;
+  }
+  var n = pick(p[0],p[1]);
+  if(n){ dragNode = n; alpha = Math.max(alpha,0.35); }
+  else panning = {x:p[0], y:p[1], vx:view.x, vy:view.y};
+});
+cv.addEventListener("pointermove", function(ev){
+  var p = evtPos(ev);
+  if(pointers[ev.pointerId]){
+    var prev = pointers[ev.pointerId];
+    moved += Math.hypot(p[0]-prev[0], p[1]-prev[1]);
+    pointers[ev.pointerId] = p;
+  }
+  if(Object.keys(pointers).length===2){
+    var ps = Object.values(pointers);
+    var d = Math.hypot(ps[0][0]-ps[1][0], ps[0][1]-ps[1][1]);
+    if(lastPinch>0) zoomAt((ps[0][0]+ps[1][0])/2,(ps[0][1]+ps[1][1])/2, d/lastPinch);
+    lastPinch = d; return;
+  }
+  if(dragNode){
+    var w = toWorld(p[0],p[1]);
+    dragNode.x = w[0]; dragNode.y = w[1];
+    alpha = Math.max(alpha,0.3);
+  } else if(panning){
+    view.x = panning.vx + (p[0]-panning.x)/view.k;
+    view.y = panning.vy + (p[1]-panning.y)/view.k;
+  } else {
+    var h = pick(p[0],p[1]);
+    if(h !== hover){
+      hover = h;
+      if(h && animTime-lastHoverRipple>400){ addRipple(h); lastHoverRipple = animTime; }
+    }
+    cv.style.cursor = hover ? "pointer" : "grab";
+  }
+});
+function endPointer(ev){
+  var p = evtPos(ev);
+  var wasDrag = dragNode;
+  delete pointers[ev.pointerId];
+  if(moved < 6){
+    var n = pick(p[0],p[1]);
+    if(n) select(n, false);
+  }
+  if(wasDrag) alpha = Math.max(alpha,0.25);
+  dragNode = null; panning = null; lastPinch = 0;
+}
+cv.addEventListener("pointerup", endPointer);
+cv.addEventListener("pointercancel", endPointer);
+cv.addEventListener("pointerleave", function(){ hover = null; });
+function zoomAt(px,py,f){
+  var before = toWorld(px,py);
+  view.k = Math.max(0.14, Math.min(2.6, view.k*f));
+  var after = toWorld(px,py);
+  view.x += after[0]-before[0]; view.y += after[1]-before[1];
+}
+cv.addEventListener("wheel", function(ev){
+  ev.preventDefault();
+  viewTween = null;
+  var p = evtPos(ev);
+  zoomAt(p[0],p[1], ev.deltaY<0 ? 1.12 : 0.89);
+},{passive:false});
+document.getElementById("zin").addEventListener("click", function(){
+  tweenView({x:view.x, y:view.y, k:Math.min(2.6, view.k*1.3)}, 420);
+});
+document.getElementById("zout").addEventListener("click", function(){
+  tweenView({x:view.x, y:view.y, k:Math.max(0.14, view.k*0.77)}, 420);
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  seedPositions(); prewarm(); fitView(true);
+});
+function fitView(animate){
+  var xs=[], ys=[];
+  nodeList.forEach(function(n){
+    if(!nodeVisible(n)) return;
+    xs.push(n.x); ys.push(n.y);
+  });
+  if(!xs.length) return;
+  xs.sort(function(a,b){return a-b;}); ys.sort(function(a,b){return a-b;});
+  var trim = Math.min(3, Math.floor(xs.length*0.01));
+  var minX=xs[trim], maxX=xs[xs.length-1-trim], minY=ys[trim], maxY=ys[ys.length-1-trim];
+  var bw=Math.max(200,maxX-minX), bh=Math.max(200,maxY-minY);
+  var k = Math.max(0.14,Math.min(1.05,Math.min((W-30)/bw,(H-30)/bh)));
+  tweenView({x:-(minX+maxX)/2, y:-(minY+maxY)/2, k:k}, animate?750:0);
+}
+function prewarm(){ alpha=1; for(var i=0;i<150;i++) tick(); alpha=0.03; }
+
+/* ---------- 详情面板 ---------- */
+var panel = document.getElementById("panel");
+function esc(s){ return String(s||"").replace(/[&<>\"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function avatarHTML(n, cls){
+  if(n.avatar) return '<span class="'+cls+'" style="background:var('+FIELDS[n.field].color+')"><img src="'+n.avatarSrc+'" alt="'+esc(n.id)+'的头像" loading="lazy"></span>';
+  return '<span class="'+cls+'" style="background:var('+FIELDS[n.field].color+')">'+esc(n.id.charAt(0))+'</span>';
+}
+function select(n, center){
+  selected = n;
+  queueAvatar(n);
+  n.adj.forEach(function(it){ queueAvatar(it.other); });
+  addRipple(n);
+  if(center){
+    var k = view.k<0.8 ? (isMobile?0.85:0.95) : view.k;
+    tweenView({x:-n.x, y:-n.y, k:k}, 700);
+  }
+  renderPanel();
+}
+function renderPanel(){
+  var n = selected;
+  if(!n){ panel.innerHTML = "<p>点一颗星，看看他/她的关系网。</p>"; return; }
+  var rels = edges.filter(function(e){ return (e.a===n||e.b===n) && activeTypes[e.type]; });
+  var order = {spouse:0, lover:1, rumor:2, family:3, mentor:4};
+  rels.sort(function(x,y){ return order[x.type]-order[y.type]; });
+  var hasRumor = rels.some(function(e){ return e.type==="rumor"; });
+  var html = '<div class="who">'+avatarHTML(n,"avatar")
+    + '<div><h2>'+esc(n.id)+'</h2><p>'+esc(n.bio)+'</p></div></div>'
+    + '<span class="fieldtag" style="color:var('+FIELDS[n.field].color+')">'+FIELDS[n.field].label+'</span>'
+    + ' <span style="color:var(--muted);font-size:12.5px">图中 '+rels.length+' 段关系</span>'
+    + (n.avatar
+        ? '<p class="credit">头像：'+esc(n.avatar[1]||"Wikimedia Commons")+' · '+esc(n.avatar[2])+' · <a href="'+esc(n.avatar[3])+'" target="_blank" rel="noopener">来源页 ↗</a></p>'
+        : '<p class="credit">暂无合适的公开授权肖像，以姓氏圆标代替。</p>');
+  if(hasRumor) html += '<div class="warn">紫色虚线为媒体报道的疑似关系，未经当事人证实，仅供参考。</div>';
+  rels.forEach(function(e){
+    var other = e.a===n ? e.b : e.a;
+    html += '<div class="rel"><div class="top">'
+      + avatarHTML(other,"mini")
+      + '<button class="name" type="button" data-goto="'+esc(other.id)+'">'+esc(other.id)+'</button>'
+      + '<span class="badge" style="--c:var('+TYPES[e.type].color+');background:var('+TYPES[e.type].color+')">'+esc(e.name)+'</span>'
+      + (e.yrs ? '<span class="yrs">'+esc(e.yrs)+'</span>' : '')
+      + '</div>'
+      + (e.note ? '<p>'+esc(e.note)+'</p>' : '')
+      + (e.src ? '<p><a href="'+esc(e.src)+'" target="_blank" rel="noopener">查看来源 ↗</a></p>' : '')
+      + '</div>';
+  });
+  if(!rels.length) html += '<p style="color:var(--muted)">当前筛选下没有显示的关系，试试打开上方关系开关。</p>';
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ select(nodes[b.getAttribute("data-goto")], true); });
+  });
+}
+
+/* ---------- 筛选与搜索 ---------- */
+var relChips = document.getElementById("relChips");
+Object.keys(TYPES).forEach(function(t){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","true");
+  b.style.setProperty("--c","var("+TYPES[t].color+")");
+  b.innerHTML = '<span class="sw'+(t==="rumor"?" dash":"")+'"></span>'+TYPES[t].label;
+  b.addEventListener("click", function(){
+    activeTypes[t] = !activeTypes[t];
+    b.setAttribute("aria-pressed", String(activeTypes[t]));
+    renderPanel();
+  });
+  relChips.appendChild(b);
+});
+var fieldChips = document.getElementById("fieldChips");
+[["all","全部"]].concat(Object.keys(FIELDS).map(function(f){return [f,FIELDS[f].label];})).forEach(function(pair){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip";
+  b.setAttribute("aria-pressed", String(pair[0]==="all"));
+  if(pair[0]!=="all") b.style.setProperty("--c","var("+FIELDS[pair[0]].color+")");
+  b.innerHTML = (pair[0]!=="all" ? '<span class="pt"></span>' : '') + pair[1];
+  b.addEventListener("click", function(){
+    activeField = pair[0];
+    fieldChips.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    alpha = Math.max(alpha,0.4);
+    fitView(true);
+  });
+  fieldChips.appendChild(b);
+});
+var q = document.getElementById("q"), suggest = document.getElementById("suggest");
+q.addEventListener("input", function(){
+  var v = q.value.trim();
+  if(!v){ suggest.style.display="none"; return; }
+  var hits = nodeList.filter(function(n){ return n.id.indexOf(v)>=0; }).slice(0,7);
+  if(!hits.length){ suggest.style.display="none"; return; }
+  suggest.innerHTML = hits.map(function(n){
+    return '<button type="button" data-name="'+esc(n.id)+'">'+avatarHTML(n,"mini")+'<span>'+esc(n.id)+'</span><small>'+FIELDS[n.field].label+' · '+esc(n.bio)+'</small></button>';
+  }).join("");
+  suggest.style.display = "block";
+  suggest.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      select(nodes[b.getAttribute("data-name")], true);
+      suggest.style.display = "none"; q.value = b.getAttribute("data-name");
+    });
+  });
+});
+q.addEventListener("keydown", function(ev){
+  if(ev.key==="Enter"){
+    var v = q.value.trim();
+    var hit = nodeList.filter(function(n){ return n.id.indexOf(v)>=0; })[0];
+    if(hit){ select(hit,true); suggest.style.display="none"; }
+  }
+});
+document.addEventListener("click", function(ev){
+  if(!suggest.contains(ev.target) && ev.target!==q) suggest.style.display="none";
+});
+
+/* ---------- 下载完整版：把当前页面存成单个自包含 HTML（头像已内嵌，离线可开） ---------- */
+document.getElementById("dlBtn").addEventListener("click", function(){
+  var root = document.documentElement.cloneNode(true);
+  /* 数据现在拆在外链 JS（data.js / avatars-*.js）里：下载的单文件必须把数据内联回去才能离线打开 */
+  var extScripts = root.querySelectorAll("script[src]");
+  for(var ei=extScripts.length-1; ei>=0; ei--){ extScripts[ei].parentNode.removeChild(extScripts[ei]); }
+  var esc = function(s){ return JSON.stringify(s).replace(/</g, "\\u003c"); };
+  var dataScript = document.createElement("script");
+  dataScript.textContent =
+    "var FIELDS="+esc(FIELDS)+";var TYPES="+esc(TYPES)+";var PEOPLE="+esc(PEOPLE)+";var PEOPLE2="+esc(PEOPLE2)+
+    ";var PEOPLE3="+esc(PEOPLE3)+";var PEOPLE4="+esc(PEOPLE4)+";var PEOPLE5="+esc(PEOPLE5)+";var LINKS="+esc(LINKS)+";var LINKS2="+esc(LINKS2)+
+    ";var LINKS3="+esc(LINKS3)+";var LINKS4="+esc(LINKS4)+";var LINKS5="+esc(LINKS5)+";var AVATARS="+esc(AVATARS)+";var AVATAR_IMG="+esc(AVATAR_IMG)+";";
+  var mainScript = root.querySelector("script:not([src])");
+  if(mainScript){ mainScript.parentNode.insertBefore(dataScript, mainScript); } else { root.body.appendChild(dataScript); }
+  /* 清掉运行时生成的动态内容，避免存下来的文件打开时重复生成 */
+  ["relChips","fieldChips"].forEach(function(id){
+    var el = root.querySelector("#"+id);
+    if(el) el.innerHTML = '<span class="lab">'+(id==="relChips"?"关系":"领域")+"</span>";
+  });
+  var panelEl = root.querySelector("#panel"); if(panelEl) panelEl.innerHTML = "";
+  var sug = root.querySelector("#suggest"); if(sug){ sug.innerHTML = ""; sug.removeAttribute("style"); }
+  var qEl = root.querySelector("#q"); if(qEl) qEl.removeAttribute("value");
+  var stageEl = root.querySelector("#stage"); if(stageEl) stageEl.removeAttribute("style");
+  var cvEl = root.querySelector("#cv"); if(cvEl){ cvEl.removeAttribute("width"); cvEl.removeAttribute("height"); cvEl.removeAttribute("style"); }
+  ["stNodes","stEdges","stRumor","stAvatar"].forEach(function(id){
+    var el = root.querySelector("#"+id); if(el) el.textContent = "–";
+  });
+  var blob = new Blob(["<!doctype html>\n" + root.outerHTML], {type:"text/html;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "中国明星关系星图.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+});
+
+/* ---------- 启动 ---------- */
+document.getElementById("stNodes").textContent = nodeList.length;
+document.getElementById("stEdges").textContent = edges.length;
+document.getElementById("stRumor").textContent = edges.filter(function(e){return e.type==="rumor";}).length;
+document.getElementById("stAvatar").textContent = nodeList.filter(function(n){return n.avatar;}).length;
+resize();
+prewarm(); fitView(false);
+nodeList.slice().sort(function(a,b){ return b.deg-a.deg; }).forEach(queueAvatar);
+window.addEventListener("resize", function(){
+  var wasTall = anchorTall;
+  isMobile = window.innerWidth <= 900 || (navigator.hardwareConcurrency||8) <= 4;
+  resize();
+  if((window.innerWidth<=900) !== wasTall){
+    seedPositions(); prewarm(); fitView(false);
+  }
+});
+renderPanel();
+rafId = requestAnimationFrame(loop);
+</script>
+</body>
+</html>
