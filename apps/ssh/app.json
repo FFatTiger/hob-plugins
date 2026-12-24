@@ -1,0 +1,25 @@
+{
+  "id": "ssh",
+  "version": "1.0.0",
+  "name": "SSH 主机簿",
+  "description": "记下 SSH 主机地址、用户名和密码（存在 HOB_APP_DATA 下的 hosts.json 里）；点一下就把连接这台主机要做的事交给 Hob 处理，配合助手的 SSH 连接能力使用。",
+  "icon": "icon.svg",
+  "run": "node server.mjs",
+  "web": true,
+  "autostart": true,
+  "config": {
+    "APP_TITLE": {
+      "type": "string",
+      "title": "应用名称",
+      "description": "显示在页面顶部和交给 Hob 的连接说明里的名称",
+      "default": "SSH 主机簿"
+    },
+    "DEFAULT_TASK": {
+      "type": "string",
+      "title": "默认任务",
+      "description": "点「让 Hob 连接」时任务栏留空所用的任务说明",
+      "default": "登录并确认能连上，看看基本情况"
+    }
+  },
+  "license": "MIT"
+}
